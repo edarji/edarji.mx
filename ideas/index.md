@@ -4,6 +4,17 @@ title: Ideas
 seccion: ideas
 intro: "Me interesan las ideas que nos obligan a pensar dos veces. Aquí reúno reflexiones sobre filosofía, psicología, incertidumbre, aprendizaje y las preguntas que aparecen entre una lectura y otra. No es una colección de respuestas definitivas, sino un lugar para explorar."
 ---
+<div class="retratos-ideas" markdown="0">
+  <figure class="figura">
+    <img src="{{ '/assets/img/nietzsche-mural.webp' | relative_url }}" alt="Retrato mural de Friedrich Nietzsche con su bigote característico" width="540" height="720" loading="lazy" decoding="async">
+    <figcaption>Friedrich Nietzsche</figcaption>
+  </figure>
+  <figure class="figura">
+    <img src="{{ '/assets/img/schopenhauer-mural.webp' | relative_url }}" alt="Retrato mural de Arthur Schopenhauer con el cabello blanco alborotado" width="540" height="720" loading="lazy" decoding="async">
+    <figcaption>Arthur Schopenhauer</figcaption>
+  </figure>
+</div>
+
 {%- assign colecciones_ideas = "" | split: "" %}
 {%- for par in site.data.colecciones %}{% if par[1].seccion == page.seccion %}{% assign colecciones_ideas = colecciones_ideas | push: par %}{% endif %}{% endfor %}
 {%- if colecciones_ideas.size > 0 %}

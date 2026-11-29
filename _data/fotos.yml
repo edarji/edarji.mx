@@ -24,3 +24,8 @@ jazz:
   ancho: 1118
   alto: 1407
   posicion: center
+portada:
+  archivo: "saxofonista-claroscuro"
+  alt: "Eduardo Arriola toca el saxofón alto en un sillón azul que se funde con un muro descascarado."
+  ancho: 1086
+  alto: 1448
