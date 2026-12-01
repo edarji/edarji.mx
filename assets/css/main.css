@@ -267,38 +267,60 @@ h2 em {
 /* ---------- Portada: hero ---------- */
 
 .hero {
+  background-color: #23292a;
+  background-image: linear-gradient(90deg, rgb(16 22 24 / 65%), transparent 78%),
+    url("../img/muro-portada.webp");
+  background-size: cover;
+  background-position: center;
+  color: #fff5e5;
+}
+
+.hero-interior {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.hero-texto {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.hero .etiqueta {
+  color: #f4c889;
 }
 
 .hero-titulo {
   display: flex;
   flex-direction: column;
-  font-size: clamp(3.4rem, 9vw, 7.5rem);
-  font-weight: 700;
-  line-height: 0.9;
-  color: var(--azul);
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  line-height: 0.92;
 }
 
 .hero-titulo .acento {
-  color: var(--terracota);
+  color: #efb975;
 }
 
 .hero-intro {
-  max-width: 32rem;
-  margin: 2rem 0 2.2rem;
+  max-width: 29rem;
+  margin: 1.5rem 0 1.8rem;
   font-size: 1.25rem;
-  color: var(--carbon-suave);
+}
+
+.hero .boton {
+  background: #f5e7d3;
+  color: #22282b;
+  box-shadow: 4px 4px 0 #79543c;
+}
+
+.hero .boton:focus-visible {
+  outline-color: #fff;
 }
 
 .hero-imagen {
   min-width: 0;
-  padding: clamp(0.4rem, 1vw, 0.75rem);
-  background: var(--azul);
-  border-top: 3px solid var(--terracota);
+  mask-image: linear-gradient(to right, transparent, black 11%, black 90%, transparent),
+    linear-gradient(to bottom, transparent, black 6%, black 91%, transparent);
+  mask-composite: intersect;
 }
 
 .retratos-ideas {
@@ -331,7 +353,6 @@ h2 em {
 .hero-foto img,
 .hero-foto .foto-pendiente {
   aspect-ratio: 3 / 4;
-  box-shadow: 0 20px 40px rgba(21, 59, 85, 0.18);
 }
 
 .foto-pendiente {
@@ -987,10 +1008,20 @@ h2 em {
   }
 
   .hero {
+    background-image: linear-gradient(0deg, rgb(16 22 24 / 78%), transparent 85%),
+      url("../img/muro-portada.webp");
+  }
+
+  .hero-interior {
     grid-template-columns: 1fr;
   }
 
+  .hero-texto {
+    padding-block: 0.75rem 2.5rem;
+  }
+
   .hero-imagen {
+    grid-row: 1;
     max-width: 26rem;
     margin-inline: auto;
     width: 100%;
