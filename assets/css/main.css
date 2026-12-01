@@ -381,8 +381,7 @@ h2 em {
 
 /* ---------- Bloques de portada ---------- */
 
-.recientes,
-.areas {
+.recientes {
   padding-block: clamp(3rem, 7vw, 5.5rem);
   border-top: 1px solid var(--linea);
 }
@@ -451,69 +450,63 @@ h2 em {
 
 /* ---------- Áreas del cuaderno ---------- */
 
+.areas {
+  background: #102c32;
+  color: #faf3e7;
+}
+
+.areas-mural {
+  width: 100%;
+  aspect-ratio: 2.2;
+  object-fit: cover;
+  object-position: 50% 49%;
+}
+
+.areas-interior {
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+
+.areas .etiqueta {
+  color: #c8b38e;
+}
+
 .areas-rejilla {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.area {
-  grid-column: span 2;
-}
-
-.area:nth-child(1),
-.area:nth-child(2) {
-  grid-column: span 3;
-}
-
 .area a {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
   height: 100%;
-  min-height: 13rem;
-  padding: 1.75rem;
-  background: var(--papel);
-  color: var(--carbon);
+  gap: 0.55rem;
+  padding-block: 0.8rem;
+  color: inherit;
+  border-top: 1px solid #789092;
   text-decoration: none;
-  border-top: 6px solid var(--color-area);
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.area a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(21, 59, 85, 0.12);
+.area a:hover .area-titulo,
+.area a:focus-visible .area-titulo {
+  color: #f4c889;
+  text-decoration: underline;
 }
 
-.area-azul {
-  --color-area: var(--azul);
-}
-
-.area-terracota {
-  --color-area: var(--terracota);
-}
-
-.area-ocre {
-  --color-area: var(--ocre);
-}
-
-.area-numero {
-  font-family: var(--titulos);
-  font-size: 1.5rem;
-  color: var(--carbon-suave);
+.area a:focus-visible {
+  outline-color: #f4c889;
 }
 
 .area-titulo {
-  font-family: var(--serif);
-  font-size: 2rem;
-  line-height: 1.1;
+  font: 700 2rem/1.1 var(--titulos);
 }
 
 .area-descripcion {
-  color: var(--carbon-suave);
+  color: #dbdfd8;
+  line-height: 1.45;
 }
 
 /* ---------- Secciones ---------- */
@@ -939,11 +932,6 @@ h2 em {
     grid-template-columns: 1fr 1fr;
   }
 
-  .area,
-  .area:nth-child(1),
-  .area:nth-child(2) {
-    grid-column: span 1;
-  }
 
   .discos {
     grid-template-columns: 1fr;
@@ -1055,7 +1043,7 @@ h2 em {
     grid-template-columns: 1fr;
   }
 
-  .area a {
-    min-height: 0;
+  .areas-mural {
+    aspect-ratio: 3 / 2;
   }
 }

@@ -29,22 +29,27 @@ layout: base
   {% include lista-entradas.html entradas=recientes %}
 </section>
 
-<section class="areas contenedor" id="areas" aria-labelledby="areas-titulo">
-  <header class="bloque-cabecera">
-    <p class="etiqueta">Áreas del cuaderno</p>
-    <h2 id="areas-titulo">Por dónde empezar</h2>
-  </header>
-  <ul class="areas-rejilla">
-    {%- for area in site.data.areas %}
-    <li class="area area-{{ area.color }}">
-      <a href="{{ area.url | relative_url }}">
-        <span class="area-numero" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
-        <span class="area-titulo">{{ area.titulo }}</span>
-        <span class="area-descripcion">{{ area.descripcion }}</span>
-      </a>
-    </li>
-    {%- endfor %}
-  </ul>
+<section class="areas" id="areas" aria-labelledby="areas-titulo">
+  <img class="areas-mural" src="{{ '/assets/img/nada-por-aqui-1536.webp' | relative_url }}"
+    srcset="{{ '/assets/img/nada-por-aqui-768.webp' | relative_url }} 768w, {{ '/assets/img/nada-por-aqui-1536.webp' | relative_url }} 1536w"
+    sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async"
+    alt="En el muro, «nada por aqui ↗» apunta a una grieta que se abre a una alberca. Un nadador de gorra blanca cruza el carril y un cisne negro asoma en un azulejo." />
+  <div class="areas-interior contenedor">
+    <header class="bloque-cabecera">
+      <p class="etiqueta">Áreas del cuaderno</p>
+      <h2 id="areas-titulo">Por dónde empezar</h2>
+    </header>
+    <ul class="areas-rejilla">
+      {%- for area in site.data.areas %}
+      <li class="area">
+        <a href="{{ area.url | relative_url }}">
+          <span class="area-titulo">{{ area.titulo }}</span>
+          <span class="area-descripcion">{{ area.descripcion }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
 </section>
 
 {{ content }}
