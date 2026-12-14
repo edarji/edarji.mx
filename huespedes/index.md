@@ -2,6 +2,7 @@
 layout: huespedes-indice
 title: Para huéspedes
 idioma: es
+ref: huespedes
 lang: es
 otra_url: /en/guests/
 noindex: true

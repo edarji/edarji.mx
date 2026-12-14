@@ -1,6 +1,7 @@
 ---
 layout: huespedes
 propiedad: be-grand-reforma
+ref: huespedes-be-grand-reforma
 title: "BE GRAND Reforma · Guía para huéspedes"
 idioma: es
 lang: es

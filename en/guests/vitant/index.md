@@ -1,6 +1,7 @@
 ---
 layout: huespedes
 propiedad: vitant
+ref: huespedes-vitant
 title: "Vitant · Guest guide"
 idioma: en
 lang: en
