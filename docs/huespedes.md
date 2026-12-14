@@ -54,3 +54,28 @@ Si no hay eventos, la página muestra las agendas de la sección `agendas`.
 Mientras `ilustracion.archivo` esté vacío se ve un marco «Ilustración en preparación». Para ponerla:
 generar las versiones con `scripts/optimizar_fotos.py` (ver [fotografias.md](fotografias.md)), poner el nombre base en `archivo` y escribir `alt` en los dos idiomas.
 El encargo de cada imagen está en `ilustracion.encargo`.
+
+## Tipografía (variantes A/B)
+
+En `_data/huespedes.yml`, `tipografia:` elige la variante para todas las guías:
+- `a` «Cuaderno»: Barlow Condensed del sitio, con jerarquía editorial nueva (cejas, intro por bloque, nombres sin mayúsculas forzadas).
+- `b` «Editorial por casa»: cada propiedad usa la serif de `identidad.tipografia` (`instrument` = Instrument Serif para Vitant; `bodoni` = Bodoni Moda para BE GRAND). El cuerpo sigue en Source Sans 3.
+Las fuentes nuevas están en `assets/fonts/` (licencia OFL) y solo se descargan en las páginas que las usan.
+
+## Mural de la portada
+
+`_data/huespedes.yml → mural`. Con el PNG original (1672×941) en `fotos-originales/`:
+
+```bash
+# genera assets/img/huespedes-cdmx-mural-800.webp, -1600.webp y -1600.jpg
+python3 - <<'PY'
+from PIL import Image
+im = Image.open("fotos-originales/edarji-huespedes-ciudad-de-mexico-mural-portada.png").convert("RGB")
+for w in (800, 1600):
+    r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    r.save(f"assets/img/huespedes-cdmx-mural-{w}.webp", quality=80)
+    if w == 1600: r.save("assets/img/huespedes-cdmx-mural-1600.jpg", quality=82, optimize=True)
+PY
+```
+
+Luego poner `archivo: "huespedes-cdmx-mural"`. El titular es HTML sobre un velo oscuro a la izquierda (abajo en móvil): no incrustar texto en la imagen.

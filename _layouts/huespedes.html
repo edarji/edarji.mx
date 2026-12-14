@@ -11,8 +11,10 @@ layout: base
 {%- assign p = site.data.propiedades[page.propiedad] -%}
 {%- if i == "en" %}{% assign indice = "/en/guests/" %}{% else %}{% assign indice = "/huespedes/" %}{% endif -%}
 {%- assign hoy = site.time | date: "%Y-%m-%d" -%}
+{%- if site.data.huespedes.tipografia == "b" %}{% assign tipo = p.identidad.tipografia | default: "cuaderno" %}{% else %}{% assign tipo = "cuaderno" %}{% endif -%}
+<div class="guia-pagina tipo-{{ tipo }}" style="{% include huespedes-identidad.html p=p %}">
 
-<section class="guia-portada guia-{{ p.identidad.estilo }}" style="{% include huespedes-identidad.html p=p %}" aria-labelledby="guia-titulo">
+<section class="guia-portada guia-{{ p.identidad.estilo }}" aria-labelledby="guia-titulo">
   <div class="guia-portada-interior contenedor">
     <div class="guia-portada-texto">
       <p class="etiqueta"><a href="{{ indice | relative_url }}">{{ t.etiqueta }}</a> · {{ p.zona[i] }}</p>
@@ -53,7 +55,9 @@ layout: base
   {%- endif %}
 
   <section class="guia-bloque" aria-labelledby="eventos-titulo">
-    <h2 id="eventos-titulo"><span class="guia-numero">01</span> {{ t.eventos }}</h2>
+    <p class="guia-ceja"><span class="guia-numero">01</span> {{ t.eventos_ceja }}</p>
+    <h2 id="eventos-titulo">{{ t.eventos }}</h2>
+    <p class="guia-intro-bloque">{{ t.eventos_intro }}</p>
     {%- assign proximos = "" | split: "" -%}
     {%- for e in p.eventos -%}
       {%- assign fin = e.hasta | default: e.fecha | date: "%Y-%m-%d" -%}
@@ -67,7 +71,7 @@ layout: base
         <p class="guia-evento-fecha"><time datetime="{{ e.fecha | date: '%Y-%m-%d' }}">{{ e.fecha | date: "%d/%m" }}</time>{% if e.hasta %} {{ t.hasta }} <time datetime="{{ fin }}">{{ e.hasta | date: "%d/%m" }}</time>{% endif %}</p>
         <div>
           <h3>{% if e.enlace %}<a href="{{ e.enlace }}">{{ e.nombre }}</a>{% else %}{{ e.nombre }}{% endif %}</h3>
-          {%- if e.lugar %}<p class="guia-evento-lugar">{{ e.lugar }}</p>{% endif %}
+          {%- if e.lugar %}<p class="guia-evento-lugar">{{ t.organiza }}: {{ e.lugar }}</p>{% endif %}
           {%- if e.texto %}<p>{{ e.texto[i] }}</p>{% endif %}
         </div>
       </li>
@@ -81,10 +85,12 @@ layout: base
       <li><a href="{{ a.enlace }}"><strong>{{ a.nombre }}</strong> <span>{{ a.texto[i] }}</span></a></li>
       {%- endfor %}
     </ul>
+    <p class="guia-aviso-eventos">{{ t.eventos_aviso }}</p>
   </section>
 
   <section class="guia-bloque" aria-labelledby="lugares-titulo">
-    <h2 id="lugares-titulo"><span class="guia-numero">02</span> {{ t.lugares }}</h2>
+    <p class="guia-ceja"><span class="guia-numero">02</span> {{ p.zona[i] }}</p>
+    <h2 id="lugares-titulo">{{ t.lugares }}</h2>
     <ul class="guia-lugares">
       {%- for l in p.lugares %}
       <li class="guia-lugar">
@@ -102,6 +108,7 @@ layout: base
   </section>
 
   <p class="guia-volver"><a href="{{ indice | relative_url }}"><span aria-hidden="true">←</span> {{ t.volver }}</a></p>
+</div>
 </div>
 
 <script>

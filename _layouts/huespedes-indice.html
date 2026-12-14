@@ -1,25 +1,45 @@
 ---
 layout: base
 ---
-{%- comment -%} Índice de guías para huéspedes: una tarjeta por propiedad de _data/propiedades.yml. {%- endcomment -%}
+{%- comment -%}
+  Portada de las guías para huéspedes: mural de la Ciudad de México (_data/huespedes.yml → mural)
+  con titular HTML sobre el tercio izquierdo oscuro, y una tarjeta por propiedad de _data/propiedades.yml.
+{%- endcomment -%}
 {%- assign i = page.idioma | default: "es" -%}
 {%- assign t = site.data.huespedes[i] -%}
+{%- assign m = site.data.huespedes.mural -%}
 {%- if i == "en" %}{% assign base = "/en/guests/" %}{% else %}{% assign base = "/huespedes/" %}{% endif -%}
-<header class="seccion-cabecera contenedor">
-  <p class="etiqueta">{{ t.etiqueta }} · <a href="{{ page.otra_url | relative_url }}" lang="{% if i == 'en' %}es{% else %}en{% endif %}">{{ t.otro_idioma }}</a></p>
-  <h1>{{ t.indice_titulo }}</h1>
-  <p class="seccion-intro">{{ t.indice_intro }}</p>
-</header>
-<ul class="guia-casas contenedor">
-  {%- for par in site.data.propiedades %}
-  {%- assign clave = par[0] %}{% assign p = par[1] %}
-  <li class="guia-casa guia-{{ p.identidad.estilo }}" style="{% include huespedes-identidad.html p=p %}">
-    <a href="{{ base | append: clave | append: '/' | relative_url }}">
-      <span class="guia-casa-zona">{{ p.zona[i] }}</span>
-      <span class="guia-casa-nombre">{{ p.nombre }}</span>
-      <span class="guia-casa-lema">{{ p.lema[i] }}</span>
-      <span class="guia-casa-ir">{{ t.ver_guia }} <span aria-hidden="true">→</span></span>
-    </a>
-  </li>
-  {%- endfor %}
-</ul>
+{%- if site.data.huespedes.tipografia == "b" %}{% assign tipo_portada = "instrument" %}{% else %}{% assign tipo_portada = "cuaderno" %}{% endif %}
+<section class="casa-portada tipo-{{ tipo_portada }}{% if m.archivo == '' or m.archivo == nil %} casa-portada-provisional{% endif %}" aria-labelledby="casa-titulo">
+  {%- if m.archivo != "" and m.archivo %}
+  <picture class="casa-mural">
+    <source type="image/webp" srcset="{{ '/assets/img/' | append: m.archivo | append: '-800.webp' | relative_url }} 800w, {{ '/assets/img/' | append: m.archivo | append: '-1600.webp' | relative_url }} 1600w" sizes="100vw" />
+    <img src="{{ '/assets/img/' | append: m.archivo | append: '-1600.jpg' | relative_url }}" alt="" width="{{ m.ancho }}" height="{{ m.alto }}" style="object-position: {{ m.posicion | default: 'center' }}" fetchpriority="high" decoding="async" />
+  </picture>
+  {%- endif %}
+  <div class="casa-portada-interior contenedor">
+    <p class="etiqueta">{{ t.indice_ceja }}</p>
+    <h1 id="casa-titulo" class="casa-titulo"><span>{{ t.indice_titulo_1 }}</span> <em>{{ t.indice_titulo_2 }}</em></h1>
+    <p class="casa-intro">{{ t.indice_intro }}</p>
+    <p class="guia-idioma"><a href="{{ page.otra_url | relative_url }}" hreflang="{% if i == 'en' %}es{% else %}en{% endif %}" lang="{% if i == 'en' %}es{% else %}en{% endif %}">{{ t.otro_idioma_nombre }} <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="casa-lista contenedor tipo-{{ tipo_portada }}" aria-labelledby="casas-titulo">
+  <p class="etiqueta">{{ t.etiqueta }}</p>
+  <h2 id="casas-titulo">{{ t.indice_casas }}</h2>
+  <ul class="guia-casas">
+    {%- for par in site.data.propiedades %}
+    {%- assign clave = par[0] %}{% assign p = par[1] %}
+    {%- if site.data.huespedes.tipografia == "b" %}{% assign tipo = p.identidad.tipografia | default: "cuaderno" %}{% else %}{% assign tipo = "cuaderno" %}{% endif %}
+    <li class="guia-casa guia-{{ p.identidad.estilo }} tipo-{{ tipo }}" style="{% include huespedes-identidad.html p=p %}">
+      <a href="{{ base | append: clave | append: '/' | relative_url }}">
+        <span class="guia-casa-zona">{{ p.zona[i] }}</span>
+        <span class="guia-casa-nombre">{{ p.nombre }}</span>
+        <span class="guia-casa-lema">{{ p.lema[i] }}</span>
+        <span class="guia-casa-ir">{{ t.ver_guia }} <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
