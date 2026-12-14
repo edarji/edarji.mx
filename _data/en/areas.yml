@@ -1,0 +1,21 @@
+# Tarjetas "Areas of the notebook" de la portada en inglés (traducción de _data/areas.yml).
+- titulo: Music
+  url: /en/music/
+  descripcion: Jazz, saxophone, big band and the pleasure of learning to listen in a different way.
+  color: azul
+- titulo: Ideas
+  url: /en/ideas/
+  descripcion: Philosophy, uncomfortable questions and reflections that don’t have a final answer yet.
+  color: terracota
+- titulo: Lab
+  url: /en/lab/
+  descripcion: Artificial intelligence, Python and small experiments to understand technology better by building things.
+  color: ocre
+- titulo: Exploration
+  url: /en/exploration/
+  descripcion: Places, experiences, journeys and discoveries that widen the way we look at the world.
+  color: azul
+- titulo: Library
+  url: /en/library/
+  descripcion: Books, authors, readings and the ideas that deserve a second conversation.
+  color: terracota

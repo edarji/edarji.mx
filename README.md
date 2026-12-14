@@ -9,6 +9,7 @@ Sitio estático construido con **Jekyll**, que GitHub Pages compila automáticam
 | Agregar una fotografía | [docs/fotografias.md](docs/fotografias.md) |
 | Entender cómo está hecho | [docs/arquitectura.md](docs/arquitectura.md) |
 | Deshacer un cambio publicado | [docs/revertir.md](docs/revertir.md) |
+| Traducir o publicar en inglés | [docs/idiomas.md](docs/idiomas.md) |
 
 ## Vista previa en tu Mac (opcional)
 

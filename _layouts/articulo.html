@@ -1,16 +1,23 @@
 ---
 layout: base
 ---
+{%- include idioma.html %}
 <article class="articulo contenedor-lectura">
   <header class="articulo-cabecera">
     <p class="etiqueta">
-      {%- assign clave = page.categories | first %}
-      <a href="{{ '/' | append: clave | append: '/' | relative_url }}">{% include nombre-seccion.html clave=clave %}</a>
-      · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d/%m/%Y' }}</time>
+      {%- assign clave = page.categories | last %}
+      {%- if idioma == "en" %}{% assign item = nav | where: "clave", clave | first %}{% assign url_seccion = item.url %}
+      {%- else %}{% assign url_seccion = '/' | append: clave | append: '/' %}{% endif %}
+      <a href="{{ url_seccion | relative_url }}">{% include nombre-seccion.html clave=clave %}</a>
+      · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.formato_fecha }}</time>
     </p>
     {%- assign coleccion = site.data.colecciones[page.coleccion] %}
     {%- if coleccion %}
-    <p class="articulo-coleccion">Colección <a href="{{ coleccion.url | relative_url }}">{{ coleccion.titulo }}</a></p>
+    {%- if idioma == "en" %}
+    <p class="articulo-coleccion">{{ t.coleccion }} <a href="{{ coleccion.url_en | default: coleccion.url | relative_url }}">{{ coleccion.titulo_en | default: coleccion.titulo }}</a></p>
+    {%- else %}
+    <p class="articulo-coleccion">{{ t.coleccion }} <a href="{{ coleccion.url | relative_url }}">{{ coleccion.titulo }}</a></p>
+    {%- endif %}
     {%- endif %}
     <h1>{{ page.title }}</h1>
     {%- comment %} subtitulo (si existe) va bajo el título; si no, el resumen, como antes. {% endcomment %}
@@ -25,8 +32,8 @@ layout: base
   </div>
   {%- if page.tags.size > 0 %}
   <p class="articulo-etiquetas">
-    {%- for t in page.tags %}
-    {%- if t == "exploracion" %}<a href="{{ '/exploracion/' | relative_url }}">Exploración</a>{% else %}<span>{{ t }}</span>{% endif %}
+    {%- for tag in page.tags %}
+    {%- if tag == "exploracion" %}<a href="{{ t.exploracion_url | relative_url }}">{{ t.exploracion }}</a>{% else %}<span>{{ tag }}</span>{% endif %}
     {%- endfor %}
   </p>
   {%- endif %}

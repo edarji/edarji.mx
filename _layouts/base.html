@@ -1,5 +1,7 @@
+{%- include idioma.html -%}
+{%- include traduccion.html -%}
 <!doctype html>
-<html lang="es">
+<html lang="{{ idioma }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,6 +11,13 @@
     {%- endif %}
     {% seo %}
     {% feed_meta %}
+    {%- if idioma == "en" %}
+    <link type="application/atom+xml" rel="alternate" href="{{ t.feed | absolute_url }}" title="{{ site.title }} · {{ t.tagline }}" />
+    {%- endif %}
+    {%- if traduccion %}
+    <link rel="alternate" hreflang="{{ idioma }}" href="{{ page.url | absolute_url }}" />
+    <link rel="alternate" hreflang="{% if idioma == 'en' %}es{% else %}en{% endif %}" href="{{ traduccion.url | absolute_url }}" />
+    {%- endif %}
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32" />
     <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" />
@@ -17,7 +26,7 @@
     <script src="{{ '/assets/js/menu.js' | relative_url }}" defer></script>
   </head>
   <body class="pagina-{{ page.layout }}">
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a class="saltar" href="#contenido">{{ t.saltar }}</a>
     {% include encabezado.html %}
     <main id="contenido">
       {{ content }}

@@ -1,6 +1,7 @@
 ---
 # Publicación 002 de «Filosofía a contratiempo». Texto definitivo aprobado por el autor (handover ChatGPT, 1-nov-2026).
 title: "El cauce y la intemperie"
+ref: el-cauce-y-la-intemperie   # misma "ref" que su versión en inglés (en/)
 subtitulo: Un pequeño ensayo a partir de las enseñanzas de Jordan Peterson.
 category: ideas
 coleccion: filosofia-a-contratiempo

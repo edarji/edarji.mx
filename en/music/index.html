@@ -1,0 +1,78 @@
+---
+layout: seccion
+title: Music
+ref: musica
+seccion: musica
+description: "Jazz, saxophone, big band, records I enjoy and musicians I admire."
+image:
+  path: /assets/img/pintura-saxofonista-1200.jpg
+  width: 1122
+  height: 1402
+  alt: "Expressionist painting of a gray-haired man playing the saxophone, in blues and cream"
+intro: "Jazz reminds me that freedom and discipline can live together. This space gathers my learning on the saxophone, big band experiences, records I enjoy, musicians I admire and a few recordings from along the way."
+---
+{%- comment -%}
+  Traducción al inglés de musica/index.html. Si cambias la página en español, cambia también esta.
+{%- endcomment -%}
+<div class="musica-portada">
+  <div class="musica-texto">
+    <p class="etiqueta">Records · Stories · Improvisation</p>
+    <h2 class="titulo-grande">Jazz sounds better <em>when you take your time.</em></h2>
+    <p class="seccion-intro">A personal space to share the music, the players and the stories that make jazz a conversation that’s always open.</p>
+  </div>
+  {% include figura.html foto=site.data.fotos.musica clase="musica-foto" sizes="(max-width: 800px) 88vw, 400px" %}
+</div>
+
+<section class="bloque" id="historia" aria-labelledby="historia-titulo">
+  <p class="etiqueta"><span class="numero">01</span> My relationship with jazz</p>
+  <h2 id="historia-titulo">A music that rewards curiosity.</h2>
+  <div class="historia-con-pintura">
+    <div class="historia-texto">
+      <div class="dos-columnas">
+        <p>My interest in jazz was born from hearing how the same melody can become something different every night. Since then, every record has been a door to another era, another city and another way of looking at the world.</p>
+        <p>This page gathers recommendations, discoveries and personal notes. It doesn’t aim to be an encyclopedia: it’s an invitation to listen closely and enjoy the journey.</p>
+      </div>
+      <ul class="chips" aria-label="Favorite jazz styles">
+        <li>Bebop</li><li>Cool jazz</li><li>Hard bop</li><li>Latin jazz</li><li>Jazz fusion</li>
+      </ul>
+    </div>
+    {% include figura.html foto=site.data.fotos.jazz clase="jazz-foto" sizes="(max-width: 800px) 88vw, 340px" %}
+  </div>
+</section>
+
+<section class="bloque" id="seleccion" aria-labelledby="seleccion-titulo">
+  <p class="etiqueta"><span class="numero">02</span> Personal selection</p>
+  <h2 id="seleccion-titulo">Three ways in</h2>
+  <p class="bloque-intro">Essential albums to start listening to jazz, or to come back to it.</p>
+  <div class="discos">
+    <article class="disco">
+      {% include spotify.html album="42ge6JtPfeF6FEYXCJ50Gu" titulo="Kind of Blue by Miles Davis" %}
+      <p class="disco-meta">Miles Davis · 1959</p>
+      <h3>Kind of Blue</h3>
+      <p>Space, elegance and an unrepeatable conversation among six extraordinary musicians.</p>
+    </article>
+    <article class="disco">
+      {% include spotify.html album="7Eoz7hJvaX1eFkbpQxC5PA" titulo="A Love Supreme by John Coltrane" %}
+      <p class="disco-meta">John Coltrane · 1965</p>
+      <h3>A Love Supreme</h3>
+      <p>An intense, spiritual suite that shows how far personal expression can go.</p>
+    </article>
+    <article class="disco">
+      {% include spotify.html album="0nTTEAhCZsbbeplyDMIFuA" titulo="Time Out by The Dave Brubeck Quartet" %}
+      <p class="disco-meta">The Dave Brubeck Quartet · 1959</p>
+      <h3>Time Out</h3>
+      <p>Unexpected rhythms, memorable melodies and a friendly way into experimentation.</p>
+    </article>
+  </div>
+</section>
+
+<figure class="cita">
+  <blockquote>“Jazz isn’t just music; <em>it’s a way of being present.”</em></blockquote>
+  <figcaption>— Personal note</figcaption>
+</figure>
+
+<section class="bloque" aria-labelledby="tornamesa-titulo">
+  <p class="etiqueta"><span class="numero">03</span> Let’s keep the rhythm going</p>
+  <h2 id="tornamesa-titulo">What’s on <em>your turntable?</em></h2>
+  <p class="bloque-intro">Recommendations · Conversations · Sessions</p>
+</section>

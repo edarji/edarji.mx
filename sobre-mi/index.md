@@ -1,6 +1,7 @@
 ---
 layout: pagina
 title: Sobre mí
+ref: sobre-mi   # misma "ref" que su versión en inglés (en/)
 intro: Una vida, varios intereses.
 description: "Soy Eduardo Arriola. Me gustan las ideas que desafían nuestras certezas, la música que nos invita a escuchar con atención y la tecnología que nos permite construir cosas nuevas."
 ---
