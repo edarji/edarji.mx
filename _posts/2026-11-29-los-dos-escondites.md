@@ -1,6 +1,7 @@
 ---
 # Publicación de «Filosofía a contratiempo». Versión definitiva aprobada por el autor (29-nov-2026). Texto sin correcciones editoriales.
 title: "Los dos escondites"
+ref: los-dos-escondites   # misma "ref" que su versión en inglés (en/)
 subtitulo: Sobre Montaigne, Nietzsche y el incómodo oficio de pensar por cuenta propia.
 category: ideas
 coleccion: filosofia-a-contratiempo

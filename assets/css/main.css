@@ -241,6 +241,45 @@ h2 em {
   display: none;
 }
 
+/* Cambio de idioma ES · EN */
+
+.menu {
+  margin-left: auto;
+}
+
+.idioma {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.idioma a,
+.idioma-actual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  color: var(--carbon-suave);
+  text-decoration: none;
+}
+
+.idioma abbr {
+  text-decoration: none;
+}
+
+.idioma a:hover {
+  color: var(--carbon);
+}
+
+.idioma-actual {
+  color: var(--azul);
+  box-shadow: inset 0 -2px 0 var(--ocre);
+}
+
 /* ---------- Botón ---------- */
 
 .boton {
@@ -948,6 +987,20 @@ h2 em {
 
   .logo-cuaderno {
     display: none;
+  }
+
+  /* En móvil: logo, idioma y botón en la primera línea; el menú abierto debajo */
+  .idioma {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .con-menu-compacto .menu-boton {
+    order: 2;
+  }
+
+  .menu {
+    order: 3;
   }
 
   /* Menú compacto solo cuando el JavaScript está activo */

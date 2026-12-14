@@ -1,0 +1,17 @@
+# Menú principal en inglés. "clave" es la categoría de los artículos de esa sección (igual que en español).
+- titulo: Home
+  url: /en/
+- titulo: Ideas
+  url: /en/ideas/
+  clave: ideas
+- titulo: Music
+  url: /en/music/
+  clave: musica
+- titulo: Lab
+  url: /en/lab/
+  clave: laboratorio
+- titulo: Library
+  url: /en/library/
+  clave: biblioteca
+- titulo: About
+  url: /en/about/

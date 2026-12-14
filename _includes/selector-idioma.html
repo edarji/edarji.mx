@@ -1,0 +1,20 @@
+{%- comment -%}
+  Cambio de idioma ES · EN del encabezado. Lleva a la misma página en el otro idioma
+  (si existe, por su "ref"); si no, a la portada de ese idioma.
+{%- endcomment -%}
+{%- include idioma.html -%}
+{%- include traduccion.html -%}
+{%- if idioma == "en" -%}
+  {%- assign destino = traduccion.url | default: site.data.i18n.es.inicio -%}
+{%- else -%}
+  {%- assign destino = traduccion.url | default: site.data.i18n.en.inicio -%}
+{%- endif %}
+<nav class="idioma" aria-label="Idioma · Language">
+  {%- if idioma == "es" %}
+  <span class="idioma-actual" aria-current="true"><abbr title="Español">ES</abbr></span>
+  <a href="{{ destino | relative_url }}" hreflang="en" lang="en"><abbr title="English">EN</abbr></a>
+  {%- else %}
+  <a href="{{ destino | relative_url }}" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a>
+  <span class="idioma-actual" aria-current="true"><abbr title="English">EN</abbr></span>
+  {%- endif %}
+</nav>

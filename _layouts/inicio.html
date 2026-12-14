@@ -1,18 +1,18 @@
 ---
 layout: base
 ---
+{%- include idioma.html %}
 <section class="hero" aria-labelledby="hero-titulo">
   <div class="hero-interior contenedor">
     <div class="hero-texto">
-      <p class="etiqueta">{{ site.tagline }}</p>
+      <p class="etiqueta">{{ t.tagline }}</p>
       <h1 id="hero-titulo" class="hero-titulo">
-        <span>Pensar</span>
-        <span>Crear</span>
-        <span>Aprender</span>
-        <span class="acento">Compartir</span>
+        {%- for palabra in t.hero %}
+        <span{% if forloop.last %} class="acento"{% endif %}>{{ palabra }}</span>
+        {%- endfor %}
       </h1>
-      <p class="hero-intro">{{ site.description }}</p>
-      <a class="boton" href="#areas">Explorar el cuaderno <span aria-hidden="true">↓</span></a>
+      <p class="hero-intro">{{ t.description }}</p>
+      <a class="boton" href="#areas">{{ t.explorar }} <span aria-hidden="true">↓</span></a>
     </div>
     <div class="hero-imagen">
       {% include figura.html foto=site.data.fotos.portada clase="hero-foto" sizes="(max-width: 800px) min(100vw, 416px), (max-width: 1280px) 48vw, 600px" prioridad=true %}
@@ -22,25 +22,24 @@ layout: base
 
 <section class="recientes contenedor" aria-labelledby="recientes-titulo">
   <header class="bloque-cabecera">
-    <p class="etiqueta">Exploraciones recientes</p>
-    <h2 id="recientes-titulo">Lo último en el cuaderno</h2>
+    <p class="etiqueta">{{ t.recientes_etiqueta }}</p>
+    <h2 id="recientes-titulo">{{ t.recientes_titulo }}</h2>
   </header>
-  {%- assign recientes = site.posts | slice: 0, 3 %}
-  {% include lista-entradas.html entradas=recientes %}
+  {% include lista-entradas.html entradas=site.posts limite=3 %}
 </section>
 
 <section class="areas" id="areas" aria-labelledby="areas-titulo">
   <img class="areas-mural" src="{{ '/assets/img/nada-por-aqui-1536.webp' | relative_url }}"
     srcset="{{ '/assets/img/nada-por-aqui-768.webp' | relative_url }} 768w, {{ '/assets/img/nada-por-aqui-1536.webp' | relative_url }} 1536w"
     sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async"
-    alt="En el muro, «nada por aqui ↗» apunta a una grieta que se abre a una alberca. Un nadador de gorra blanca cruza el carril y un cisne negro asoma en un azulejo." />
+    alt="{{ t.mural_alt }}" />
   <div class="areas-interior contenedor">
     <header class="bloque-cabecera">
-      <p class="etiqueta">Áreas del cuaderno</p>
-      <h2 id="areas-titulo">Por dónde empezar</h2>
+      <p class="etiqueta">{{ t.areas_etiqueta }}</p>
+      <h2 id="areas-titulo">{{ t.areas_titulo }}</h2>
     </header>
     <ul class="areas-rejilla">
-      {%- for area in site.data.areas %}
+      {%- for area in areas %}
       <li class="area">
         <a href="{{ area.url | relative_url }}">
           <span class="area-titulo">{{ area.titulo }}</span>

@@ -1,9 +1,10 @@
 ---
 layout: base
 ---
+{%- include idioma.html %}
 <article class="contenedor-lectura pagina">
   <header class="seccion-cabecera">
-    <p class="etiqueta">{{ site.tagline }}</p>
+    <p class="etiqueta">{{ t.tagline }}</p>
     <h1>{{ page.title }}</h1>
     {%- if page.intro %}<p class="seccion-intro">{{ page.intro }}</p>{% endif %}
   </header>

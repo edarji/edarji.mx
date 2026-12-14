@@ -1,5 +1,6 @@
 ---
 title: "La incertidumbre como materia prima"
+ref: la-incertidumbre-como-materia-prima   # misma "ref" que su versión en inglés (en/)
 category: ideas
 resumen: Una reflexión a partir de Nietzsche y Schopenhauer.
 ---

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Define el idioma de la página actual. Después de {% include idioma.html %} quedan disponibles:
+  idioma ("es" o "en"), t (textos de _data/i18n.yml), nav (menú) y areas (tarjetas de la portada).
+  Las páginas en inglés viven en en/ y reciben lang: en desde _config.yml.
+{%- endcomment -%}
+{%- if page.lang == "en" -%}
+  {%- assign idioma = "en" -%}
+  {%- assign nav = site.data.en.navegacion -%}
+  {%- assign areas = site.data.en.areas -%}
+{%- else -%}
+  {%- assign idioma = "es" -%}
+  {%- assign nav = site.data.navegacion -%}
+  {%- assign areas = site.data.areas -%}
+{%- endif -%}
+{%- assign t = site.data.i18n[idioma] -%}

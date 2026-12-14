@@ -1,5 +1,6 @@
 ---
 title: "El último invento de Prometeo"
+ref: el-ultimo-invento-de-prometeo   # misma "ref" que su versión en inglés (en/)
 subtitulo: Sobre el fuego, la inteligencia artificial y nuestra peligrosa costumbre de jugar a ser dioses.
 category: ideas
 coleccion: filosofia-a-contratiempo

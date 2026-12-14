@@ -3,10 +3,12 @@
 # Las claves "hero" y "musica" se conservan para no tocar las plantillas.
 # Mientras "archivo" esté vacío, la página muestra un marco que avisa que la imagen está pendiente.
 # Para cambiar una imagen: ver docs/fotografias.md
+# alt_en es el texto alternativo de la versión en inglés del sitio.
 hero:
   archivo: "pintura-contemplativa"   # oil_paint_impasto_style_portrait_in_thick_express.png
   original: oil_paint_impasto_style_portrait_in_thick_express.png
   alt: "Pintura expresionista de empaste grueso: un hombre de cabello canoso y lentes, sentado en un sillón azul, apoya la barbilla en la mano con gesto pensativo; a su lado descansa un saxofón dorado."
+  alt_en: "Expressionist painting in thick impasto: a gray-haired man with glasses, seated in a blue armchair, rests his chin on his hand in a thoughtful pose; a golden saxophone rests beside him."
   ancho: 1122
   alto: 1402
   posicion: center
@@ -14,6 +16,7 @@ musica:
   archivo: "pintura-saxofonista"     # a_painted_impasto_oil_style_image_identical_in_com.png
   original: a_painted_impasto_oil_style_image_identical_in_com.png
   alt: "Pintura expresionista en azules y crema: un hombre de cabello canoso y lentes toca el saxofón sentado en un sillón, con pinceladas gruesas y formas simplificadas."
+  alt_en: "Expressionist painting in blues and cream: a gray-haired man with glasses plays the saxophone seated in an armchair, with thick brushstrokes and simplified forms."
   ancho: 1122
   alto: 1402
   posicion: center
@@ -21,11 +24,13 @@ jazz:
   archivo: "pintura-sombrero"        # a_painterly_impressionist_oil_brushstroke_style_i.png (agregada por Lalo, 5-nov-2026)
   original: a_painterly_impressionist_oil_brushstroke_style_i.png
   alt: "Pintura de pincelada suelta en azules, crema y naranjas: un hombre de cabello canoso, con sombrero claro, camisa blanca y tirantes, toca el saxofón con los ojos cerrados."
+  alt_en: "Loosely brushed painting in blues, cream and oranges: a gray-haired man in a light hat, white shirt and suspenders plays the saxophone with his eyes closed."
   ancho: 1118
   alto: 1407
   posicion: center
 portada:
   archivo: "saxofonista-mural-translucido"
   alt: "Eduardo Arriola toca un saxofón alto dorado. El muro y el sillón azul se ven a través de su figura translúcida."
+  alt_en: "Eduardo Arriola plays a golden alto saxophone. The wall and the blue armchair show through his translucent figure."
   ancho: 1086
   alto: 1448

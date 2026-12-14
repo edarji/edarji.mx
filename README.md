@@ -10,6 +10,7 @@ Sitio estático construido con **Jekyll**, que GitHub Pages compila automáticam
 | Entender cómo está hecho | [docs/arquitectura.md](docs/arquitectura.md) |
 | Deshacer un cambio publicado | [docs/revertir.md](docs/revertir.md) |
 | Actualizar las guías para huéspedes de Airbnb | [docs/huespedes.md](docs/huespedes.md) |
+| Traducir o publicar en inglés | [docs/idiomas.md](docs/idiomas.md) |
 
 ## Vista previa en tu Mac (opcional)
 

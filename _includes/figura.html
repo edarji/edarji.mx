@@ -4,7 +4,9 @@
   Las versiones las genera scripts/optimizar_fotos.py como assets/img/<archivo>-<ancho>.<formato>
   Si la foto aún no existe (archivo vacío), muestra un marco de "fotografía pendiente".
 {%- endcomment -%}
+{%- include idioma.html -%}
 {%- assign f = include.foto -%}
+{%- if idioma == "en" and f.alt_en %}{% assign alt = f.alt_en %}{% else %}{% assign alt = f.alt %}{% endif -%}
 {%- assign anchos = "480,800,1200" | split: "," -%}
 {%- assign formatos = "avif,webp" | split: "," -%}
 <figure class="figura {{ include.clase }}">
@@ -13,11 +15,11 @@
     {%- for formato in formatos %}
     <source type="image/{{ formato }}" sizes="{{ include.sizes }}" srcset="{% for w in anchos %}{{ '/assets/img/' | append: f.archivo | append: '-' | append: w | append: '.' | append: formato | relative_url }} {{ w | plus: 0 | at_most: f.ancho }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" />
     {%- endfor %}
-    <img src="{{ '/assets/img/' | append: f.archivo | append: '-1200.jpg' | relative_url }}" sizes="{{ include.sizes }}" srcset="{% for w in anchos %}{{ '/assets/img/' | append: f.archivo | append: '-' | append: w | append: '.jpg' | relative_url }} {{ w | plus: 0 | at_most: f.ancho }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" alt="{{ f.alt }}" width="{{ f.ancho }}" height="{{ f.alto }}" style="object-position: {{ f.posicion | default: 'center' }}"{% if include.prioridad %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" />
+    <img src="{{ '/assets/img/' | append: f.archivo | append: '-1200.jpg' | relative_url }}" sizes="{{ include.sizes }}" srcset="{% for w in anchos %}{{ '/assets/img/' | append: f.archivo | append: '-' | append: w | append: '.jpg' | relative_url }} {{ w | plus: 0 | at_most: f.ancho }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" alt="{{ alt }}" width="{{ f.ancho }}" height="{{ f.alto }}" style="object-position: {{ f.posicion | default: 'center' }}"{% if include.prioridad %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" />
   </picture>
   {%- else %}
-  <div class="foto-pendiente" role="img" aria-label="Fotografía pendiente">
-    <span class="foto-pendiente-titulo">Fotografía original pendiente</span>
+  <div class="foto-pendiente" role="img" aria-label="{{ t.foto_pendiente }}">
+    <span class="foto-pendiente-titulo">{{ t.foto_pendiente_titulo }}</span>
     <span class="foto-pendiente-archivo">{{ f.original }}</span>
   </div>
   {%- endif %}

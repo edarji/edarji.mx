@@ -1,0 +1,71 @@
+# Textos de la interfaz en cada idioma (español = es, inglés = en).
+# Las plantillas los leen con {{ t.clave }}; "t" se define en _includes/idioma.html.
+# Para corregir una traducción de la interfaz, cambia el texto aquí y se actualiza en todo el sitio.
+es:
+  codigo: es
+  inicio: /
+  tagline: El Cuaderno Abierto
+  description: Un cuaderno abierto para explorar la música, las ideas, la tecnología y la vida en el mismo lugar.
+  lema: Pensar. Crear. Aprender. Compartir.
+  hero: [Pensar, Crear, Aprender, Compartir]
+  explorar: Explorar el cuaderno
+  recientes_etiqueta: Exploraciones recientes
+  recientes_titulo: Lo último en el cuaderno
+  areas_etiqueta: Áreas del cuaderno
+  areas_titulo: Por dónde empezar
+  mural_alt: "En el muro, «nada por aqui ↗» apunta a una grieta que se abre a una alberca. Un nadador de gorra blanca cruza el carril y un cisne negro asoma en un azulejo."
+  saltar: Saltar al contenido
+  abrir_menu: Abrir menú
+  cerrar_menu: Cerrar menú
+  navegacion: Navegación principal
+  entradas: Entradas
+  entrada: entrada
+  entradas_plural: entradas
+  colecciones: Colecciones
+  coleccion: Colección
+  exploracion: Exploración
+  exploracion_url: /exploracion/
+  formato_fecha: "%d/%m/%Y"
+  vacio_titulo: Las primeras páginas están por escribirse.
+  vacio_texto: Este espacio está tomando forma. Pronto encontrarás aquí ideas, lecturas, proyectos y experiencias que quiero compartir.
+  perfil: Perfil profesional en edarji.net
+  feed: /feed.xml
+  foto_pendiente: Fotografía pendiente
+  foto_pendiente_titulo: Fotografía original pendiente
+  escuchar: Escuchar
+  en_spotify: en Spotify
+  idioma_etiqueta: Idioma
+en:
+  codigo: en
+  inicio: /en/
+  tagline: The Open Notebook
+  description: An open notebook for exploring music, ideas, technology and life in one place.
+  lema: Think. Create. Learn. Share.
+  hero: [Think, Create, Learn, Share]
+  explorar: Explore the notebook
+  recientes_etiqueta: Recent explorations
+  recientes_titulo: Latest in the notebook
+  areas_etiqueta: Areas of the notebook
+  areas_titulo: Where to start
+  mural_alt: "On the wall, “nada por aqui ↗” (“nothing here ↗”) points to a crack that opens onto a swimming pool. A swimmer in a white cap crosses the lane and a black swan peeks out from a tile."
+  saltar: Skip to content
+  abrir_menu: Open menu
+  cerrar_menu: Close menu
+  navegacion: Main navigation
+  entradas: Entries
+  entrada: entry
+  entradas_plural: entries
+  colecciones: Collections
+  coleccion: Collection
+  exploracion: Exploration
+  exploracion_url: /en/exploration/
+  formato_fecha: "%B %-d, %Y"
+  vacio_titulo: The first pages are yet to be written.
+  vacio_texto: This space is taking shape. Soon you’ll find ideas, readings, projects and experiences I want to share.
+  perfil: Professional profile at edarji.net
+  feed: /feed/en.xml
+  foto_pendiente: Photograph pending
+  foto_pendiente_titulo: Original photograph pending
+  escuchar: Listen to
+  en_spotify: on Spotify
+  idioma_etiqueta: Language

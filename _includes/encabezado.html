@@ -1,23 +1,25 @@
+{%- include idioma.html -%}
 <header class="encabezado">
   <div class="contenedor encabezado-fila">
-    <a class="logo" href="{{ '/' | relative_url }}">
+    <a class="logo" href="{{ t.inicio | relative_url }}">
       <span class="logo-firma">Edarji</span>
-      <span class="logo-cuaderno">{{ site.tagline }}</span>
+      <span class="logo-cuaderno">{{ t.tagline }}</span>
     </a>
-    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
-      <span class="sr-only">Abrir menú</span>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal" data-abrir="{{ t.abrir_menu }}" data-cerrar="{{ t.cerrar_menu }}" hidden>
+      <span class="sr-only">{{ t.abrir_menu }}</span>
       <span class="menu-linea" aria-hidden="true"></span>
       <span class="menu-linea" aria-hidden="true"></span>
     </button>
-    <nav id="menu-principal" class="menu" aria-label="Navegación principal">
+    <nav id="menu-principal" class="menu" aria-label="{{ t.navegacion }}">
       <ul>
-        {%- for item in site.data.navegacion %}
+        {%- for item in nav %}
         {%- assign actual = false %}
-        {%- if item.url == '/' %}{% if page.url == '/' %}{% assign actual = true %}{% endif %}
+        {%- if item.url == t.inicio %}{% if page.url == t.inicio %}{% assign actual = true %}{% endif %}
         {%- elsif page.url contains item.url %}{% assign actual = true %}{% endif %}
         <li><a href="{{ item.url | relative_url }}"{% if actual %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>
         {%- endfor %}
       </ul>
     </nav>
+    {% include selector-idioma.html %}
   </div>
 </header>

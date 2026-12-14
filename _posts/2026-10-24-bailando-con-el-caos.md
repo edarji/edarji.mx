@@ -1,5 +1,6 @@
 ---
 title: "Bailando con el caos"
+ref: bailando-con-el-caos   # misma "ref" que su versión en inglés (en/)
 category: ideas
 coleccion: filosofia-a-contratiempo
 ilustracion: noche-estrellada

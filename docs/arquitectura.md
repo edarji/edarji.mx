@@ -27,6 +27,7 @@ Sin servidor, sin base de datos, sin GitHub Actions, sin dependencias de JavaScr
 | `assets/js/menu.js` | Solo el menú móvil. Sin JS el menú se ve completo |
 | `scripts/optimizar_fotos.py` | Genera tamaños de foto y borra metadatos (no se publica) |
 | `docs/` | Esta documentación (no se publica) |
+| `en/`, `_data/i18n.yml`, `_data/en/` | Versión en inglés del sitio. Ver [idiomas.md](idiomas.md) |
 
 ## Secciones y categorías
 

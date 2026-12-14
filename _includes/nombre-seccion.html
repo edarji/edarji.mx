@@ -1,4 +1,9 @@
 {%- comment -%} Nombre con acentos de una sección a partir de su clave (p. ej. musica → Música). {%- endcomment -%}
-{%- assign url_seccion = '/' | append: include.clave | append: '/' -%}
-{%- assign item = site.data.navegacion | where: "url", url_seccion | first -%}
+{%- include idioma.html -%}
+{%- if idioma == "en" -%}
+  {%- assign item = nav | where: "clave", include.clave | first -%}
+{%- else -%}
+  {%- assign url_seccion = '/' | append: include.clave | append: '/' -%}
+  {%- assign item = nav | where: "url", url_seccion | first -%}
+{%- endif -%}
 {%- if item %}{{ item.titulo }}{% else %}{{ include.clave | capitalize }}{% endif -%}
