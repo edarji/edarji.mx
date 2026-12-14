@@ -1,13 +1,35 @@
 # Textos fijos de las páginas para huéspedes, en español e inglés.
+
+# Variante tipográfica de las guías (propuesta dirección de arte v2, issue #10):
+#   a = «Cuaderno»: la tipografía del sitio (Barlow Condensed) con jerarquía editorial nueva.
+#   b = «Editorial por casa»: cada propiedad usa su serif de titulares (identidad.tipografia en propiedades.yml).
+tipografia: b
+
+# Mural de la portada /huespedes/ (ilustración original apaisada de ChatGPT, ~16:9).
+# Mientras "archivo" esté vacío se ve un fondo oscuro provisional.
+# Versiones esperadas: assets/img/<archivo>-800.webp, -1600.webp y -1600.jpg
+mural:
+  archivo: ""
+  ancho: 1672
+  alto: 941
+  posicion: "60% center"   # en móvil conserva al centro-derecha (Coyotes, sax, Ángel, Revolución)
 es:
   etiqueta: "Para huéspedes"
+  indice_ceja: "Ciudad de México · Arte, historia y jazz"
+  indice_titulo_1: "Bienvenido"
+  indice_titulo_2: "a casa"
   indice_titulo: "Bienvenido a casa"
-  indice_intro: "Guías de lo que hay cerca de cada una de nuestras casas en Airbnb: lugares que nos gustan y dónde ver qué está pasando estos días."
+  indice_intro: "Una ciudad sobre muchas ciudades. Del antiguo lago a los rascacielos, de los patios coloniales a una noche de jazz. Aquí empieza tu propia historia de la Ciudad de México."
+  indice_casas: "Elige tu casa"
   ver_guia: "Ver la guía"
   lugares: "Lugares cerca"
-  eventos: "Próximos eventos"
-  sin_eventos: "Todavía no anotamos eventos para estas fechas. Estas agendas se actualizan cada semana:"
-  agendas: "Qué está pasando"
+  eventos: "Qué pasa en la ciudad"
+  eventos_ceja: "Durante tu estancia"
+  eventos_intro: "Conciertos, exposiciones y actividades organizados por recintos de la ciudad que puedes disfrutar durante tu estancia. Consulta boletos y horarios en los sitios oficiales."
+  eventos_aviso: "Eventos organizados por los recintos indicados, no por el alojamiento. Cartelera sujeta a cambios."
+  sin_eventos: "Consulta estas carteleras para descubrir qué sucede en la ciudad:"
+  agendas: "Carteleras"
+  organiza: "Organiza"
   mapa: "Ver en el mapa"
   sitio: "Sitio web"
   pendiente: "Guía en preparación: algunos datos están por confirmarse."
@@ -28,13 +50,21 @@ es:
   edificio: "En el edificio"
 en:
   etiqueta: "For guests"
+  indice_ceja: "Mexico City · Art, history & jazz"
+  indice_titulo_1: "Welcome"
+  indice_titulo_2: "home"
   indice_titulo: "Welcome home"
-  indice_intro: "Guides to what's near each of our Airbnb homes: places we love and where to see what's on these days."
+  indice_intro: "A city built upon many cities. From the ancient lake to its skyline, from colonial courtyards to a night of jazz. Your Mexico City story starts here."
+  indice_casas: "Choose your home"
   ver_guia: "Open the guide"
   lugares: "Nearby places"
-  eventos: "Upcoming events"
-  sin_eventos: "We haven't listed events for these dates yet. These agendas are updated every week:"
-  agendas: "What's on"
+  eventos: "What's on in the city"
+  eventos_ceja: "During your stay"
+  eventos_intro: "Concerts, exhibitions and events hosted by independent venues around Mexico City. Check times and tickets directly with the organizers."
+  eventos_aviso: "Events are organized by the listed venues, not by your host. Schedules may change."
+  sin_eventos: "Explore these calendars for what's on around the city:"
+  agendas: "Calendars"
+  organiza: "Hosted by"
   mapa: "View on map"
   sitio: "Website"
   pendiente: "Guide in progress: some details are still being confirmed."
