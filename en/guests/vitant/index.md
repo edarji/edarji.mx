@@ -8,5 +8,5 @@ lang: en
 otra_url: /huespedes/vitant/
 noindex: true
 sitemap: false
-description: "Places and events near Vitant, in Coyoacán."
+description: "Places and events near Vitant, in Xoco."
 ---

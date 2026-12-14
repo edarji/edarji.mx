@@ -25,6 +25,7 @@ es:
     servicios: "Servicios"
   hasta: "al"
   volver: "Todas las casas"
+  edificio: "En el edificio"
 en:
   etiqueta: "For guests"
   indice_titulo: "Welcome home"
@@ -51,3 +52,4 @@ en:
     servicios: "Services"
   hasta: "to"
   volver: "All homes"
+  edificio: "In the building"

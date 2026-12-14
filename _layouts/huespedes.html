@@ -41,6 +41,16 @@ layout: base
   <p class="guia-aviso">{{ t.pendiente }}</p>
   {%- endif %}
   <p class="guia-bienvenida">{{ p.bienvenida[i] }}</p>
+  {%- if p.edificio.size > 0 %}
+  <aside class="guia-edificio" aria-label="{{ t.edificio }}">
+    <p class="guia-categoria">{{ t.edificio }}</p>
+    <ul>
+      {%- for a in p.edificio %}
+      <li>{{ a[i] }}</li>
+      {%- endfor %}
+    </ul>
+  </aside>
+  {%- endif %}
 
   <section class="guia-bloque" aria-labelledby="eventos-titulo">
     <h2 id="eventos-titulo"><span class="guia-numero">01</span> {{ t.eventos }}</h2>
@@ -82,7 +92,8 @@ layout: base
         <h3>{{ l.nombre }}</h3>
         <p>{{ l.texto[i] }}</p>
         <p class="guia-enlaces">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ l.nombre | append: ', ' | append: p.zona.es | url_encode }}">{{ t.mapa }}</a>
+          {%- if l.mapa %}{% assign consulta = l.mapa %}{% else %}{% assign consulta = l.nombre | append: ', ' | append: p.zona.es %}{% endif -%}
+          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ consulta | url_encode }}">{{ t.mapa }}</a>
           {%- if l.enlace != "" and l.enlace %}<a href="{{ l.enlace }}">{{ t.sitio }}</a>{% endif %}
         </p>
       </li>
