@@ -1,0 +1,25 @@
+---
+layout: base
+---
+{%- comment -%} Índice de guías para huéspedes: una tarjeta por propiedad de _data/propiedades.yml. {%- endcomment -%}
+{%- assign i = page.idioma | default: "es" -%}
+{%- assign t = site.data.huespedes[i] -%}
+{%- if i == "en" %}{% assign base = "/en/guests/" %}{% else %}{% assign base = "/huespedes/" %}{% endif -%}
+<header class="seccion-cabecera contenedor">
+  <p class="etiqueta">{{ t.etiqueta }} · <a href="{{ page.otra_url | relative_url }}" lang="{% if i == 'en' %}es{% else %}en{% endif %}">{{ t.otro_idioma }}</a></p>
+  <h1>{{ t.indice_titulo }}</h1>
+  <p class="seccion-intro">{{ t.indice_intro }}</p>
+</header>
+<ul class="guia-casas contenedor">
+  {%- for par in site.data.propiedades %}
+  {%- assign clave = par[0] %}{% assign p = par[1] %}
+  <li class="guia-casa guia-{{ p.identidad.estilo }}" style="{% include huespedes-identidad.html p=p %}">
+    <a href="{{ base | append: clave | append: '/' | relative_url }}">
+      <span class="guia-casa-zona">{{ p.zona[i] }}</span>
+      <span class="guia-casa-nombre">{{ p.nombre }}</span>
+      <span class="guia-casa-lema">{{ p.lema[i] }}</span>
+      <span class="guia-casa-ir">{{ t.ver_guia }} <span aria-hidden="true">→</span></span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
