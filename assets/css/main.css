@@ -1442,3 +1442,20 @@ h2 em {
     transition: none;
   }
 }
+
+.guia-edificio {
+  max-width: 44rem;
+  margin: -1rem 0 clamp(2rem, 5vw, 3.5rem);
+  padding: 1rem 1.25rem;
+  background: var(--papel);
+  border-left: 4px solid var(--azul);
+}
+
+.guia-edificio .guia-categoria {
+  margin: 0 0 0.4rem;
+}
+
+.guia-edificio ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}

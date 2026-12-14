@@ -41,6 +41,16 @@ layout: base
   <p class="guia-aviso">{{ t.pendiente }}</p>
   {%- endif %}
   <p class="guia-bienvenida">{{ p.bienvenida[i] }}</p>
+  {%- if p.edificio.size > 0 %}
+  <aside class="guia-edificio" aria-label="{{ t.edificio }}">
+    <p class="guia-categoria">{{ t.edificio }}</p>
+    <ul>
+      {%- for a in p.edificio %}
+      <li>{{ a[i] }}</li>
+      {%- endfor %}
+    </ul>
+  </aside>
+  {%- endif %}
 
   <section class="guia-bloque" aria-labelledby="eventos-titulo">
     <h2 id="eventos-titulo"><span class="guia-numero">01</span> {{ t.eventos }}</h2>

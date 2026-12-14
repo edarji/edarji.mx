@@ -23,6 +23,9 @@ vitant:
   bienvenida:
     es: "Bienvenido a Vitant. En Xoco conviven dos maneras de descubrir la ciudad: el cine y el diseño contemporáneo de la Cineteca y Mítikah, y, un poco más allá, los jardines, cafés y calles de Coyoacán. Esta guía no quiere enseñarte todo México; quiere ayudarte a elegir bien. Empieza por el cine, deja una tarde para Frida y guarda espacio para un café sin prisa. Todo lo práctico de tu estancia (llegada, reglas, acceso) está en la app de Airbnb."
     en: "Welcome to Vitant. In Xoco, contemporary Mexico City is at your doorstep: the Cineteca's films and architecture, Mítikah's restaurants and design, and, a little farther afield, Coyoacán's leafy streets and cafés. This isn't an endless city directory. It's a considered selection to help you make the most of your stay. Start with a film, save an afternoon for Frida, and leave time for an unhurried coffee. Everything practical about your stay (check-in, house rules, access) is in the Airbnb app."
+  # En el edificio: amenidades confirmadas por Lalo (sin datos de acceso ni ubicación exacta).
+  edificio:
+    - { es: "Estacionamiento de pago en el edificio.", en: "Paid parking available in the building." }
   identidad:
     # Degradado del encabezado: de "a" a "c". "acento" para detalles y subrayados.
     a: "#14202b"
@@ -133,6 +136,9 @@ be-grand-reforma:
   bienvenida:
     es: "Bienvenido a BE GRAND Reforma. Aquí la Ciudad de México cambia de siglo en unas cuantas calles: el Monumento a la Revolución, los grandes museos, la Alameda y las noches de jazz. Hemos elegido algunos lugares que merecen tu tiempo, tanto si vienes por primera vez como si buscas descubrir otra ciudad detrás de los monumentos. Todo lo práctico de tu estancia (llegada, reglas, acceso) está en la app de Airbnb."
     en: "Welcome to BE GRAND Reforma. Within this part of Mexico City, centuries overlap: the Monument to the Revolution, remarkable museums, the Alameda and intimate jazz clubs. These are places worth making time for, whether it's your first visit or you're looking for the city beyond its landmarks. Everything practical about your stay (check-in, house rules, access) is in the Airbnb app."
+  edificio:
+    - { es: "Alberca climatizada y jacuzzi disponibles.", en: "Heated pool and hot tub available." }
+    - { es: "Gimnasio.", en: "Gym." }
   identidad:
     a: "#1b1414"
     b: "#6e1f1b"
