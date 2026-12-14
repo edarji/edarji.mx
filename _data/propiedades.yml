@@ -14,62 +14,58 @@
 
 vitant:
   nombre: Vitant
-  zona: { es: "Coyoacán, Ciudad de México", en: "Coyoacán, Mexico City" }
+  zona: { es: "Xoco, Ciudad de México", en: "Xoco, Mexico City" }
   pendiente: true   # quitar cuando ChatGPT/Lalo confirmen los datos de la propiedad
+  # Anuncio de Airbnb (verificado por ChatGPT, issue #10): https://www.airbnb.com/rooms/1398747140761014587
   lema:
-    es: "Jazz, luz de taller y el corazón de Coyoacán a la vuelta de la esquina."
-    en: "Jazz, workshop light and the heart of Coyoacán around the corner."
+    es: "Cine, diseño y jazz en Xoco. Los jardines de Coyoacán, a un paseo."
+    en: "Film, design and jazz in Xoco. Coyoacán's gardens, a short trip away."
   bienvenida:
-    es: "Bienvenido a Vitant. Reunimos aquí los lugares que nos gustan cerca de casa y dónde consultar qué está pasando estos días en la ciudad. Todo lo práctico de tu estancia (llegada, wifi, reglas) está en la app de Airbnb."
-    en: "Welcome to Vitant. Here are the places we love near home and where to check what's on in the city these days. Everything practical about your stay (check-in, wifi, house rules) is in the Airbnb app."
+    es: "Bienvenido a Vitant. En Xoco conviven dos maneras de descubrir la ciudad: el cine y el diseño contemporáneo de la Cineteca y Mítikah, y, un poco más allá, los jardines, cafés y calles de Coyoacán. Esta guía no quiere enseñarte todo México; quiere ayudarte a elegir bien. Empieza por el cine, deja una tarde para Frida y guarda espacio para un café sin prisa. Todo lo práctico de tu estancia (llegada, reglas, acceso) está en la app de Airbnb."
+    en: "Welcome to Vitant. In Xoco, contemporary Mexico City is at your doorstep: the Cineteca's films and architecture, Mítikah's restaurants and design, and, a little farther afield, Coyoacán's leafy streets and cafés. This isn't an endless city directory. It's a considered selection to help you make the most of your stay. Start with a film, save an afternoon for Frida, and leave time for an unhurried coffee. Everything practical about your stay (check-in, house rules, access) is in the Airbnb app."
   identidad:
     # Degradado del encabezado: de "a" a "c". "acento" para detalles y subrayados.
     a: "#14202b"
     b: "#1f4a5a"
     c: "#b9733a"
     acento: "#e9a556"
-    estilo: industrial   # dibuja retícula fina y remaches (industrial ligero)
+    estilo: industrial   # dibuja retícula fina y foco cálido (industrial ligero)
   ilustracion:
     archivo: ""   # p. ej. "vitant-mural" → assets/img/vitant-mural-1200.webp (ver docs/fotografias.md)
     alt:
       es: ""
       en: ""
-    encargo: "Mural de jazz para Vitant: degradados de azul petróleo a ámbar, industrial ligero (vigas, foco de taller), figurativo realista con un toque de Rafael Cauduro (muro erosionado, trampantojo) y de Banksy (esténcil, ironía discreta). Moderno. Formato 4:5."
+    encargo: "Obra original para Vitant (Xoco, con puente cultural a Coyoacán): «mural boutique mexicano» con superficies erosionadas a la manera de Rafael Cauduro y esténciles urbanos con ironía sutil (referencia general a Banksy, sin copiar obras). Evocaciones de Frida Kahlo y Diego Rivera: azul cobalto, terracota, bugambilias, vegetación, piedra volcánica; motivos de cine por la Cineteca; jazz. Escala íntima, cálida y contemplativa. No representar Vitant en el centro de Coyoacán. Vertical 4:5 con espacio para el titular."
   lugares:
-    - categoria: cultura
-      nombre: Museo Frida Kahlo (Casa Azul)
-      texto:
-        es: "La casa donde nació y vivió Frida Kahlo. Los boletos se compran solo en línea y suelen agotarse: resérvalos con días de anticipación."
-        en: "The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: book a few days ahead."
-      enlace: https://www.museofridakahlo.org.mx/
-      distancia: ""   # p. ej. "15 min a pie" (pendiente)
-    - categoria: cultura
-      nombre: Museo Anahuacalli
-      texto:
-        es: "El templo de piedra volcánica que Diego Rivera diseñó para su colección prehispánica. Menos concurrido que la Casa Azul."
-        en: "The volcanic-stone temple Diego Rivera designed for his pre-Hispanic collection. Less crowded than the Blue House."
-      enlace: https://www.anahuacallimuseo.org/
-      distancia: ""
-    - categoria: musica
-      nombre: Fonoteca Nacional
-      texto:
-        es: "El archivo sonoro de México, en una casona de Francisco Sosa con jardín. Hay escuchas, conciertos y exposiciones."
-        en: "Mexico's national sound archive, in an old house with a garden on Francisco Sosa. Listening sessions, concerts and exhibitions."
-      enlace: https://www.fonotecanacional.gob.mx/
-      distancia: ""
-    - categoria: musica
-      nombre: Sala Nezahualcóyotl (UNAM)
-      texto:
-        es: "Una de las mejores acústicas de América Latina, sede de la OFUNAM, en el Centro Cultural Universitario."
-        en: "One of the finest concert halls in Latin America, home of the UNAM Philharmonic, in the University Cultural Center."
-      enlace: https://musica.unam.mx/
-      distancia: ""
     - categoria: cine
       nombre: Cineteca Nacional
       texto:
-        es: "Cine de autor, clásicos restaurados y ciclos temáticos. Los jardines y la librería valen la visita aunque no entres a una función."
-        en: "Art-house cinema, restored classics and themed series. The gardens and bookshop are worth a visit even without a screening."
+        es: "En el mismo barrio de Xoco: cine de autor, clásicos restaurados y ciclos temáticos. Los jardines, la arquitectura y la librería valen la visita aunque no entres a una función."
+        en: "Right here in Xoco: art-house films, restored classics and themed series. The gardens, architecture and bookshop are worth a visit even without a screening."
       enlace: https://www.cinetecanacional.net/
+      distancia: ""
+    - categoria: compras
+      nombre: Mítikah
+      texto:
+        es: "Restaurantes, tiendas y diseño contemporáneo en Xoco. Práctico para comer bien o resolver compras del día."
+        en: "Restaurants, shops and contemporary design in Xoco. Handy for a good meal or everyday errands."
+      enlace: https://centrocomercial.mitikah.com.mx/
+      distancia: ""
+    - categoria: cultura
+      nombre: Museo Frida Kahlo (Casa Azul)
+      texto:
+        es: "Ya en Coyoacán. La casa donde nació y vivió Frida Kahlo. Los boletos se venden solo en línea y suelen agotarse: cómpralos con días de anticipación."
+        en: "Over in Coyoacán. The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: buy them a few days ahead."
+      enlace: https://www.museofridakahlo.org.mx/
+      mapa: "Museo Frida Kahlo, Coyoacán, Ciudad de México"
+      distancia: ""
+    - categoria: comida
+      nombre: Los Danzantes Coyoacán
+      texto:
+        es: "Cocina mexicana contemporánea frente al Jardín Centenario. Buena opción para una cena especial; conviene reservar en su sitio."
+        en: "Contemporary Mexican cooking facing Jardín Centenario. A good pick for a special dinner; book through their website."
+      enlace: https://www.losdanzantescoyoacan.com/
+      mapa: "Los Danzantes, Parque Centenario 12, Coyoacán, Ciudad de México"
       distancia: ""
     - categoria: paseo
       nombre: Jardín Centenario y Plaza Hidalgo
@@ -77,6 +73,23 @@ vitant:
         es: "El centro de Coyoacán: la fuente de los coyotes, la parroquia de San Juan Bautista y cafés alrededor. Más animado los fines de semana."
         en: "The heart of Coyoacán: the coyote fountain, the parish of San Juan Bautista and cafés all around. Liveliest on weekends."
       enlace: ""
+      mapa: "Jardín Centenario, Coyoacán, Ciudad de México"
+      distancia: ""
+    - categoria: musica
+      nombre: Fonoteca Nacional
+      texto:
+        es: "El archivo sonoro de México, en una casona de Francisco Sosa con jardín. Hay escuchas, conciertos y exposiciones."
+        en: "Mexico's national sound archive, in an old house with a garden on Francisco Sosa street. Listening sessions, concerts and exhibitions."
+      enlace: https://www.fonotecanacional.gob.mx/
+      mapa: "Fonoteca Nacional, Coyoacán, Ciudad de México"
+      distancia: ""
+    - categoria: cultura
+      nombre: Museo Anahuacalli
+      texto:
+        es: "El templo de piedra volcánica que Diego Rivera diseñó para su colección prehispánica. Menos concurrido que la Casa Azul."
+        en: "The volcanic-stone temple Diego Rivera designed for his pre-Hispanic collection. Less crowded than the Blue House."
+      enlace: https://www.anahuacallimuseo.org/
+      mapa: "Museo Anahuacalli, Coyoacán, Ciudad de México"
       distancia: ""
     - categoria: paseo
       nombre: Viveros de Coyoacán
@@ -84,16 +97,10 @@ vitant:
         es: "Un vivero forestal convertido en parque para caminar o correr bajo los árboles. Ideal por la mañana."
         en: "A tree nursery turned park for walking or running in the shade. Best in the morning."
       enlace: ""
-      distancia: ""
-    - categoria: comida
-      nombre: Mercado de Coyoacán
-      texto:
-        es: "Tostadas, jugos y antojitos en un mercado de barrio de verdad."
-        en: "Tostadas, fresh juices and street snacks in a real neighborhood market."
-      enlace: ""
+      mapa: "Viveros de Coyoacán, Ciudad de México"
       distancia: ""
   # Eventos con fecha. Se ocultan solos al pasar la fecha "hasta" (o "fecha" si no hay "hasta").
-  # Formato:
+  # Publicar solo con fecha y enlace oficial verificados. Formato:
   # - fecha: 2027-01-15
   #   hasta: 2027-01-20        # opcional
   #   nombre: "..."
@@ -102,29 +109,30 @@ vitant:
   #   enlace: https://...
   eventos: []
   agendas:
+    - nombre: Cineteca Nacional
+      texto: { es: "Cartelera de funciones, que cambia cada semana.", en: "Screening schedule, updated weekly." }
+      enlace: https://www.cinetecanacional.net/
     - nombre: Cartelera de la Ciudad de México
       texto: { es: "Agenda oficial de turismo de la ciudad: conciertos, exposiciones y festivales.", en: "The city's official tourism agenda: concerts, exhibitions and festivals." }
       enlace: https://mexicocity.cdmx.gob.mx/
     - nombre: Cultura UNAM
-      texto: { es: "Teatro, danza, música y cine en Ciudad Universitaria, muy cerca de Coyoacán.", en: "Theater, dance, music and film at the UNAM campus, close to Coyoacán." }
+      texto: { es: "Teatro, danza, música y cine en Ciudad Universitaria, al sur.", en: "Theater, dance, music and film at the UNAM campus, to the south." }
       enlace: https://cultura.unam.mx/
-    - nombre: Cineteca Nacional
-      texto: { es: "Cartelera semanal de funciones.", en: "Weekly screening schedule." }
-      enlace: https://www.cinetecanacional.net/
     - nombre: Alcaldía Coyoacán
-      texto: { es: "Eventos gratuitos en plazas y casas de cultura del barrio.", en: "Free events in the neighborhood's squares and cultural centers." }
+      texto: { es: "Eventos gratuitos en plazas y casas de cultura de Coyoacán.", en: "Free events in Coyoacán's squares and cultural centers." }
       enlace: https://coyoacan.cdmx.gob.mx/
 
 be-grand-reforma:
   nombre: BE GRAND Reforma
   zona: { es: "Reforma y Tabacalera, Ciudad de México", en: "Reforma & Tabacalera, Mexico City" }
-  pendiente: true   # confirmar nombre exacto y datos con ChatGPT/Lalo
+  pendiente: true   # quitar cuando ChatGPT/Lalo confirmen los datos de la propiedad
+  # Anuncio de Airbnb (verificado por ChatGPT, issue #10): https://www.airbnb.com/rooms/1127009729441440131
   lema:
     es: "Frente al Monumento a la Revolución, a un paseo del Ángel."
     en: "Facing the Monument to the Revolution, a stroll from the Angel."
   bienvenida:
-    es: "Bienvenido a BE GRAND Reforma. Desde aquí la ciudad se camina: el Monumento a la Revolución enfrente, Reforma y el Ángel de la Independencia a unas cuadras, y el Centro Histórico del otro lado de la Alameda. Todo lo práctico de tu estancia está en la app de Airbnb."
-    en: "Welcome to BE GRAND Reforma. From here the city is walkable: the Monument to the Revolution across the street, Reforma and the Angel of Independence a few blocks away, and the Historic Center beyond the Alameda. Everything practical about your stay is in the Airbnb app."
+    es: "Bienvenido a BE GRAND Reforma. Aquí la Ciudad de México cambia de siglo en unas cuantas calles: el Monumento a la Revolución, los grandes museos, la Alameda y las noches de jazz. Hemos elegido algunos lugares que merecen tu tiempo, tanto si vienes por primera vez como si buscas descubrir otra ciudad detrás de los monumentos. Todo lo práctico de tu estancia (llegada, reglas, acceso) está en la app de Airbnb."
+    en: "Welcome to BE GRAND Reforma. Within this part of Mexico City, centuries overlap: the Monument to the Revolution, remarkable museums, the Alameda and intimate jazz clubs. These are places worth making time for, whether it's your first visit or you're looking for the city beyond its landmarks. Everything practical about your stay (check-in, house rules, access) is in the Airbnb app."
   identidad:
     a: "#1b1414"
     b: "#6e1f1b"
@@ -136,14 +144,45 @@ be-grand-reforma:
     alt:
       es: ""
       en: ""
-    encargo: "Mural de jazz para BE GRAND Reforma: la cúpula art déco del Monumento a la Revolución y la silueta dorada del Ángel de la Independencia al fondo; rojos profundos, oro y negro; guiños revolucionarios (cartel tipográfico, papel picado, grabado del Taller de Gráfica Popular) mezclados con un saxofonista. Moderno, elegante. Formato 4:5."
+    encargo: "Obra original para BE GRAND Reforma (Tabacalera): energía compositiva a la manera de Siqueiros (perspectivas dramáticas, diagonales, figuras monumentales en movimiento, sin copiar obras concretas); arquitectura del Monumento a la Revolución y silueta del Ángel de la Independencia; rojo óxido, azul noche, negro y oro cálido; cartel gráfico revolucionario; jazz urbano. Vertical 4:5 con espacio para el titular."
   lugares:
     - categoria: cultura
       nombre: Monumento a la Revolución y su mirador
       texto:
-        es: "Justo enfrente. Sube al mirador de la cúpula al atardecer y visita el Museo Nacional de la Revolución en el sótano. Por las noches la plaza tiene fuentes iluminadas."
-        en: "Right across the street. Ride up to the dome's lookout at sunset and visit the National Museum of the Revolution underneath. At night the plaza's fountains light up."
+        es: "Justo enfrente. Sube al mirador de la cúpula al atardecer y visita el Museo Nacional de la Revolución en el sótano (entradas separadas). Por las noches la plaza tiene fuentes iluminadas."
+        en: "Right across the street. Ride up to the dome's lookout at sunset and visit the National Museum of the Revolution underneath (separate tickets). At night the plaza's fountains light up."
       enlace: https://www.mrm.mx/
+      distancia: ""
+    - categoria: musica
+      nombre: Parker & Lenox
+      texto:
+        es: "Jazz en vivo de martes a sábado en la colonia Juárez. Consulta la cartelera y compra boletos en su sitio."
+        en: "Live jazz Tuesday to Saturday in Colonia Juárez. Check the lineup and buy tickets on their website."
+      enlace: https://parkerandlenox.com/cartelera
+      mapa: "Parker & Lenox, General Prim 100, Juárez, Ciudad de México"
+      distancia: ""
+    - categoria: musica
+      nombre: Zinco Jazz Club
+      texto:
+        es: "Club de jazz subterráneo en el Centro Histórico, con funciones por la noche."
+        en: "An underground jazz club in the Historic Center, with shows at night."
+      enlace: https://zincojazz.com/
+      mapa: "Zinco Jazz Club, Motolinía 20, Centro Histórico, Ciudad de México"
+      distancia: ""
+    - categoria: comida
+      nombre: El Cardenal Alameda
+      texto:
+        es: "Desayuno mexicano clásico (chocolate, pan dulce, escamoles en temporada) frente a la Alameda. Abre de 8:00 a 18:30."
+        en: "Classic Mexican breakfast (hot chocolate, sweet bread, escamoles in season) facing the Alameda. Open 8 am to 6:30 pm."
+      enlace: https://www.restauranteelcardenal.com/espacios/alameda
+      mapa: "El Cardenal, Avenida Juárez 70, Centro, Ciudad de México"
+      distancia: ""
+    - categoria: musica
+      nombre: Palacio de Bellas Artes
+      texto:
+        es: "Ópera, conciertos y el Ballet Folklórico de México, más los murales de Rivera, Orozco y Siqueiros. Al otro lado de la Alameda."
+        en: "Opera, concerts and the Ballet Folklórico de México, plus murals by Rivera, Orozco and Siqueiros. Across the Alameda park."
+      enlace: https://palacio.inba.gob.mx/
       distancia: ""
     - categoria: cultura
       nombre: Museo Nacional de San Carlos
@@ -158,20 +197,15 @@ be-grand-reforma:
         es: "El símbolo de la ciudad. Los domingos por la mañana Reforma se cierra a los coches y se llena de bicicletas (Muévete en Bici)."
         en: "The city's icon. On Sunday mornings Reforma closes to cars and fills with bikes (Muévete en Bici)."
       enlace: ""
-      distancia: ""
-    - categoria: musica
-      nombre: Palacio de Bellas Artes
-      texto:
-        es: "Ópera, conciertos y el Ballet Folklórico de México, más los murales de Rivera, Orozco y Siqueiros. Al otro lado de la Alameda."
-        en: "Opera, concerts and the Ballet Folklórico de México, plus murals by Rivera, Orozco and Siqueiros. Across the Alameda park."
-      enlace: https://palacio.inba.gob.mx/
+      mapa: "Ángel de la Independencia, Ciudad de México"
       distancia: ""
     - categoria: paseo
       nombre: Alameda Central y Centro Histórico
       texto:
-        es: "El parque más antiguo de América; de ahí, Madero peatonal hasta el Zócalo."
+        es: "El parque más antiguo de América; de ahí, la calle peatonal Madero lleva hasta el Zócalo."
         en: "The oldest public park in the Americas; from there, pedestrian Madero street leads to the Zócalo."
       enlace: ""
+      mapa: "Alameda Central, Ciudad de México"
       distancia: ""
     - categoria: cultura
       nombre: Museo Nacional de Antropología
@@ -179,15 +213,35 @@ be-grand-reforma:
         es: "Imprescindible. En el Bosque de Chapultepec, siguiendo Reforma hacia el poniente. Reserva al menos medio día."
         en: "A must. In Chapultepec Park, following Reforma west. Plan at least half a day."
       enlace: https://www.mna.inah.gob.mx/
+      mapa: "Museo Nacional de Antropología, Ciudad de México"
       distancia: ""
-  eventos: []
+  # Verificados en las carteleras oficiales el 14-dic-2026.
+  eventos:
+    - fecha: 2026-12-16
+      nombre: "Jacob Wick Quartet"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Jazz en vivo, presentando «I'll make you coffee while you still sleep»."
+        en: "Live jazz, presenting “I'll make you coffee while you still sleep”."
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2026-12-18
+      hasta: 2026-12-19
+      nombre: "Zinco Big Band · Especial navideño"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
+        en: "The house big band, led by Christian Bernard, with its Christmas program."
+      enlace: https://zincojazz.com/
   agendas:
-    - nombre: Cartelera de la Ciudad de México
-      texto: { es: "Agenda oficial de turismo de la ciudad: conciertos, exposiciones y festivales.", en: "The city's official tourism agenda: concerts, exhibitions and festivals." }
-      enlace: https://mexicocity.cdmx.gob.mx/
+    - nombre: Parker & Lenox
+      texto: { es: "Cartelera de jazz, de martes a sábado.", en: "Jazz lineup, Tuesday to Saturday." }
+      enlace: https://parkerandlenox.com/cartelera
+    - nombre: Zinco Jazz Club
+      texto: { es: "Programación del club en el Centro Histórico.", en: "The Historic Center club's schedule." }
+      enlace: https://zincojazz.com/
     - nombre: Palacio de Bellas Artes
       texto: { es: "Funciones de ópera, danza y conciertos.", en: "Opera, dance and concert schedule." }
       enlace: https://palacio.inba.gob.mx/
-    - nombre: Monumento a la Revolución
-      texto: { es: "Horarios del mirador y actividades en la plaza.", en: "Lookout hours and events on the plaza." }
-      enlace: https://www.mrm.mx/
+    - nombre: Cartelera de la Ciudad de México
+      texto: { es: "Agenda oficial de turismo de la ciudad: conciertos, exposiciones y festivales.", en: "The city's official tourism agenda: concerts, exhibitions and festivals." }
+      enlace: https://mexicocity.cdmx.gob.mx/

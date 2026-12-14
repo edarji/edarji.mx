@@ -5,7 +5,7 @@ Páginas bilingües con lugares y eventos cerca de cada propiedad:
 | Página | Español | English |
 |---|---|---|
 | Índice | `/huespedes/` | `/en/guests/` |
-| Vitant (Coyoacán) | `/huespedes/vitant/` | `/en/guests/vitant/` |
+| Vitant (Xoco) | `/huespedes/vitant/` | `/en/guests/vitant/` |
 | BE GRAND Reforma | `/huespedes/be-grand-reforma/` | `/en/guests/be-grand-reforma/` |
 
 No están en el menú, no se indexan en buscadores (`noindex`) ni aparecen en el sitemap: el huésped llega por la postal con QR o por el mensaje de Airbnb.
@@ -19,6 +19,11 @@ No están en el menú, no se indexan en buscadores (`noindex`) ni aparecen en el
 - `huespedes/<clave>/index.md` y `en/guests/<clave>/index.md`: una página por idioma y propiedad (solo front matter).
 - Estilos: bloque «Guías para huéspedes» al final de `assets/css/main.css`.
 - `docs/postales/`: códigos QR de cada propiedad (apuntan a la versión en español, que tiene el botón «Read in English» arriba).
+
+## Mapa de cada lugar
+
+El enlace «Ver en el mapa» busca en Google Maps `nombre, zona de la propiedad`. Si el lugar está en otra zona
+(p. ej. la Casa Azul para Vitant, que está en Xoco), agregar `mapa: "Nombre, colonia, Ciudad de México"` al lugar.
 
 ## Agregar un evento
 

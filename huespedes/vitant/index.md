@@ -8,5 +8,5 @@ lang: es
 otra_url: /en/guests/vitant/
 noindex: true
 sitemap: false
-description: "Lugares y eventos cerca de Vitant, en Coyoacán."
+description: "Lugares y eventos cerca de Vitant, en Xoco."
 ---
