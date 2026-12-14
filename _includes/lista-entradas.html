@@ -1,11 +1,19 @@
 {%- comment -%}
-  Lista de entradas. Parámetro: entradas (lista). Sin entradas, muestra el mensaje de site.vacio (_config.yml).
+  Lista de entradas. Parámetro: entradas (lista). Sin entradas, muestra el mensaje "vacío" de _data/i18n.yml.
+  Solo muestra las entradas del idioma de la página (las de en/_posts/ llevan lang: en).
 {%- endcomment -%}
-{%- if include.entradas.size > 0 %}
+{%- include idioma.html -%}
+{%- if idioma == "en" -%}
+  {%- assign lista = include.entradas | where: "lang", "en" -%}
+{%- else -%}
+  {%- assign lista = include.entradas | where_exp: "e", "e.lang != 'en'" -%}
+{%- endif -%}
+{%- if include.limite -%}{%- assign lista = lista | slice: 0, include.limite -%}{%- endif -%}
+{%- if lista.size > 0 %}
 <ol class="entradas">
-  {%- for e in include.entradas %}
+  {%- for e in lista %}
   <li class="entrada">
-    <p class="entrada-meta"><span>{% assign clave = e.categories | first %}{% include nombre-seccion.html clave=clave %}</span>{% assign col = site.data.colecciones[e.coleccion] %}{% if col %} · <span>{{ col.titulo }}</span>{% endif %} · <time datetime="{{ e.date | date_to_xmlschema }}">{{ e.date | date: '%d/%m/%Y' }}</time></p>
+    <p class="entrada-meta"><span>{% assign clave = e.categories | last %}{% include nombre-seccion.html clave=clave %}</span>{% assign col = site.data.colecciones[e.coleccion] %}{% if col %} · <span>{% if idioma == "en" %}{{ col.titulo_en | default: col.titulo }}{% else %}{{ col.titulo }}{% endif %}</span>{% endif %} · <time datetime="{{ e.date | date_to_xmlschema }}">{{ e.date | date: t.formato_fecha }}</time></p>
     <h3 class="entrada-titulo"><a href="{{ e.url | relative_url }}">{{ e.title }}</a></h3>
     {%- if e.resumen %}<p class="entrada-resumen">{{ e.resumen }}</p>{% endif %}
   </li>
@@ -13,7 +21,7 @@
 </ol>
 {%- else %}
 <div class="vacio">
-  <p class="vacio-titulo">{{ site.vacio.titulo }}</p>
-  <p>{{ site.vacio.texto }}</p>
+  <p class="vacio-titulo">{{ t.vacio_titulo }}</p>
+  <p>{{ t.vacio_texto }}</p>
 </div>
 {%- endif %}

@@ -4,7 +4,7 @@
 {%- endcomment -%}
 <figure class="ilustracion ilustracion-noche">
   <svg viewBox="0 0 1200 560" role="img" aria-labelledby="ilustracion-noche-titulo" focusable="false" preserveAspectRatio="xMidYMid slice">
-    <title id="ilustracion-noche-titulo">Ilustración inspirada en La noche estrellada de Van Gogh: un cielo azul profundo con remolinos, estrellas y una luna ocres sobre un pueblo dormido y un ciprés oscuro.</title>
+    <title id="ilustracion-noche-titulo">{% if page.lang == "en" %}Illustration inspired by Van Gogh’s The Starry Night: a deep blue sky with swirls, ochre stars and moon over a sleeping village and a dark cypress.{% else %}Ilustración inspirada en La noche estrellada de Van Gogh: un cielo azul profundo con remolinos, estrellas y una luna ocres sobre un pueblo dormido y un ciprés oscuro.{% endif %}</title>
     <defs>
       <linearGradient id="noche-cielo" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#0b2340" />

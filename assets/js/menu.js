@@ -11,7 +11,8 @@ boton.hidden = false;
 function abrirMenu(abierto) {
   menu.classList.toggle('abierto', abierto);
   boton.setAttribute('aria-expanded', String(abierto));
-  etiqueta.textContent = abierto ? 'Cerrar menú' : 'Abrir menú';
+  // Los textos vienen del botón (data-abrir / data-cerrar) para que sirvan en español y en inglés.
+  etiqueta.textContent = abierto ? (boton.dataset.cerrar || 'Cerrar menú') : (boton.dataset.abrir || 'Abrir menú');
 }
 
 boton.addEventListener('click', () => abrirMenu(!menu.classList.contains('abierto')));

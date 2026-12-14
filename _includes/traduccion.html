@@ -1,0 +1,10 @@
+{%- comment -%}
+  Busca la versión de esta página en el otro idioma. Dos páginas son traducción una de otra
+  cuando comparten el mismo "ref" en su encabezado (p. ej. ref: sobre-mi). Deja en "traduccion"
+  esa página, o nada si todavía no existe.
+{%- endcomment -%}
+{%- assign traduccion = nil -%}
+{%- if page.ref -%}
+  {%- assign candidatos = site.pages | concat: site.posts | where: "ref", page.ref -%}
+  {%- for c in candidatos -%}{%- if c.url != page.url -%}{%- assign traduccion = c -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
