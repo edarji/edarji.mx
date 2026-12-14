@@ -14,7 +14,17 @@ layout: base
 {%- if site.data.huespedes.tipografia == "b" %}{% assign tipo = p.identidad.tipografia | default: "cuaderno" %}{% else %}{% assign tipo = "cuaderno" %}{% endif -%}
 <div class="guia-pagina tipo-{{ tipo }}" style="{% include huespedes-identidad.html p=p %}">
 
+{%- assign il = p.ilustracion -%}
+{%- if il.archivo != "" and il.archivo -%}
+{%- assign img = '/assets/img/' | append: il.archivo -%}
+<section class="guia-portada guia-con-mural guia-texto-{{ il.texto_lado | default: 'izquierda' }} guia-{{ p.identidad.estilo }}" aria-labelledby="guia-titulo" style="--mural-pos: {{ il.posicion | default: 'center' }}">
+  <picture class="guia-mural">
+    <source type="image/webp" srcset="{{ img | append: '-800.webp' | relative_url }} 800w, {{ img | append: '-1600.webp' | relative_url }} 1600w" sizes="100vw" />
+    <img src="{{ img | append: '-1600.jpg' | relative_url }}" alt="{{ il.alt[i] }}" width="{{ il.ancho | default: 1600 }}" height="{{ il.alto | default: 900 }}" fetchpriority="high" decoding="async" />
+  </picture>
+{%- else -%}
 <section class="guia-portada guia-{{ p.identidad.estilo }}" aria-labelledby="guia-titulo">
+{%- endif %}
   <div class="guia-portada-interior contenedor">
     <div class="guia-portada-texto">
       <p class="etiqueta"><a href="{{ indice | relative_url }}">{{ t.etiqueta }}</a> · {{ p.zona[i] }}</p>
@@ -22,19 +32,13 @@ layout: base
       <p class="guia-lema">{{ p.lema[i] }}</p>
       <p class="guia-idioma"><a href="{{ page.otra_url | relative_url }}" hreflang="{% if i == 'en' %}es{% else %}en{% endif %}" lang="{% if i == 'en' %}es{% else %}en{% endif %}">{{ t.otro_idioma_nombre }} <span aria-hidden="true">→</span></a></p>
     </div>
+    {%- unless il.archivo != "" and il.archivo %}
     <div class="guia-portada-imagen">
-      {%- if p.ilustracion.archivo != "" and p.ilustracion.archivo %}
-      <picture>
-        <source type="image/avif" srcset="{{ '/assets/img/' | append: p.ilustracion.archivo | append: '-800.avif' | relative_url }} 800w, {{ '/assets/img/' | append: p.ilustracion.archivo | append: '-1200.avif' | relative_url }} 1200w" sizes="(max-width: 800px) 90vw, 480px" />
-        <source type="image/webp" srcset="{{ '/assets/img/' | append: p.ilustracion.archivo | append: '-800.webp' | relative_url }} 800w, {{ '/assets/img/' | append: p.ilustracion.archivo | append: '-1200.webp' | relative_url }} 1200w" sizes="(max-width: 800px) 90vw, 480px" />
-        <img src="{{ '/assets/img/' | append: p.ilustracion.archivo | append: '-1200.jpg' | relative_url }}" alt="{{ p.ilustracion.alt[i] }}" width="1200" height="1500" fetchpriority="high" decoding="async" />
-      </picture>
-      {%- else %}
       <div class="guia-ilustracion-pendiente" role="img" aria-label="{{ t.ilustracion_pendiente }}">
         <span>{{ t.ilustracion_pendiente }}</span>
       </div>
-      {%- endif %}
     </div>
+    {%- endunless %}
   </div>
 </section>
 

@@ -35,10 +35,14 @@ vitant:
     estilo: industrial   # dibuja retícula fina y foco cálido (industrial ligero)
     tipografia: instrument   # serif de titulares en la variante tipográfica b
   ilustracion:
-    archivo: ""   # p. ej. "vitant-mural" → assets/img/vitant-mural-1200.webp (ver docs/fotografias.md)
+    archivo: "vitant-mural"   # original apaisado 1672×941 de ChatGPT (14-dic-2026); versiones -800/-1600
+    ancho: 1600
+    alto: 900
+    texto_lado: izquierda     # el titular va sobre el área clara de la pintura
+    posicion: "center"
     alt:
-      es: ""
-      en: ""
+      es: "Mural original en tonos cálidos: la Cineteca Nacional con su emblema de cine, una jacaranda en flor, arcos de piedra, la cúpula de una iglesia de Coyoacán, bugambilias sobre un muro azul y un saxofón dorado junto a mesas de café."
+      en: "Original warm-toned mural: the Cineteca Nacional with its film-reel emblem, a jacaranda in bloom, stone arches, the dome of a Coyoacán church, bougainvillea on a blue wall and a golden saxophone beside café tables."
     encargo: "Obra original para Vitant (Xoco, con puente cultural a Coyoacán): «mural boutique mexicano» con superficies erosionadas a la manera de Rafael Cauduro y esténciles urbanos con ironía sutil (referencia general a Banksy, sin copiar obras). Evocaciones de Frida Kahlo y Diego Rivera: azul cobalto, terracota, bugambilias, vegetación, piedra volcánica; motivos de cine por la Cineteca; jazz. Escala íntima, cálida y contemplativa. No representar Vitant en el centro de Coyoacán. Vertical 4:5 con espacio para el titular."
   lugares:
     - categoria: cine
@@ -148,10 +152,14 @@ be-grand-reforma:
     estilo: art-deco   # rayos y arcos del Monumento a la Revolución; oro del Ángel
     tipografia: bodoni   # serif de titulares en la variante tipográfica b
   ilustracion:
-    archivo: ""
+    archivo: "be-grand-reforma-mural"   # original apaisado 1672×941 de ChatGPT (14-dic-2026)
+    ancho: 1600
+    alto: 900
+    texto_lado: derecha
+    posicion: "center"
     alt:
-      es: ""
-      en: ""
+      es: "Mural original en rojo, oro y azul: el Monumento a la Revolución entre jacarandas, el Ángel de la Independencia y los rascacielos de Reforma al fondo, un saxofonista con sombrero en primer plano y una pareja que camina hacia terrazas iluminadas."
+      en: "Original mural in red, gold and blue: the Monument to the Revolution among jacarandas, the Angel of Independence and Reforma's towers behind, a saxophonist in a hat in the foreground and a couple walking toward lit terraces."
     encargo: "Obra original para BE GRAND Reforma (Tabacalera): energía compositiva a la manera de Siqueiros (perspectivas dramáticas, diagonales, figuras monumentales en movimiento, sin copiar obras concretas); arquitectura del Monumento a la Revolución y silueta del Ángel de la Independencia; rojo óxido, azul noche, negro y oro cálido; cartel gráfico revolucionario; jazz urbano. Vertical 4:5 con espacio para el titular."
   lugares:
     - categoria: cultura

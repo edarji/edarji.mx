@@ -9,10 +9,11 @@ tipografia: b
 # Mientras "archivo" esté vacío se ve un fondo oscuro provisional.
 # Versiones esperadas: assets/img/<archivo>-800.webp, -1600.webp y -1600.jpg
 mural:
-  archivo: ""
-  ancho: 1672
-  alto: 941
-  posicion: "60% center"   # en móvil conserva al centro-derecha (Coyotes, sax, Ángel, Revolución)
+  archivo: "huespedes-cdmx-mural"   # original: edarji-huespedes-ciudad-de-mexico-mural-portada.png (ChatGPT, 14-dic-2026)
+  ancho: 1600
+  alto: 900
+  posicion: "center"        # escritorio
+  posicion_movil: "68% center"   # móvil: sax, Coyotes, Ángel y Monumento a la Revolución
 es:
   etiqueta: "Para huéspedes"
   indice_ceja: "Ciudad de México · Arte, historia y jazz"

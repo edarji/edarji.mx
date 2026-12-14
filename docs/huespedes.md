@@ -51,9 +51,11 @@ Si no hay eventos, la página muestra las agendas de la sección `agendas`.
 
 ## Ilustración de cada propiedad
 
-Mientras `ilustracion.archivo` esté vacío se ve un marco «Ilustración en preparación». Para ponerla:
-generar las versiones con `scripts/optimizar_fotos.py` (ver [fotografias.md](fotografias.md)), poner el nombre base en `archivo` y escribir `alt` en los dos idiomas.
-El encargo de cada imagen está en `ilustracion.encargo`.
+Murales apaisados (16:9, originales de ChatGPT de 1672×941) que dejan un área clara para el titular.
+En `_data/propiedades.yml → ilustracion`: `archivo` (nombre base), `texto_lado` (`izquierda` o `derecha`: lado del área clara), `posicion` (object-position) y `alt` ES/EN.
+Versiones: `assets/img/<archivo>-800.webp`, `-1600.webp` y `-1600.jpg` (mismo script que el mural de portada; solo cambio de tamaño, sin recortes ni retoques).
+En escritorio (más de 1100 px) el titular va en tinta oscura sobre la pintura; en pantallas medianas y en móvil la pintura va completa arriba y el titular debajo.
+Sin `archivo`, se ve el marco «Ilustración en preparación».
 
 ## Tipografía (variantes A/B)
 

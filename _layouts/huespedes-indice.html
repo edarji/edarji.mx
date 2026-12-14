@@ -14,7 +14,7 @@ layout: base
   {%- if m.archivo != "" and m.archivo %}
   <picture class="casa-mural">
     <source type="image/webp" srcset="{{ '/assets/img/' | append: m.archivo | append: '-800.webp' | relative_url }} 800w, {{ '/assets/img/' | append: m.archivo | append: '-1600.webp' | relative_url }} 1600w" sizes="100vw" />
-    <img src="{{ '/assets/img/' | append: m.archivo | append: '-1600.jpg' | relative_url }}" alt="" width="{{ m.ancho }}" height="{{ m.alto }}" style="object-position: {{ m.posicion | default: 'center' }}" fetchpriority="high" decoding="async" />
+    <img src="{{ '/assets/img/' | append: m.archivo | append: '-1600.jpg' | relative_url }}" alt="" width="{{ m.ancho }}" height="{{ m.alto }}" style="--mural-pos: {{ m.posicion | default: 'center' }}; --mural-pos-movil: {{ m.posicion_movil | default: m.posicion | default: 'center' }}" fetchpriority="high" decoding="async" />
   </picture>
   {%- endif %}
   <div class="casa-portada-interior contenedor">

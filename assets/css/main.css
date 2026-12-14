@@ -1647,6 +1647,7 @@ h2 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--mural-pos, center);
   z-index: -2;
 }
 
@@ -1720,7 +1721,181 @@ h2 em {
     min-height: 34rem;
   }
 
+  .casa-mural img {
+    object-position: var(--mural-pos-movil, center);
+  }
+
   .casa-portada::after {
     background: linear-gradient(0deg, rgb(10 13 16 / 92%) 0%, rgb(10 13 16 / 70%) 48%, rgb(10 13 16 / 5%) 85%);
+  }
+
+  /* Con mural: la pintura arriba, completa, y el titular debajo sobre fondo oscuro */
+  .casa-portada:not(.casa-portada-provisional) {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    background-color: #0d1114;
+  }
+
+  .casa-portada:not(.casa-portada-provisional) .casa-mural {
+    position: relative;
+    display: block;
+    height: clamp(15rem, 62vw, 22rem);
+  }
+
+  .casa-portada:not(.casa-portada-provisional)::after {
+    background: linear-gradient(180deg, transparent 0, transparent clamp(10rem, 42vw, 15rem), #0d1114 clamp(15rem, 62vw, 22rem));
+  }
+
+  .casa-portada:not(.casa-portada-provisional) .casa-portada-interior {
+    margin-top: -1.25rem;
+    padding-top: 0;
+  }
+}
+
+/* ---------- Portada de cada guía con mural apaisado ---------- */
+/* El titular va en tinta oscura sobre el área clara que la pintura deja libre (texto_lado). */
+
+.guia-con-mural {
+  display: flex;
+  align-items: flex-start;
+  min-height: min(56.25vw, 48rem);
+  overflow: hidden;
+  background: #e9dcc3;
+  color: var(--carbon);
+}
+
+.guia-con-mural::before {
+  display: none;
+}
+
+.guia-mural,
+.guia-mural img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--mural-pos, center);
+  z-index: -2;
+}
+
+/* Veladura de papel detrás del texto, solo del lado libre */
+.guia-con-mural::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.guia-texto-izquierda::after {
+  background: radial-gradient(ellipse 42% 62% at 28% 30%, rgb(245 234 212 / 78%), rgb(245 234 212 / 40%) 60%, transparent 85%);
+}
+
+.guia-texto-derecha::after {
+  background: radial-gradient(ellipse 40% 60% at 72% 28%, rgb(245 234 212 / 78%), rgb(245 234 212 / 40%) 60%, transparent 85%);
+}
+
+.guia-con-mural .guia-portada-interior {
+  display: flex;
+  padding-block: clamp(2rem, 4.5vw, 4rem);
+}
+
+.guia-texto-izquierda .guia-portada-interior {
+  justify-content: flex-start;
+  padding-left: clamp(0rem, 9vw, 10rem);
+}
+
+.guia-texto-derecha .guia-portada-interior {
+  justify-content: flex-end;
+}
+
+.guia-con-mural .guia-portada-texto {
+  max-width: min(34rem, 44vw);
+}
+
+.guia-con-mural .guia-nombre {
+  color: var(--carbon);
+  text-shadow: none;
+  font-size: clamp(3rem, 7vw, 6.4rem);
+}
+
+.guia-con-mural.guia-art-deco .guia-nombre {
+  color: #5a1714;
+}
+
+.guia-con-mural.guia-industrial .guia-nombre {
+  color: #14303b;
+}
+
+.guia-con-mural .etiqueta,
+.guia-con-mural .etiqueta a {
+  color: var(--terracota-texto);
+}
+
+.guia-con-mural .guia-lema {
+  color: #2c2a27;
+}
+
+.guia-con-mural .guia-idioma a {
+  border-color: rgb(34 35 37 / 55%);
+  color: var(--carbon);
+  background: rgb(245 234 212 / 55%);
+}
+
+.guia-con-mural .guia-idioma a:hover {
+  background: var(--carbon);
+  color: #f6efe3;
+}
+
+@media (max-width: 1100px) {
+  /* Pantallas medianas y móvil: la pintura completa arriba y el titular debajo, sobre el degradado de la casa */
+  .guia-con-mural {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    color: #f6efe3;
+    background: linear-gradient(160deg, var(--p-a) 0%, var(--p-b) 70%, var(--p-c) 140%);
+  }
+
+  .guia-con-mural .guia-mural {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .guia-con-mural::after {
+    display: none;
+  }
+
+  .guia-con-mural .guia-portada-interior,
+  .guia-texto-izquierda .guia-portada-interior,
+  .guia-texto-derecha .guia-portada-interior {
+    justify-content: flex-start;
+    padding: 1.75rem 0 2.25rem;
+  }
+
+  .guia-con-mural .guia-portada-texto {
+    max-width: none;
+  }
+
+  .guia-con-mural .guia-nombre,
+  .guia-con-mural.guia-art-deco .guia-nombre,
+  .guia-con-mural.guia-industrial .guia-nombre,
+  .guia-con-mural .guia-lema {
+    color: #f6efe3;
+  }
+
+  .guia-con-mural .etiqueta,
+  .guia-con-mural .etiqueta a {
+    color: var(--p-acento);
+  }
+
+  .guia-con-mural .guia-idioma a {
+    border-color: rgb(246 239 227 / 55%);
+    color: #f6efe3;
+    background: transparent;
   }
 }
