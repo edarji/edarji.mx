@@ -99,7 +99,7 @@ layout: base
       {%- for l in p.lugares %}
       <li class="guia-lugar">
         <p class="guia-categoria">{{ t.categorias[l.categoria] | default: l.categoria }}{% if l.distancia != "" and l.distancia %} · {{ l.distancia }}{% endif %}</p>
-        <h3>{{ l.nombre }}</h3>
+        <h3>{% if l.nombre.es %}{{ l.nombre[i] }}{% else %}{{ l.nombre }}{% endif %}</h3>
         <p>{{ l.texto[i] }}</p>
         <p class="guia-enlaces">
           {%- if l.mapa %}{% assign consulta = l.mapa %}{% else %}{% assign consulta = l.nombre | append: ', ' | append: p.zona.es %}{% endif -%}

@@ -107,6 +107,38 @@ vitant:
       enlace: ""
       mapa: "Viveros de Coyoacán, Ciudad de México"
       distancia: ""
+    - categoria: comida
+      nombre: Hotaru Mítikah
+      texto:
+        es: "Barra japonesa de sushi contemporáneo en Mítikah, para una cena especial sin salir de Xoco. Conviene reservar."
+        en: "A contemporary Japanese sushi bar in Mítikah, for a special dinner without leaving Xoco. Booking recommended."
+      enlace: https://www.opentable.com/restaurant/profile/1281877
+      mapa: "Hotaru Mitikah, Avenida Río Churubusco 601, Xoco, Ciudad de México"
+      distancia: ""
+    - categoria: cafe
+      nombre: Café Avellaneda
+      texto:
+        es: "Ya en Coyoacán. Barra pequeña de café de especialidad: eliges el grano mexicano y el método con el barista."
+        en: "Over in Coyoacán. A small specialty coffee bar: you pick the Mexican beans and the brewing method with the barista."
+      enlace: ""
+      mapa: "Café Avellaneda, Higuera 40, La Concepción, Coyoacán, Ciudad de México"
+      distancia: ""
+    - categoria: servicios
+      nombre: { es: "Farmacias cerca", en: "Pharmacies nearby" }
+      texto:
+        es: "El mapa muestra las farmacias más cercanas a Xoco con su horario del día."
+        en: "The map shows the pharmacies closest to Xoco, with today's opening hours."
+      enlace: ""
+      mapa: "farmacia, Xoco, Ciudad de México"
+      distancia: ""
+    - categoria: servicios
+      nombre: { es: "Supermercados cerca", en: "Supermarkets nearby" }
+      texto:
+        es: "El mapa muestra los supermercados más cercanos a Xoco con su horario del día."
+        en: "The map shows the supermarkets closest to Xoco, with today's opening hours."
+      enlace: ""
+      mapa: "supermercado, Xoco, Ciudad de México"
+      distancia: ""
   # Eventos con fecha. Se ocultan solos al pasar la fecha "hasta" (o "fecha" si no hay "hasta").
   # Publicar solo con fecha y enlace oficial verificados. Formato:
   # - fecha: 2027-01-15
@@ -115,7 +147,15 @@ vitant:
   #   lugar: "..."
   #   texto: { es: "...", en: "..." }
   #   enlace: https://...
-  eventos: []
+  # Verificado el 16-dic-2026 (publicación oficial de la Alcaldía Coyoacán).
+  eventos:
+    - fecha: 2026-12-17
+      nombre: "Nacimiento monumental de Coyoacán · Inauguración"
+      lugar: "Pórtico del Palacio de Cortés, Jardín Hidalgo · 18:00"
+      texto:
+        es: "Ya en Coyoacán. La alcaldía inaugura su nacimiento monumental en el centro del barrio."
+        en: "Over in Coyoacán. The borough unveils its monumental nativity scene in the heart of the neighborhood."
+      enlace: https://x.com/alcaldia_coy/status/2129679830124048704
   agendas:
     - nombre: Cineteca Nacional
       texto: { es: "Cartelera de funciones, que cambia cada semana.", en: "Screening schedule, updated weekly." }
@@ -231,7 +271,23 @@ be-grand-reforma:
       enlace: https://www.mna.inah.gob.mx/
       mapa: "Museo Nacional de Antropología, Ciudad de México"
       distancia: ""
-  # Verificados en las carteleras oficiales el 14-dic-2026.
+    - categoria: servicios
+      nombre: { es: "Farmacias cerca", en: "Pharmacies nearby" }
+      texto:
+        es: "El mapa muestra las farmacias más cercanas a Tabacalera con su horario del día."
+        en: "The map shows the pharmacies closest to Tabacalera, with today's opening hours."
+      enlace: ""
+      mapa: "farmacia, Tabacalera, Ciudad de México"
+      distancia: ""
+    - categoria: servicios
+      nombre: { es: "Supermercados cerca", en: "Supermarkets nearby" }
+      texto:
+        es: "El mapa muestra los supermercados más cercanos a Tabacalera con su horario del día."
+        en: "The map shows the supermarkets closest to Tabacalera, with today's opening hours."
+      enlace: ""
+      mapa: "supermercado, Tabacalera, Ciudad de México"
+      distancia: ""
+  # Verificados en las carteleras oficiales de Parker & Lenox y Zinco el 16-dic-2026.
   eventos:
     - fecha: 2026-12-16
       nombre: "Jacob Wick Quartet"
@@ -239,6 +295,20 @@ be-grand-reforma:
       texto:
         es: "Jazz en vivo, presentando «I'll make you coffee while you still sleep»."
         en: "Live jazz, presenting “I'll make you coffee while you still sleep”."
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2026-12-17
+      nombre: "Richard Cortez celebrando a Frank Sinatra"
+      lugar: "Zinco Jazz Club"
+      texto:
+        es: "El repertorio de Sinatra, en la voz de Richard Cortez."
+        en: "Sinatra's songbook, sung by Richard Cortez."
+      enlace: https://zincojazz.com/
+    - fecha: 2026-12-18
+      nombre: "Sylvie Henry y su Grupo Konbit"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Sylvie Henry y su grupo, en vivo."
+        en: "Sylvie Henry and her band, live."
       enlace: https://parkerandlenox.com/cartelera
     - fecha: 2026-12-18
       hasta: 2026-12-19
@@ -248,6 +318,55 @@ be-grand-reforma:
         es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
         en: "The house big band, led by Christian Bernard, with its Christmas program."
       enlace: https://zincojazz.com/
+    - fecha: 2026-12-19
+      nombre: "Sinatra with Style"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Richard Cortez canta a Sinatra."
+        en: "Richard Cortez sings Sinatra."
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2026-12-23
+      nombre: "Noche latina con Zaira Franco"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "Jazz latino en el club del Centro Histórico."
+        en: "Latin jazz at the Historic Center club."
+      enlace: https://zincojazz.com/
+    - fecha: 2026-12-26
+      nombre: "Jose Ramirez Blues Little Big Band"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Blues con banda completa."
+        en: "Blues with a full band."
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2026-12-27
+      nombre: "Joe D'Étienne Big Band con Nay Stanfield"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "Especial de Año Nuevo con big band."
+        en: "New Year's special with a big band."
+      enlace: https://zincojazz.com/
+    - fecha: 2026-12-30
+      nombre: "La Gozadera Orquesta"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "La última rumba del año."
+        en: "The last rumba of the year."
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2027-01-09
+      nombre: "Funk Dealers + Jeary"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Homenaje a Marvin Gaye, Curtis Mayfield y Bill Withers."
+        en: "A tribute to Marvin Gaye, Curtis Mayfield and Bill Withers."
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2027-01-30
+      nombre: "Christian Balderas · Organ Latin Soul"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Órgano y soul latino."
+        en: "Organ-driven Latin soul."
+      enlace: https://parkerandlenox.com/cartelera
   agendas:
     - nombre: Parker & Lenox
       texto: { es: "Cartelera de jazz, de martes a sábado.", en: "Jazz lineup, Tuesday to Saturday." }
