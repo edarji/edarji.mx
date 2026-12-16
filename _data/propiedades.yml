@@ -58,7 +58,7 @@ vitant:
         es: "Restaurantes, tiendas y diseño contemporáneo en Xoco. Práctico para comer bien o resolver compras del día."
         en: "Restaurants, shops and contemporary design in Xoco. Handy for a good meal or everyday errands."
       enlace: https://centrocomercial.mitikah.com.mx/
-      distancia: ""
+      distancia: { es: "Junto a la casa", en: "Next door" }
     - categoria: cultura
       nombre: Museo Frida Kahlo (Casa Azul)
       texto:
@@ -114,7 +114,7 @@ vitant:
         en: "A contemporary Japanese sushi bar in Mítikah, for a special dinner without leaving Xoco. Booking recommended."
       enlace: https://www.opentable.com/restaurant/profile/1281877
       mapa: "Hotaru Mitikah, Avenida Río Churubusco 601, Xoco, Ciudad de México"
-      distancia: ""
+      distancia: { es: "En Mítikah, junto a la casa", en: "In Mítikah, next door" }
     - categoria: cafe
       nombre: Café Avellaneda
       texto:
@@ -208,7 +208,7 @@ be-grand-reforma:
         es: "Justo enfrente. Sube al mirador de la cúpula al atardecer y visita el Museo Nacional de la Revolución en el sótano (entradas separadas). Por las noches la plaza tiene fuentes iluminadas."
         en: "Right across the street. Ride up to the dome's lookout at sunset and visit the National Museum of the Revolution underneath (separate tickets). At night the plaza's fountains light up."
       enlace: https://www.mrm.mx/
-      distancia: ""
+      distancia: { es: "Enfrente", en: "Across the street" }
     - categoria: musica
       nombre: Parker & Lenox
       texto:
