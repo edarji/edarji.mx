@@ -184,7 +184,7 @@ vitant:
         en: "Seasonal lights, concerts and activities in the Historic Center."
       etiquetas: [{ es: "Entrada libre", en: "Free entry" }]
       ruta: { d: "12 km", min: 24, modo: auto }
-      enlace: https://www.cultura.cdmx.gob.mx/comunicacion/nota/483-26
+      enlace: https://jefadegobierno.cdmx.gob.mx/clara-brugada-anuncia-festival-luces-de-invierno-2026-el-zocalo-las-utopias-los-faros-y-los-territorios-de-paz-seran-escenarios-de-conciertos-pastorelas-artesanias-y-tradiciones-decembrinas/
     - fecha: 2026-12-19
       nombre: "Fernando Delgadillo y Alejandro Filio"
       lugar: "La Maraka · 21:30"
@@ -374,6 +374,18 @@ be-grand-reforma:
   # Verificados en las carteleras oficiales el 16 y 18-dic-2026.
   eventos_revisado: 2026-12-18
   eventos:
+    # INBAL, boletín 982 (27-ago-2026): muestra procedente del MUNAE y trasladada al Museo Palacio Postal.
+    # Boletín indexado: https://inba.gob.mx/prensa/24274/la-muestra-irrupci-oacuten-manuel-felgu-eacuterez-donaci-oacuten-mercedes-oteyza-se-presenta-en-el-museo-palacio-postal
+    # Enlace editorial alternativo consultado el 18-dic-2026; confirma sede y fecha de cierre.
+    - fecha: 2026-08-27
+      hasta: 2027-01-10
+      nombre: "Irrupción Manuel Felguérez. Donación Mercedes Oteyza"
+      lugar: "Museo Palacio Postal"
+      texto:
+        es: "Descubre la obra gráfica y el lenguaje abstracto de Felguérez en uno de los edificios más singulares del Centro Histórico. Consulta el horario en días festivos."
+        en: "Explore Felguérez’s graphic work and abstract art inside one of the Historic Center’s most distinctive buildings. Check opening hours on holidays."
+      ruta: { d: "1.7 km", min: 21, modo: pie }
+      enlace: https://cdmxaldia.mx/manuel-felguerez-palacio-postal-irrupcion-enero-2027/
     - fecha: 2026-09-25
       hasta: 2027-01-03
       nombre: "El evento de un hilo"
@@ -392,7 +404,7 @@ be-grand-reforma:
         en: "Seasonal lights, concerts and activities in the Historic Center."
       etiquetas: [{ es: "Entrada libre", en: "Free entry" }]
       ruta: { d: "2.4 km", min: 29, modo: pie }
-      enlace: https://www.cultura.cdmx.gob.mx/comunicacion/nota/483-26
+      enlace: https://jefadegobierno.cdmx.gob.mx/clara-brugada-anuncia-festival-luces-de-invierno-2026-el-zocalo-las-utopias-los-faros-y-los-territorios-de-paz-seran-escenarios-de-conciertos-pastorelas-artesanias-y-tradiciones-decembrinas/
     - fecha: 2026-12-18
       nombre: "Sylvie Henry y su Grupo Konbit"
       lugar: "Parker & Lenox"
@@ -402,20 +414,28 @@ be-grand-reforma:
       ruta: { d: "690 m", min: 8, modo: pie }
       enlace: https://parkerandlenox.com/cartelera
     - fecha: 2026-12-18
-      hasta: 2026-12-19
       nombre: "Zinco Big Band · Especial navideño"
       lugar: "Zinco Jazz Club · 21:00"
       texto:
         es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
         en: "The house big band, led by Christian Bernard, with its Christmas program."
       ruta: { d: "2.1 km", min: 25, modo: pie }
-      enlace: https://zincojazz.com/
+      enlace: https://zincojazz.com/event/zinco-big-band-dir-christian-bernard-especial-navideno/
+    - fecha: 2026-12-19
+      nombre: "Zinco Big Band · Especial navideño"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
+        en: "The house big band, led by Christian Bernard, with its Christmas program."
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/zinco-big-band-dir-christian-bernard-especial-navideno-copiar/
     - fecha: 2026-12-19
       nombre: "Sinatra with Style"
       lugar: "Parker & Lenox"
       texto:
         es: "Richard Cortez canta a Sinatra."
         en: "Richard Cortez sings Sinatra."
+      ruta: { d: "690 m", min: 8, modo: pie }
       enlace: https://parkerandlenox.com/cartelera
     - fecha: 2026-12-23
       nombre: "Noche latina con Zaira Franco"
@@ -423,13 +443,15 @@ be-grand-reforma:
       texto:
         es: "Jazz latino en el club del Centro Histórico."
         en: "Latin jazz at the Historic Center club."
-      enlace: https://zincojazz.com/
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/noche-latina-por-zaira-franco-3/
     - fecha: 2026-12-26
       nombre: "Jose Ramirez Blues Little Big Band"
       lugar: "Parker & Lenox"
       texto:
         es: "Blues con banda completa."
         en: "Blues with a full band."
+      ruta: { d: "690 m", min: 8, modo: pie }
       enlace: https://parkerandlenox.com/cartelera
     - fecha: 2026-12-26
       nombre: "Jazz 4 All · The Christmas Party"
@@ -437,20 +459,23 @@ be-grand-reforma:
       texto:
         es: "Fiesta navideña de jazz en el club."
         en: "A Christmas jazz party at the club."
-      enlace: https://zincojazz.com/
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/jazz-4-all-the-christmas-party/
     - fecha: 2026-12-27
       nombre: "Joe D'Étienne Big Band con Nay Stanfield"
       lugar: "Zinco Jazz Club · 21:00"
       texto:
         es: "Especial de Año Nuevo con big band."
         en: "New Year's special with a big band."
-      enlace: https://zincojazz.com/
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/joe-detienne-big-band-con-nay-stanfield-especial-de-ano-nuevo/
     - fecha: 2026-12-30
       nombre: "La Gozadera Orquesta"
       lugar: "Parker & Lenox"
       texto:
         es: "La última rumba del año."
         en: "The last rumba of the year."
+      ruta: { d: "690 m", min: 8, modo: pie }
       enlace: https://parkerandlenox.com/cartelera
     - fecha: 2027-01-09
       nombre: "Funk Dealers + Jeary"
@@ -458,6 +483,7 @@ be-grand-reforma:
       texto:
         es: "Homenaje a Marvin Gaye, Curtis Mayfield y Bill Withers."
         en: "A tribute to Marvin Gaye, Curtis Mayfield and Bill Withers."
+      ruta: { d: "690 m", min: 8, modo: pie }
       enlace: https://parkerandlenox.com/cartelera
     - fecha: 2027-01-30
       nombre: "Christian Balderas · Organ Latin Soul"
@@ -465,6 +491,7 @@ be-grand-reforma:
       texto:
         es: "Órgano y soul latino."
         en: "Organ-driven Latin soul."
+      ruta: { d: "690 m", min: 8, modo: pie }
       enlace: https://parkerandlenox.com/cartelera
   agendas:
     - nombre: Parker & Lenox
