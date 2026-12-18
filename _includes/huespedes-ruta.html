@@ -1,0 +1,11 @@
+{%- comment -%}
+  Distancia de un lugar o evento. Uso: {% include huespedes-ruta.html l=lugar t=textos i=idioma %}
+  l.ruta = { d: "530 m", min: 6, modo: pie | auto }  (ruta calculada; ver docs/huespedes.md)
+  l.cerca: es/en, cercanía confirmada sin ruta (p. ej. «Junto a la casa»)
+{%- endcomment -%}
+{%- if include.l.ruta -%}
+{%- if include.l.ruta.modo == "auto" %}{% assign plantilla = include.t.ruta_auto %}{% else %}{% assign plantilla = include.t.ruta_pie %}{% endif -%}
+{{ plantilla | replace: "@d", include.l.ruta.d | replace: "@m", include.l.ruta.min }}
+{%- elsif include.l.cerca -%}
+{{ include.l.cerca[include.i] }}
+{%- endif -%}

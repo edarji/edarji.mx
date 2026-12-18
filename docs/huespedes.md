@@ -39,8 +39,31 @@ En `_data/propiedades.yml`, dentro de la propiedad:
       enlace: https://...
 ```
 
-Los eventos vencidos se ocultan solos: al reconstruir el sitio y, además, en el navegador del huésped.
+Los eventos vencidos se ocultan solos: al reconstruir el sitio y, además, en el navegador del huésped
+(con la fecha de Ciudad de México). Los cuatro primeros vigentes se ven como tarjetas; el resto, en lista.
+Si no se conoce el inicio de una exposición, omitir `fecha` y poner solo `hasta` («Hasta el …»).
+Campos opcionales: `etiquetas: [{ es: "Entrada libre", en: "Free entry" }]` (solo si está comprobado) y `ruta`.
+Al revisar la cartelera, actualizar `eventos_revisado: AAAA-MM-DD` de la propiedad.
 Si no hay eventos, la página muestra las agendas de la sección `agendas`.
+
+## Secciones de la guía (v4)
+
+- **A unos pasos**: lugares con `destacado: true` (3 o 4 por casa).
+- **Explorar**: el resto, separado en «A pie» y «Vale el trayecto en auto» según `ruta.modo`.
+- **Comer y beber**: categorías `comida` y `cafe`.
+- **Qué pasa en la ciudad**: eventos y agendas.
+- **Lo esencial**: aviso de Airbnb, «En el edificio» y lugares de categoría `servicios`.
+
+## Distancias
+
+- `ruta: { d: "530 m", min: 6, modo: pie }` o `modo: auto`. La página escribe «530 m · 6 min a pie aprox.» o
+  «3.6 km · ~11 min en auto, según el tráfico» (y su versión en inglés).
+- `cerca: { es: "Junto a la casa", en: "Next door" }` cuando la cercanía la confirmó Lalo y no hay ruta fiable
+  (Mítikah y Hotaru desde Vitant).
+- Método (18-dic-2026): ChatGPT calculó rutas con el motor de Mapbox (a pie o en auto) desde el edificio hasta el
+  punto del destino, y las redondeó. No son líneas rectas. El tiempo en auto no considera el tráfico.
+- Nunca publicar la dirección del edificio, sus coordenadas ni un enlace de mapa con el origen prellenado:
+  «Ver en el mapa» solo lleva al destino. Las búsquedas genéricas (farmacias, supermercados) no llevan distancia.
 
 ## Agregar una propiedad
 

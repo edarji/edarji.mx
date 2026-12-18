@@ -1,0 +1,3 @@
+{%- comment -%} Fecha corta bilingüe: «vie 18 dic» / «Fri 18 Dec». Uso: {% include huespedes-fecha.html f=fecha t=textos %} {%- endcomment -%}
+{%- assign d = include.f | date: "%w" | plus: 0 -%}{%- assign m = include.f | date: "%m" | plus: -1 -%}
+<time datetime="{{ include.f | date: '%Y-%m-%d' }}">{{ include.t.dias[d] }} {{ include.f | date: "%-d" }} {{ include.t.meses[m] }}</time>

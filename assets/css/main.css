@@ -1899,3 +1899,203 @@ h2 em {
     background: transparent;
   }
 }
+
+/* ---------- Guías · v4 boutique (diciembre 2026) ----------
+   Navegación por secciones, «A unos pasos», distancias visibles y agenda con destacados. */
+
+.guia-pagina [id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.guia-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+}
+
+.guia-nav a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--p-b, var(--azul));
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--p-b, var(--azul));
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.guia-nav a:hover,
+.guia-nav a:focus-visible {
+  background: var(--p-b, var(--azul));
+  color: #fff;
+}
+
+.guia-pagina a:focus-visible {
+  outline: 3px solid var(--p-c, var(--ocre));
+  outline-offset: 2px;
+}
+
+.guia-subtitulo {
+  margin: 2rem 0 1rem;
+  font-family: inherit !important;
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--carbon-suave);
+}
+
+.guia-bloque > .guia-subtitulo:first-of-type {
+  margin-top: 0;
+}
+
+.guia-ruta {
+  margin: 0 0 0.6rem !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--p-b, var(--azul));
+}
+
+/* A unos pasos: tarjetas grandes con la distancia al frente */
+.guia-destacados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(1rem, 3vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guia-destacado {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.35rem 1.1rem;
+  background: var(--papel);
+  border-top: 5px solid var(--p-c, var(--ocre));
+}
+
+.guia-destacado h3 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.45rem, 3vw, 1.75rem);
+  line-height: 1.1;
+}
+
+.guia-destacado .guia-ruta {
+  order: -1;
+  margin-bottom: 0.9rem !important;
+  font-size: 1.05rem;
+}
+
+.guia-destacado .guia-categoria {
+  margin: 0 0 0.3rem;
+}
+
+.guia-destacado p {
+  margin: 0 0 0.75rem;
+}
+
+/* Agenda: los cuatro primeros vigentes como tarjetas; el resto en lista compacta */
+.guia-eventos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 3vw, 2rem);
+}
+
+.guia-evento {
+  grid-column: 1 / -1;
+}
+
+.guia-eventos:not(.con-js) .guia-evento:nth-child(-n+4),
+.guia-evento.es-destacado {
+  grid-column: auto;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  margin-bottom: clamp(1rem, 3vw, 1.75rem);
+  padding: 1.25rem 1.35rem;
+  background: var(--papel);
+  border-bottom: 0;
+  border-left: 4px solid var(--p-c, var(--ocre));
+}
+
+.guia-eventos:not(.con-js) .guia-evento:nth-child(-n+4) h3,
+.guia-evento.es-destacado h3 {
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+}
+
+.guia-eventos > .guia-evento:not(.es-destacado) {
+  grid-template-columns: 10rem minmax(0, 1fr);
+}
+
+.guia-evento-fecha {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.guia-evento-al {
+  font-family: var(--cuerpo, inherit);
+  font-size: 0.8em;
+  color: var(--carbon-suave);
+}
+
+.guia-evento h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.guia-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.5rem !important;
+}
+
+.guia-etiquetas .guia-ruta {
+  margin: 0 !important;
+}
+
+.guia-etiqueta {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--terracota-texto);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--terracota-texto);
+}
+
+.guia-revisado {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.92rem;
+  color: var(--carbon-suave);
+}
+
+/* Lo esencial */
+.guia-esencial-nota {
+  max-width: 44rem;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--linea);
+  font-weight: 600;
+}
+
+#esencial .guia-edificio {
+  margin: 0 0 1.5rem;
+}
+
+.guia-lugares-compactos .guia-lugar {
+  padding: 1rem 1.1rem 0.75rem;
+}
+
+@media (max-width: 800px) {
+  .guia-eventos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guia-nav a {
+    transition: none;
+  }
+}
