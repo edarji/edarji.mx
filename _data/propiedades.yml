@@ -44,37 +44,46 @@ vitant:
       es: "Mural original en tonos cálidos: la Cineteca Nacional con su emblema de cine, una jacaranda en flor, arcos de piedra, la cúpula de una iglesia de Coyoacán, bugambilias sobre un muro azul y un saxofón dorado junto a mesas de café."
       en: "Original warm-toned mural: the Cineteca Nacional with its film-reel emblem, a jacaranda in bloom, stone arches, the dome of a Coyoacán church, bougainvillea on a blue wall and a golden saxophone beside café tables."
     encargo: "Obra original para Vitant (Xoco, con puente cultural a Coyoacán): «mural boutique mexicano» con superficies erosionadas a la manera de Rafael Cauduro y esténciles urbanos con ironía sutil (referencia general a Banksy, sin copiar obras). Evocaciones de Frida Kahlo y Diego Rivera: azul cobalto, terracota, bugambilias, vegetación, piedra volcánica; motivos de cine por la Cineteca; jazz. Escala íntima, cálida y contemplativa. No representar Vitant en el centro de Coyoacán. Vertical 4:5 con espacio para el titular."
+  # Lugares. "destacado: true" los lleva a «A unos pasos». Sección según categoría:
+  # comida/cafe → Comer y beber; servicios → Lo esencial; el resto → Explorar (a pie o en auto según ruta.modo).
+  # ruta: distancia de ruta y minutos calculados por ChatGPT con Mapbox el 18-dic-2026 (ver docs/huespedes.md).
+  # cerca: cercanía confirmada por Lalo cuando no hay ruta fiable.
   lugares:
     - categoria: cine
       nombre: Cineteca Nacional
+      destacado: true
       texto:
         es: "En el mismo barrio de Xoco: cine de autor, clásicos restaurados y ciclos temáticos. Los jardines, la arquitectura y la librería valen la visita aunque no entres a una función."
         en: "Right here in Xoco: art-house films, restored classics and themed series. The gardens, architecture and bookshop are worth a visit even without a screening."
       enlace: https://www.cinetecanacional.net/
-      distancia: ""
+      mapa: "Cineteca Nacional, Xoco, Ciudad de México"
+      ruta: { d: "500 m", min: 6, modo: pie }
     - categoria: compras
       nombre: Mítikah
+      destacado: true
       texto:
-        es: "Restaurantes, tiendas y diseño contemporáneo en Xoco. Práctico para comer bien o resolver compras del día."
-        en: "Restaurants, shops and contemporary design in Xoco. Handy for a good meal or everyday errands."
+        es: "Restaurantes, tiendas y diseño contemporáneo junto a la casa. Práctico para comer bien o resolver compras del día."
+        en: "Restaurants, shops and contemporary design next door. Handy for a good meal or everyday errands."
       enlace: https://centrocomercial.mitikah.com.mx/
-      distancia: ""
+      cerca: { es: "Junto a la casa", en: "Next door" }
     - categoria: cultura
       nombre: Museo Frida Kahlo (Casa Azul)
+      destacado: true
       texto:
-        es: "Ya en Coyoacán. La casa donde nació y vivió Frida Kahlo. Los boletos se venden solo en línea y suelen agotarse: cómpralos con días de anticipación."
-        en: "Over in Coyoacán. The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: buy them a few days ahead."
+        es: "Ya en Coyoacán. La casa donde nació y vivió Frida Kahlo. Los boletos se venden solo en línea y suelen agotarse: cómpralos con días de anticipación. Cierra los lunes."
+        en: "Over in Coyoacán. The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: buy them a few days ahead. Closed on Mondays."
       enlace: https://www.museofridakahlo.org.mx/
       mapa: "Museo Frida Kahlo, Coyoacán, Ciudad de México"
-      distancia: ""
-    - categoria: comida
-      nombre: Los Danzantes Coyoacán
+      ruta: { d: "970 m", min: 11, modo: pie }
+    - categoria: paseo
+      nombre: Viveros de Coyoacán
+      destacado: true
       texto:
-        es: "Cocina mexicana contemporánea frente al Jardín Centenario. Buena opción para una cena especial; conviene reservar en su sitio."
-        en: "Contemporary Mexican cooking facing Jardín Centenario. A good pick for a special dinner; book through their website."
-      enlace: https://www.losdanzantescoyoacan.com/
-      mapa: "Los Danzantes, Parque Centenario 12, Coyoacán, Ciudad de México"
-      distancia: ""
+        es: "Un vivero forestal convertido en parque para caminar o correr bajo los árboles. Ideal por la mañana."
+        en: "A tree nursery turned park for walking or running in the shade. Best in the morning."
+      enlace: ""
+      mapa: "Viveros de Coyoacán, Ciudad de México"
+      ruta: { d: "810 m", min: 10, modo: pie }
     - categoria: paseo
       nombre: Jardín Centenario y Plaza Hidalgo
       texto:
@@ -82,7 +91,7 @@ vitant:
         en: "The heart of Coyoacán: the coyote fountain, the parish of San Juan Bautista and cafés all around. Liveliest on weekends."
       enlace: ""
       mapa: "Jardín Centenario, Coyoacán, Ciudad de México"
-      distancia: ""
+      ruta: { d: "1.4 km", min: 16, modo: pie }
     - categoria: musica
       nombre: Fonoteca Nacional
       texto:
@@ -90,7 +99,15 @@ vitant:
         en: "Mexico's national sound archive, in an old house with a garden on Francisco Sosa street. Listening sessions, concerts and exhibitions."
       enlace: https://www.fonotecanacional.gob.mx/
       mapa: "Fonoteca Nacional, Coyoacán, Ciudad de México"
-      distancia: ""
+      ruta: { d: "1.9 km", min: 23, modo: pie }
+    - categoria: musica
+      nombre: La Maraka
+      texto:
+        es: "Foro de música en vivo en la Narvarte: trova, salsa, rock y grandes voces. Muchas funciones son solo para mayores de edad."
+        en: "A live-music venue in Narvarte: trova, salsa, rock and big-name singers. Many shows are adults only."
+      enlace: https://tickets.lamaraka.com.mx/
+      mapa: "La Maraka, Mitla 410, Narvarte, Ciudad de México"
+      ruta: { d: "5.4 km", min: 13, modo: auto }
     - categoria: cultura
       nombre: Museo Anahuacalli
       texto:
@@ -98,24 +115,103 @@ vitant:
         en: "The volcanic-stone temple Diego Rivera designed for his pre-Hispanic collection. Less crowded than the Blue House."
       enlace: https://www.anahuacallimuseo.org/
       mapa: "Museo Anahuacalli, Coyoacán, Ciudad de México"
-      distancia: ""
-    - categoria: paseo
-      nombre: Viveros de Coyoacán
+      ruta: { d: "6.6 km", min: 17, modo: auto }
+    - categoria: comida
+      nombre: Hotaru Mítikah
       texto:
-        es: "Un vivero forestal convertido en parque para caminar o correr bajo los árboles. Ideal por la mañana."
-        en: "A tree nursery turned park for walking or running in the shade. Best in the morning."
+        es: "Barra japonesa de sushi contemporáneo en Mítikah, para una cena especial sin salir de Xoco. Conviene reservar."
+        en: "A contemporary Japanese sushi bar in Mítikah, for a special dinner without leaving Xoco. Booking recommended."
+      enlace: https://www.opentable.com/restaurant/profile/1281877
+      mapa: "Hotaru Mitikah, Avenida Río Churubusco 601, Xoco, Ciudad de México"
+      cerca: { es: "En Mítikah, junto a la casa", en: "In Mítikah, next door" }
+    - categoria: comida
+      nombre: Los Danzantes Coyoacán
+      texto:
+        es: "Cocina mexicana contemporánea frente al Jardín Centenario. Buena opción para una cena especial; conviene reservar en su sitio."
+        en: "Contemporary Mexican cooking facing Jardín Centenario. A good pick for a special dinner; book through their website."
+      enlace: https://www.losdanzantescoyoacan.com/
+      mapa: "Los Danzantes, Parque Centenario 12, Coyoacán, Ciudad de México"
+      ruta: { d: "1.4 km", min: 17, modo: pie }
+    - categoria: cafe
+      nombre: Café Avellaneda
+      texto:
+        es: "Ya en Coyoacán. Barra pequeña de café de especialidad: eliges el grano mexicano y el método con el barista."
+        en: "Over in Coyoacán. A small specialty coffee bar: you pick the Mexican beans and the brewing method with the barista."
       enlace: ""
-      mapa: "Viveros de Coyoacán, Ciudad de México"
-      distancia: ""
-  # Eventos con fecha. Se ocultan solos al pasar la fecha "hasta" (o "fecha" si no hay "hasta").
-  # Publicar solo con fecha y enlace oficial verificados. Formato:
-  # - fecha: 2027-01-15
-  #   hasta: 2027-01-20        # opcional
+      mapa: "Café Avellaneda, Higuera 40-A, La Concepción, Coyoacán, Ciudad de México"
+      ruta: { d: "1.8 km", min: 21, modo: pie }
+    - categoria: servicios
+      nombre: { es: "Farmacias cerca", en: "Pharmacies nearby" }
+      texto:
+        es: "El mapa muestra las farmacias más cercanas a Xoco con su horario del día."
+        en: "The map shows the pharmacies closest to Xoco, with today's opening hours."
+      enlace: ""
+      mapa: "farmacia, Xoco, Ciudad de México"
+    - categoria: servicios
+      nombre: { es: "Supermercados cerca", en: "Supermarkets nearby" }
+      texto:
+        es: "El mapa muestra los supermercados más cercanos a Xoco con su horario del día."
+        en: "The map shows the supermarkets closest to Xoco, with today's opening hours."
+      enlace: ""
+      mapa: "supermercado, Xoco, Ciudad de México"
+  # Eventos. Se ocultan solos al pasar "hasta" (o "fecha"), según la hora de Ciudad de México.
+  # Publicar solo con fecha y enlace oficial verificados. Si no se conoce el inicio, omitir "fecha" y poner solo "hasta".
+  # Formato:
+  # - fecha: 2027-01-15          # opcional si hay "hasta"
+  #   hasta: 2027-01-20
   #   nombre: "..."
-  #   lugar: "..."
+  #   lugar: "Recinto · hora"
   #   texto: { es: "...", en: "..." }
+  #   etiquetas: [{ es: "Entrada libre", en: "Free entry" }]   # opcional, solo si está comprobado
+  #   ruta: { d: "1 km", min: 12, modo: pie }                   # opcional
   #   enlace: https://...
-  eventos: []
+  eventos_revisado: 2026-12-18
+  eventos:
+    - hasta: 2027-01-17
+      nombre: "Las apariencias engañan: los vestidos de Frida Kahlo"
+      lugar: "Museo Frida Kahlo"
+      texto:
+        es: "Moda, identidad y expresión personal a través del vestuario de Frida. Compra tus entradas en línea antes de ir."
+        en: "Frida's style and identity, told through her wardrobe. Buy tickets online before you go."
+      ruta: { d: "970 m", min: 11, modo: pie }
+      enlace: https://www.museofridakahlo.org.mx/
+    - fecha: 2026-12-13
+      hasta: 2027-01-06
+      nombre: "Luces de Invierno"
+      lugar: "Gobierno de la Ciudad de México · Zócalo"
+      texto:
+        es: "Iluminación de temporada, conciertos y actividades en el Centro Histórico."
+        en: "Seasonal lights, concerts and activities in the Historic Center."
+      etiquetas: [{ es: "Entrada libre", en: "Free entry" }]
+      ruta: { d: "12 km", min: 24, modo: auto }
+      enlace: https://jefadegobierno.cdmx.gob.mx/clara-brugada-anuncia-festival-luces-de-invierno-2026-el-zocalo-las-utopias-los-faros-y-los-territorios-de-paz-seran-escenarios-de-conciertos-pastorelas-artesanias-y-tradiciones-decembrinas/
+    - fecha: 2026-12-19
+      nombre: "Fernando Delgadillo y Alejandro Filio"
+      lugar: "La Maraka · 21:30"
+      texto:
+        es: "Dos voces de la trova mexicana en una misma noche."
+        en: "Two voices of Mexican trova on one night."
+      etiquetas: [{ es: "Solo mayores de edad", en: "Adults only (18+)" }]
+      ruta: { d: "5.4 km", min: 13, modo: auto }
+      enlace: https://tickets.lamaraka.com.mx/events/fernando-delgadillo-y-alejandro-filio-191226
+    - fecha: 2027-01-24
+      nombre: "Las 3 grandes: Guadalupe Pineda, Eugenia León y Tania Libertad"
+      lugar: "La Maraka · 18:30"
+      texto:
+        es: "Tres grandes voces de la canción latinoamericana en un mismo escenario."
+        en: "Three great voices of Latin American song on one stage."
+      etiquetas: [{ es: "Solo mayores de edad", en: "Adults only (18+)" }]
+      ruta: { d: "5.4 km", min: 13, modo: auto }
+      enlace: https://tickets.lamaraka.com.mx/events/las-3-grandes-guadalupe-pineda-eugenia-leon-y-tania-libertad
+    - fecha: 2027-01-29
+      nombre: "Los Amigos Invisibles"
+      lugar: "La Maraka · 21:30"
+      texto:
+        es: "La banda venezolana de funk, disco y acid jazz."
+        en: "The Venezuelan funk, disco and acid-jazz band."
+      etiquetas: [{ es: "Solo mayores de edad", en: "Adults only (18+)" }]
+      ruta: { d: "5.4 km", min: 13, modo: auto }
+      enlace: https://tickets.lamaraka.com.mx/events/los-amigos-invisibles-290127
   agendas:
     - nombre: Cineteca Nacional
       texto: { es: "Cartelera de funciones, que cambia cada semana.", en: "Screening schedule, updated weekly." }
@@ -164,49 +260,55 @@ be-grand-reforma:
   lugares:
     - categoria: cultura
       nombre: Monumento a la Revolución y su mirador
+      destacado: true
       texto:
-        es: "Justo enfrente. Sube al mirador de la cúpula al atardecer y visita el Museo Nacional de la Revolución en el sótano (entradas separadas). Por las noches la plaza tiene fuentes iluminadas."
-        en: "Right across the street. Ride up to the dome's lookout at sunset and visit the National Museum of the Revolution underneath (separate tickets). At night the plaza's fountains light up."
+        es: "A unos pasos de la casa. Sube al mirador de la cúpula al atardecer y visita el Museo Nacional de la Revolución en el sótano (entradas separadas). Por las noches la plaza tiene fuentes iluminadas."
+        en: "Steps from home. Ride up to the dome's lookout at sunset and visit the National Museum of the Revolution underneath (separate tickets). At night the plaza's fountains light up."
       enlace: https://www.mrm.mx/
-      distancia: ""
+      mapa: "Monumento a la Revolución, Ciudad de México"
+      ruta: { d: "300 m", min: 4, modo: pie }
+    - categoria: cultura
+      nombre: Museo Nacional de San Carlos
+      destacado: true
+      texto:
+        es: "Pintura europea en un palacio neoclásico con patio elíptico. Una visita tranquila de una hora."
+        en: "European painting in a neoclassical palace with an elliptical courtyard. A quiet hour-long visit."
+      enlace: https://mnsancarlos.inba.gob.mx/
+      mapa: "Museo Nacional de San Carlos, Ciudad de México"
+      ruta: { d: "530 m", min: 6, modo: pie }
     - categoria: musica
       nombre: Parker & Lenox
+      destacado: true
       texto:
         es: "Jazz en vivo de martes a sábado en la colonia Juárez. Consulta la cartelera y compra boletos en su sitio."
         en: "Live jazz Tuesday to Saturday in Colonia Juárez. Check the lineup and buy tickets on their website."
       enlace: https://parkerandlenox.com/cartelera
       mapa: "Parker & Lenox, General Prim 100, Juárez, Ciudad de México"
-      distancia: ""
-    - categoria: musica
-      nombre: Zinco Jazz Club
+      ruta: { d: "690 m", min: 8, modo: pie }
+    - categoria: paseo
+      nombre: Alameda Central
       texto:
-        es: "Club de jazz subterráneo en el Centro Histórico, con funciones por la noche."
-        en: "An underground jazz club in the Historic Center, with shows at night."
-      enlace: https://zincojazz.com/
-      mapa: "Zinco Jazz Club, Motolinía 20, Centro Histórico, Ciudad de México"
-      distancia: ""
-    - categoria: comida
-      nombre: El Cardenal Alameda
-      texto:
-        es: "Desayuno mexicano clásico (chocolate, pan dulce, escamoles en temporada) frente a la Alameda. Abre de 8:00 a 18:30."
-        en: "Classic Mexican breakfast (hot chocolate, sweet bread, escamoles in season) facing the Alameda. Open 8 am to 6:30 pm."
-      enlace: https://www.restauranteelcardenal.com/espacios/alameda
-      mapa: "El Cardenal, Avenida Juárez 70, Centro, Ciudad de México"
-      distancia: ""
+        es: "El parque más antiguo de América; de ahí, la calle peatonal Madero lleva hasta el Zócalo."
+        en: "The oldest public park in the Americas; from there, pedestrian Madero street leads to the Zócalo."
+      enlace: ""
+      mapa: "Alameda Central, Ciudad de México"
+      ruta: { d: "1.4 km", min: 16, modo: pie }
     - categoria: musica
       nombre: Palacio de Bellas Artes
       texto:
         es: "Ópera, conciertos y el Ballet Folklórico de México, más los murales de Rivera, Orozco y Siqueiros. Al otro lado de la Alameda."
         en: "Opera, concerts and the Ballet Folklórico de México, plus murals by Rivera, Orozco and Siqueiros. Across the Alameda park."
       enlace: https://palacio.inba.gob.mx/
-      distancia: ""
+      mapa: "Palacio de Bellas Artes, Ciudad de México"
+      ruta: { d: "1.7 km", min: 20, modo: pie }
     - categoria: cultura
-      nombre: Museo Nacional de San Carlos
+      nombre: Palacio Postal
       texto:
-        es: "Pintura europea en un palacio neoclásico a pocas cuadras, con patio elíptico."
-        en: "European painting in a neoclassical palace a few blocks away, with an elliptical courtyard."
-      enlace: https://mnsancarlos.inba.gob.mx/
-      distancia: ""
+        es: "El edificio de correos que diseñó Adamo Boari, frente a Bellas Artes: escaleras de herrería, mármol y un pequeño museo. Vale la pena entrar aunque sea cinco minutos."
+        en: "The post office Adamo Boari designed, facing Bellas Artes: ironwork staircases, marble and a small museum. Worth stepping inside even for five minutes."
+      enlace: ""
+      mapa: "Palacio Postal, Tacuba 1, Centro, Ciudad de México"
+      ruta: { d: "1.7 km", min: 21, modo: pie }
     - categoria: paseo
       nombre: Ángel de la Independencia y Paseo de la Reforma
       texto:
@@ -214,15 +316,31 @@ be-grand-reforma:
         en: "The city's icon. On Sunday mornings Reforma closes to cars and fills with bikes (Muévete en Bici)."
       enlace: ""
       mapa: "Ángel de la Independencia, Ciudad de México"
-      distancia: ""
-    - categoria: paseo
-      nombre: Alameda Central y Centro Histórico
+      ruta: { d: "1.9 km", min: 23, modo: pie }
+    - categoria: musica
+      nombre: Zinco Jazz Club
       texto:
-        es: "El parque más antiguo de América; de ahí, la calle peatonal Madero lleva hasta el Zócalo."
-        en: "The oldest public park in the Americas; from there, pedestrian Madero street leads to the Zócalo."
+        es: "Club de jazz subterráneo en el Centro Histórico, con funciones por la noche."
+        en: "An underground jazz club in the Historic Center, with shows at night."
+      enlace: https://zincojazz.com/
+      mapa: "Zinco Jazz Club, Motolinía 20, Centro Histórico, Ciudad de México"
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+    - categoria: paseo
+      nombre: Zócalo
+      texto:
+        es: "La plaza mayor, con la Catedral y el Palacio Nacional. Un buen final para el paseo por Madero."
+        en: "The main square, with the Cathedral and the National Palace. A fine end to a stroll down Madero."
       enlace: ""
-      mapa: "Alameda Central, Ciudad de México"
-      distancia: ""
+      mapa: "Zócalo, Centro Histórico, Ciudad de México"
+      ruta: { d: "2.4 km", min: 29, modo: pie }
+    - categoria: cultura
+      nombre: Museo Tamayo
+      texto:
+        es: "Arte contemporáneo en el Bosque de Chapultepec. Combínalo con el Museo de Antropología, a un paseo por el bosque."
+        en: "Contemporary art in Chapultepec Park. Pair it with the Anthropology Museum, a short walk through the park."
+      enlace: https://museotamayo.org/
+      mapa: "Museo Tamayo, Chapultepec, Ciudad de México"
+      ruta: { d: "3.6 km", min: 11, modo: auto }
     - categoria: cultura
       nombre: Museo Nacional de Antropología
       texto:
@@ -230,24 +348,151 @@ be-grand-reforma:
         en: "A must. In Chapultepec Park, following Reforma west. Plan at least half a day."
       enlace: https://www.mna.inah.gob.mx/
       mapa: "Museo Nacional de Antropología, Ciudad de México"
-      distancia: ""
-  # Verificados en las carteleras oficiales el 14-dic-2026.
+      ruta: { d: "4.3 km", min: 12, modo: auto }
+    - categoria: comida
+      nombre: El Cardenal Alameda
+      texto:
+        es: "Desayuno mexicano clásico (chocolate, pan dulce, escamoles en temporada) frente a la Alameda. Abre de 8:00 a 18:30."
+        en: "Classic Mexican breakfast (hot chocolate, sweet bread, escamoles in season) facing the Alameda. Open 8 am to 6:30 pm."
+      enlace: https://www.restauranteelcardenal.com/espacios/alameda
+      mapa: "El Cardenal, Avenida Juárez 70, Centro, Ciudad de México"
+      ruta: { d: "1.2 km", min: 13, modo: pie }
+    - categoria: servicios
+      nombre: { es: "Farmacias cerca", en: "Pharmacies nearby" }
+      texto:
+        es: "El mapa muestra las farmacias más cercanas a Tabacalera con su horario del día."
+        en: "The map shows the pharmacies closest to Tabacalera, with today's opening hours."
+      enlace: ""
+      mapa: "farmacia, Tabacalera, Ciudad de México"
+    - categoria: servicios
+      nombre: { es: "Supermercados cerca", en: "Supermarkets nearby" }
+      texto:
+        es: "El mapa muestra los supermercados más cercanos a Tabacalera con su horario del día."
+        en: "The map shows the supermarkets closest to Tabacalera, with today's opening hours."
+      enlace: ""
+      mapa: "supermercado, Tabacalera, Ciudad de México"
+  # Verificados en las carteleras oficiales el 16 y 18-dic-2026.
+  eventos_revisado: 2026-12-18
   eventos:
-    - fecha: 2026-12-16
-      nombre: "Jacob Wick Quartet"
+    # INBAL, boletín 982 (27-ago-2026): muestra procedente del MUNAE y trasladada al Museo Palacio Postal.
+    # Boletín indexado: https://inba.gob.mx/prensa/24274/la-muestra-irrupci-oacuten-manuel-felgu-eacuterez-donaci-oacuten-mercedes-oteyza-se-presenta-en-el-museo-palacio-postal
+    # Enlace editorial alternativo consultado el 18-dic-2026; confirma sede y fecha de cierre.
+    - fecha: 2026-08-27
+      hasta: 2027-01-10
+      nombre: "Irrupción Manuel Felguérez. Donación Mercedes Oteyza"
+      lugar: "Museo Palacio Postal"
+      texto:
+        es: "Descubre la obra gráfica y el lenguaje abstracto de Felguérez en uno de los edificios más singulares del Centro Histórico. Consulta el horario en días festivos."
+        en: "Explore Felguérez’s graphic work and abstract art inside one of the Historic Center’s most distinctive buildings. Check opening hours on holidays."
+      ruta: { d: "1.7 km", min: 21, modo: pie }
+      enlace: https://cdmxaldia.mx/manuel-felguerez-palacio-postal-irrupcion-enero-2027/
+    - fecha: 2026-09-25
+      hasta: 2027-01-03
+      nombre: "El evento de un hilo"
+      lugar: "Museo Tamayo"
+      texto:
+        es: "El textil como lenguaje artístico y social. Buena combinación con un paseo por Chapultepec."
+        en: "Textiles as artistic and social expression. A natural pairing with a walk through Chapultepec."
+      ruta: { d: "3.6 km", min: 11, modo: auto }
+      enlace: https://museotamayo.org/en/exposiciones/el-evento-de-un-hilo
+    - fecha: 2026-12-13
+      hasta: 2027-01-06
+      nombre: "Luces de Invierno"
+      lugar: "Gobierno de la Ciudad de México · Zócalo"
+      texto:
+        es: "Iluminación de temporada, conciertos y actividades en el Centro Histórico."
+        en: "Seasonal lights, concerts and activities in the Historic Center."
+      etiquetas: [{ es: "Entrada libre", en: "Free entry" }]
+      ruta: { d: "2.4 km", min: 29, modo: pie }
+      enlace: https://jefadegobierno.cdmx.gob.mx/clara-brugada-anuncia-festival-luces-de-invierno-2026-el-zocalo-las-utopias-los-faros-y-los-territorios-de-paz-seran-escenarios-de-conciertos-pastorelas-artesanias-y-tradiciones-decembrinas/
+    - fecha: 2026-12-18
+      nombre: "Sylvie Henry y su Grupo Konbit"
       lugar: "Parker & Lenox"
       texto:
-        es: "Jazz en vivo, presentando «I'll make you coffee while you still sleep»."
-        en: "Live jazz, presenting “I'll make you coffee while you still sleep”."
+        es: "Sylvie Henry y su grupo, en vivo."
+        en: "Sylvie Henry and her band, live."
+      ruta: { d: "690 m", min: 8, modo: pie }
       enlace: https://parkerandlenox.com/cartelera
     - fecha: 2026-12-18
-      hasta: 2026-12-19
       nombre: "Zinco Big Band · Especial navideño"
       lugar: "Zinco Jazz Club · 21:00"
       texto:
         es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
         en: "The house big band, led by Christian Bernard, with its Christmas program."
-      enlace: https://zincojazz.com/
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/zinco-big-band-dir-christian-bernard-especial-navideno/
+    - fecha: 2026-12-19
+      nombre: "Zinco Big Band · Especial navideño"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
+        en: "The house big band, led by Christian Bernard, with its Christmas program."
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/zinco-big-band-dir-christian-bernard-especial-navideno-copiar/
+    - fecha: 2026-12-19
+      nombre: "Sinatra with Style"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Richard Cortez canta a Sinatra."
+        en: "Richard Cortez sings Sinatra."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2026-12-23
+      nombre: "Noche latina con Zaira Franco"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "Jazz latino en el club del Centro Histórico."
+        en: "Latin jazz at the Historic Center club."
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/noche-latina-por-zaira-franco-3/
+    - fecha: 2026-12-26
+      nombre: "Jose Ramirez Blues Little Big Band"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Blues con banda completa."
+        en: "Blues with a full band."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2026-12-26
+      nombre: "Jazz 4 All · The Christmas Party"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "Fiesta navideña de jazz en el club."
+        en: "A Christmas jazz party at the club."
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/jazz-4-all-the-christmas-party/
+    - fecha: 2026-12-27
+      nombre: "Joe D'Étienne Big Band con Nay Stanfield"
+      lugar: "Zinco Jazz Club · 21:00"
+      texto:
+        es: "Especial de Año Nuevo con big band."
+        en: "New Year's special with a big band."
+      ruta: { d: "2.1 km", min: 25, modo: pie }
+      enlace: https://zincojazz.com/event/joe-detienne-big-band-con-nay-stanfield-especial-de-ano-nuevo/
+    - fecha: 2026-12-30
+      nombre: "La Gozadera Orquesta"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "La última rumba del año."
+        en: "The last rumba of the year."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2027-01-09
+      nombre: "Funk Dealers + Jeary"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Homenaje a Marvin Gaye, Curtis Mayfield y Bill Withers."
+        en: "A tribute to Marvin Gaye, Curtis Mayfield and Bill Withers."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera
+    - fecha: 2027-01-30
+      nombre: "Christian Balderas · Organ Latin Soul"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Órgano y soul latino."
+        en: "Organ-driven Latin soul."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera
   agendas:
     - nombre: Parker & Lenox
       texto: { es: "Cartelera de jazz, de martes a sábado.", en: "Jazz lineup, Tuesday to Saturday." }

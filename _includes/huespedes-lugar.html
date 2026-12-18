@@ -1,0 +1,14 @@
+{%- comment -%} Tarjeta de lugar. Uso: {% include huespedes-lugar.html l=lugar t=textos i=idioma p=propiedad %} {%- endcomment -%}
+{%- assign l = include.l -%}
+{%- if l.nombre.es %}{% assign nombre = l.nombre[include.i] %}{% else %}{% assign nombre = l.nombre %}{% endif -%}
+<p class="guia-categoria">{{ include.t.categorias[l.categoria] | default: l.categoria }}</p>
+<h3>{{ nombre }}</h3>
+{%- if l.ruta or l.cerca %}
+<p class="guia-ruta">{% include huespedes-ruta.html l=l t=include.t i=include.i %}</p>
+{%- endif %}
+<p>{{ l.texto[include.i] }}</p>
+<p class="guia-enlaces">
+  {%- if l.mapa %}{% assign consulta = l.mapa %}{% else %}{% assign consulta = nombre | append: ', ' | append: include.p.zona.es %}{% endif -%}
+  <a href="https://www.google.com/maps/search/?api=1&amp;query={{ consulta | url_encode }}">{{ include.t.mapa }}</a>
+  {%- if l.enlace != "" and l.enlace %}<a href="{{ l.enlace }}">{{ include.t.sitio }}</a>{% endif %}
+</p>

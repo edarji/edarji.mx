@@ -47,43 +47,111 @@ layout: base
   <p class="guia-aviso">{{ t.pendiente }}</p>
   {%- endif %}
   <p class="guia-bienvenida">{{ p.bienvenida[i] }}</p>
-  {%- if p.edificio.size > 0 %}
-  <aside class="guia-edificio" aria-label="{{ t.edificio }}">
-    <p class="guia-categoria">{{ t.edificio }}</p>
-    <ul>
-      {%- for a in p.edificio %}
-      <li>{{ a[i] }}</li>
+
+  <nav class="guia-nav" aria-label="{{ t.nav }}">
+    <a href="#explorar">{{ t.nav_explorar }}</a>
+    <a href="#comer">{{ t.nav_comer }}</a>
+    <a href="#eventos">{{ t.nav_eventos }}</a>
+    <a href="#esencial">{{ t.nav_esencial }}</a>
+  </nav>
+
+  {%- comment -%} Clasificación de lugares por sección {%- endcomment -%}
+  {%- assign destacados = p.lugares | where: "destacado", true -%}
+  {%- assign comer = "" | split: "" -%}{%- assign esencial = "" | split: "" -%}{%- assign a_pie = "" | split: "" -%}{%- assign en_auto = "" | split: "" -%}
+  {%- for l in p.lugares -%}
+    {%- if l.categoria == "comida" or l.categoria == "cafe" -%}{%- assign comer = comer | push: l -%}
+    {%- elsif l.categoria == "servicios" -%}{%- assign esencial = esencial | push: l -%}
+    {%- elsif l.destacado -%}
+    {%- elsif l.ruta.modo == "auto" -%}{%- assign en_auto = en_auto | push: l -%}
+    {%- else -%}{%- assign a_pie = a_pie | push: l -%}
+    {%- endif -%}
+  {%- endfor %}
+
+  {%- if destacados.size > 0 %}
+  <section class="guia-bloque guia-cerca" aria-labelledby="cerca-titulo">
+    <p class="guia-ceja">{{ t.cerca_ceja }}</p>
+    <h2 id="cerca-titulo">{{ t.cerca }}</h2>
+    <ul class="guia-destacados">
+      {%- for l in destacados %}
+      <li class="guia-destacado">{% include huespedes-lugar.html l=l t=t i=i p=p %}</li>
       {%- endfor %}
     </ul>
-  </aside>
+  </section>
   {%- endif %}
 
-  <section class="guia-bloque" aria-labelledby="eventos-titulo">
-    <p class="guia-ceja"><span class="guia-numero">01</span> {{ t.eventos_ceja }}</p>
+  <section class="guia-bloque" id="explorar" aria-labelledby="explorar-titulo">
+    <p class="guia-ceja"><span class="guia-numero">01</span> {{ p.zona[i] }}</p>
+    <h2 id="explorar-titulo">{{ t.explorar }}</h2>
+    {%- if a_pie.size > 0 %}
+    <h3 class="guia-subtitulo">{{ t.a_pie }}</h3>
+    <ul class="guia-lugares">
+      {%- for l in a_pie %}
+      <li class="guia-lugar">{% include huespedes-lugar.html l=l t=t i=i p=p %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if en_auto.size > 0 %}
+    <h3 class="guia-subtitulo">{{ t.en_auto }}</h3>
+    <ul class="guia-lugares">
+      {%- for l in en_auto %}
+      <li class="guia-lugar">{% include huespedes-lugar.html l=l t=t i=i p=p %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </section>
+
+  {%- if comer.size > 0 %}
+  <section class="guia-bloque" id="comer" aria-labelledby="comer-titulo">
+    <p class="guia-ceja"><span class="guia-numero">02</span> {{ t.nav_comer }}</p>
+    <h2 id="comer-titulo">{{ t.comer }}</h2>
+    <ul class="guia-lugares">
+      {%- for l in comer %}
+      <li class="guia-lugar">{% include huespedes-lugar.html l=l t=t i=i p=p %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <section class="guia-bloque" id="eventos" aria-labelledby="eventos-titulo">
+    <p class="guia-ceja"><span class="guia-numero">03</span> {{ t.eventos_ceja }}</p>
     <h2 id="eventos-titulo">{{ t.eventos }}</h2>
     <p class="guia-intro-bloque">{{ t.eventos_intro }}</p>
     {%- assign proximos = "" | split: "" -%}
-    {%- for e in p.eventos -%}
+    {%- assign ordenados = p.eventos | sort: "fecha", "first" -%}
+    {%- for e in ordenados -%}
       {%- assign fin = e.hasta | default: e.fecha | date: "%Y-%m-%d" -%}
       {%- if fin >= hoy %}{% assign proximos = proximos | push: e %}{% endif -%}
     {%- endfor -%}
     {%- if proximos.size > 0 %}
-    <ul class="guia-eventos">
+    <ol class="guia-eventos">
       {%- for e in proximos %}
       {%- assign fin = e.hasta | default: e.fecha | date: "%Y-%m-%d" %}
       <li class="guia-evento" data-hasta="{{ fin }}">
-        <p class="guia-evento-fecha"><time datetime="{{ e.fecha | date: '%Y-%m-%d' }}">{{ e.fecha | date: "%d/%m" }}</time>{% if e.hasta %} {{ t.hasta }} <time datetime="{{ fin }}">{{ e.hasta | date: "%d/%m" }}</time>{% endif %}</p>
-        <div>
+        <p class="guia-evento-fecha">
+          {%- if e.fecha %}{% include huespedes-fecha.html f=e.fecha t=t %}{% if e.hasta %} <span class="guia-evento-al">{{ t.hasta }}</span> {% include huespedes-fecha.html f=e.hasta t=t %}{% endif %}
+          {%- else %}<span class="guia-evento-al">{{ t.solo_hasta }}</span> {% include huespedes-fecha.html f=e.hasta t=t %}{% endif -%}
+        </p>
+        <div class="guia-evento-cuerpo">
           <h3>{% if e.enlace %}<a href="{{ e.enlace }}">{{ e.nombre }}</a>{% else %}{{ e.nombre }}{% endif %}</h3>
           {%- if e.lugar %}<p class="guia-evento-lugar">{{ t.organiza }}: {{ e.lugar }}</p>{% endif %}
-          {%- if e.texto %}<p>{{ e.texto[i] }}</p>{% endif %}
+          {%- if e.texto %}<p class="guia-evento-texto">{{ e.texto[i] }}</p>{% endif %}
+          {%- if e.etiquetas or e.ruta %}
+          <p class="guia-etiquetas">
+            {%- if e.ruta %}<span class="guia-ruta">{% include huespedes-ruta.html l=e t=t i=i %}</span>{% endif %}
+            {%- for et in e.etiquetas %}<span class="guia-etiqueta">{{ et[i] }}</span>{% endfor -%}
+          </p>
+          {%- endif %}
         </div>
       </li>
       {%- endfor %}
-    </ul>
+    </ol>
     {%- else %}
     <p class="guia-nota">{{ t.sin_eventos }}</p>
     {%- endif %}
+    {%- if p.eventos_revisado %}
+    <p class="guia-revisado">{{ t.revisado }} {% include huespedes-fecha.html f=p.eventos_revisado t=t %}.</p>
+    {%- endif %}
+    <h3 class="guia-subtitulo">{{ t.agendas }}</h3>
     <ul class="guia-agendas" aria-label="{{ t.agendas }}">
       {%- for a in p.agendas %}
       <li><a href="{{ a.enlace }}"><strong>{{ a.nombre }}</strong> <span>{{ a.texto[i] }}</span></a></li>
@@ -92,23 +160,27 @@ layout: base
     <p class="guia-aviso-eventos">{{ t.eventos_aviso }}</p>
   </section>
 
-  <section class="guia-bloque" aria-labelledby="lugares-titulo">
-    <p class="guia-ceja"><span class="guia-numero">02</span> {{ p.zona[i] }}</p>
-    <h2 id="lugares-titulo">{{ t.lugares }}</h2>
-    <ul class="guia-lugares">
-      {%- for l in p.lugares %}
-      <li class="guia-lugar">
-        <p class="guia-categoria">{{ t.categorias[l.categoria] | default: l.categoria }}{% if l.distancia != "" and l.distancia %} · {{ l.distancia }}{% endif %}</p>
-        <h3>{{ l.nombre }}</h3>
-        <p>{{ l.texto[i] }}</p>
-        <p class="guia-enlaces">
-          {%- if l.mapa %}{% assign consulta = l.mapa %}{% else %}{% assign consulta = l.nombre | append: ', ' | append: p.zona.es %}{% endif -%}
-          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ consulta | url_encode }}">{{ t.mapa }}</a>
-          {%- if l.enlace != "" and l.enlace %}<a href="{{ l.enlace }}">{{ t.sitio }}</a>{% endif %}
-        </p>
-      </li>
+  <section class="guia-bloque" id="esencial" aria-labelledby="esencial-titulo">
+    <p class="guia-ceja"><span class="guia-numero">04</span> {{ t.nav_esencial }}</p>
+    <h2 id="esencial-titulo">{{ t.esencial }}</h2>
+    <p class="guia-esencial-nota">{{ t.esencial_nota }}</p>
+    {%- if p.edificio.size > 0 %}
+    <aside class="guia-edificio" aria-label="{{ t.edificio }}">
+      <p class="guia-categoria">{{ t.edificio }}</p>
+      <ul>
+        {%- for a in p.edificio %}
+        <li>{{ a[i] }}</li>
+        {%- endfor %}
+      </ul>
+    </aside>
+    {%- endif %}
+    {%- if esencial.size > 0 %}
+    <ul class="guia-lugares guia-lugares-compactos">
+      {%- for l in esencial %}
+      <li class="guia-lugar">{% include huespedes-lugar.html l=l t=t i=i p=p %}</li>
       {%- endfor %}
     </ul>
+    {%- endif %}
   </section>
 
   <p class="guia-volver"><a href="{{ indice | relative_url }}"><span aria-hidden="true">←</span> {{ t.volver }}</a></p>
@@ -116,11 +188,20 @@ layout: base
 </div>
 
 <script>
-  // Oculta eventos que ya pasaron aunque el sitio no se haya reconstruido. Sin JS, la lista se ve completa.
+  // Oculta eventos vencidos según la fecha de Ciudad de México, aunque el sitio no se haya reconstruido,
+  // y destaca los primeros cuatro vigentes. Sin JS, la lista se ve completa y CSS destaca los cuatro primeros.
   (function () {
-    var hoy = new Date().toISOString().slice(0, 10);
-    document.querySelectorAll(".guia-evento[data-hasta]").forEach(function (e) {
-      if (e.getAttribute("data-hasta") < hoy) e.hidden = true;
+    var hoy;
+    try { hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" }); }
+    catch (e) { hoy = new Date().toISOString().slice(0, 10); }
+    var lista = document.querySelector(".guia-eventos");
+    if (!lista) return;
+    lista.classList.add("con-js");
+    var n = 0;
+    lista.querySelectorAll(".guia-evento[data-hasta]").forEach(function (e) {
+      if (e.getAttribute("data-hasta") < hoy) { e.hidden = true; return; }
+      if (n < 4) e.classList.add("es-destacado");
+      n++;
     });
   })();
 </script>
