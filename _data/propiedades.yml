@@ -35,15 +35,15 @@ vitant:
     estilo: industrial   # dibuja retícula fina y foco cálido (industrial ligero)
     tipografia: instrument   # serif de titulares en la variante tipográfica b
   ilustracion:
-    archivo: "vitant-mural"   # original apaisado 1672×941 de ChatGPT (14-dic-2026); versiones -800/-1600
+    archivo: "vitant-mural-v5"   # mural aprobado 19-dic-2026; versiones -800/-1600
     ancho: 1600
     alto: 900
     texto_lado: izquierda     # el titular va sobre el área clara de la pintura
     posicion: "center"
     alt:
-      es: "Mural original en tonos cálidos: la Cineteca Nacional con su emblema de cine, una jacaranda en flor, arcos de piedra, la cúpula de una iglesia de Coyoacán, bugambilias sobre un muro azul y un saxofón dorado junto a mesas de café."
-      en: "Original warm-toned mural: the Cineteca Nacional with its film-reel emblem, a jacaranda in bloom, stone arches, the dome of a Coyoacán church, bougainvillea on a blue wall and a golden saxophone beside café tables."
-    encargo: "Obra original para Vitant (Xoco, con puente cultural a Coyoacán): «mural boutique mexicano» con superficies erosionadas a la manera de Rafael Cauduro y esténciles urbanos con ironía sutil (referencia general a Banksy, sin copiar obras). Evocaciones de Frida Kahlo y Diego Rivera: azul cobalto, terracota, bugambilias, vegetación, piedra volcánica; motivos de cine por la Cineteca; jazz. Escala íntima, cálida y contemplativa. No representar Vitant en el centro de Coyoacán. Vertical 4:5 con espacio para el titular."
+      es: "Mural original de tonos apagados: una figura monumental emerge del muro de la Cineteca Nacional, con dos coyotes en esténcil, jacarandas, arcos de piedra y un saxofón."
+      en: "Original muted-toned mural: a monumental figure emerges from the Cineteca Nacional wall, with two stencilled coyotes, jacarandas, stone arches and a saxophone."
+    encargo: "Mural original urbano para Vitant en Xoco: escala monumental, concreto erosionado, dos coyotes en esténcil, referencias cinematográficas y jazz; paleta mate de piedra, carbón, índigo desgastado y terracota. Apaisado 16:9 con espacio para el titular a la izquierda."
   # Lugares. "destacado: true" los lleva a «A unos pasos». Sección según categoría:
   # comida/cafe → Comer y beber; servicios → Lo esencial; el resto → Explorar (a pie o en auto según ruta.modo).
   # ruta: distancia de ruta y minutos calculados por ChatGPT con Mapbox el 18-dic-2026 (ver docs/huespedes.md).
@@ -248,15 +248,15 @@ be-grand-reforma:
     estilo: art-deco   # rayos y arcos del Monumento a la Revolución; oro del Ángel
     tipografia: bodoni   # serif de titulares en la variante tipográfica b
   ilustracion:
-    archivo: "be-grand-reforma-mural"   # original apaisado 1672×941 de ChatGPT (14-dic-2026)
+    archivo: "be-grand-reforma-mural-v5"   # mural aprobado 19-dic-2026; versiones -800/-1600
     ancho: 1600
     alto: 900
     texto_lado: derecha
     posicion: "center"
     alt:
-      es: "Mural original en rojo, oro y azul: el Monumento a la Revolución entre jacarandas, el Ángel de la Independencia y los rascacielos de Reforma al fondo, un saxofonista con sombrero en primer plano y una pareja que camina hacia terrazas iluminadas."
-      en: "Original mural in red, gold and blue: the Monument to the Revolution among jacarandas, the Angel of Independence and Reforma's towers behind, a saxophonist in a hat in the foreground and a couple walking toward lit terraces."
-    encargo: "Obra original para BE GRAND Reforma (Tabacalera): energía compositiva a la manera de Siqueiros (perspectivas dramáticas, diagonales, figuras monumentales en movimiento, sin copiar obras concretas); arquitectura del Monumento a la Revolución y silueta del Ángel de la Independencia; rojo óxido, azul noche, negro y oro cálido; cartel gráfico revolucionario; jazz urbano. Vertical 4:5 con espacio para el titular."
+      es: "Mural original de tonos minerales y óxido: el Monumento a la Revolución, un saxofonista y un obrero monumental que emerge de un muro de ladrillo y acero."
+      en: "Original mural in muted mineral and rust tones: the Monument to the Revolution, a saxophonist and a monumental worker emerging from brick and steel."
+    encargo: "Mural original urbano para BE GRAND Reforma: memoria industrial y revolucionaria, figura monumental que emerge de ladrillo y acero, jazz y arquitectura de Reforma; paleta mate de piedra, carbón y óxido. Apaisado 16:9 con espacio para el titular a la derecha."
   lugares:
     - categoria: cultura
       nombre: Monumento a la Revolución y su mirador
