@@ -13,7 +13,7 @@ lang: es_MX
 # Analítica (issue #14): Cloudflare Web Analytics, sin cookies. Pegar aquí el token del snippet que da
 # Cloudflare al agregar el sitio (Web Analytics → Add a site → edarji.mx). Vacío = sin analítica.
 # Solo se inserta en la versión publicada (JEKYLL_ENV=production), una vez por página, desde _layouts/base.html.
-cloudflare_analytics_token: ""
+cloudflare_analytics_token: "8e5d7554cf1d4629ba77521bd5ee0bb0"
 author:
   name: Eduardo Arriola
 
