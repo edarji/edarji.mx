@@ -14,9 +14,11 @@ The savages arrived with swords, armor, cannons and trained dogs, and devoted th
 
 That got under Montaigne’s skin, and he began to question those cozy little worlds we build for ourselves out of inherited convictions.
 
-I have my convictions too, the ones of the day, because sometimes they change, and they change to suit me, and that’s how I’ve surrounded myself with explanations until I’ve built a place that gives me the illusion that the world is predictable. Without quite noticing, I make myself a rather comfortable little inner world, a small world made to measure, even though some of those convictions aren’t even mine. They’re inheritances; I heard them somewhere, I adopted them because they sounded cool or because at some point they helped me win an argument. Like my firm conviction that *gli spaghetti si mangiano con la sola forchetta*, which comes from an Italian course I bought from a street vendor back when cassettes still existed.
+I have my convictions too, the ones of the day, because sometimes they change, and they change to suit me, and so I went on surrounding myself with explanations until I’d built a place that gives me the illusion that the world is predictable.
 
-There was my first hiding place: my certainties. Some inherited, others borrowed and a few I had made up. The funny thing is that, after living among them for so long, I had come to believe they were all mine.
+Without quite realizing it, I built myself a pretty comfortable little world, made to measure, with a few convictions of my own and plenty I inherited. Others I picked up here and there, adopting them because they sounded cool or because at some point they helped me win an argument. Among them is my firm conviction that *gli spaghetti si mangiano con la sola forchetta*, which comes from an Italian course I bought from a street vendor back when cassettes still existed.
+
+That’s where I find my first hiding place: my certainties. Some inherited, others borrowed and a few I had made up. The funny thing is that, after living among them for so long, I end up believing they were all mine.
 
 I like this business of questioning customs, traditions and inherited values. There’s something rebellious about it, and it even lets me feel a little more liberal than those who don’t question them, although, curiously, I find it much more entertaining to question other people’s convictions.
 
