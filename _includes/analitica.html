@@ -1,0 +1,8 @@
+{%- comment -%}
+  Cloudflare Web Analytics (issue #14). Cuenta visitas por página, sin cookies ni datos personales.
+  Solo en producción y solo si hay token en _config.yml. Las guías de huéspedes no envían nada adicional:
+  ni parámetros de reserva, ni eventos de clic, ni datos del alojamiento.
+{%- endcomment -%}
+{%- if jekyll.environment == "production" and site.cloudflare_analytics_token != "" and site.cloudflare_analytics_token -%}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token }}"}'></script>
+{%- endif -%}

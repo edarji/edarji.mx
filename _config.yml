@@ -10,6 +10,10 @@ lema: Pensar. Crear. Aprender. Compartir.
 url: https://edarji.mx
 baseurl: ""
 lang: es_MX
+# Analítica (issue #14): Cloudflare Web Analytics, sin cookies. Pegar aquí el token del snippet que da
+# Cloudflare al agregar el sitio (Web Analytics → Add a site → edarji.mx). Vacío = sin analítica.
+# Solo se inserta en la versión publicada (JEKYLL_ENV=production), una vez por página, desde _layouts/base.html.
+cloudflare_analytics_token: ""
 author:
   name: Eduardo Arriola
 
