@@ -15,9 +15,11 @@ Los salvajes llegaron con espadas, armaduras, cañones y perros entrenados, y se
 
 Eso le caló a Montaigne y empezó a cuestionarse esos munditos cómodos que nos construimos a partir de convicciones heredadas.
 
-Yo también tengo mis convicciones, las del día, porque a veces cambian, y cambian a modo y  así me he ido rodeando de explicaciones hasta construir un lugar que me genera la ilusión de que el mundo es predecible. Sin darme mucha cuenta, me fabrico un mundito interno bastante cómodo, un pequeño mundo a mi medida y eso que algunas de esas convicciones ni siquiera son mías, son herencias, las escuché por ahí, las adopté porque sonaban chidas o porque en algún momento me sirvieron para ganar una discusión. Como mi firme convicción de que *gli spaghetti si mangiano con la sola forchetta*, que viene de un curso de italiano que compré en la calle cuando todavía existían los cassettes.
+Yo también tengo mis convicciones, las del día, porque a veces cambian, y cambian a modo y  así me fuí rodeando de explicaciones hasta construir un lugar que me genera la ilusión de que el mundo es predecible.
 
-Ahí estaba mi primer escondite: mis certezas. Algunas heredadas, otras prestadas y unas cuantas que me había inventado. Lo curioso es que, de tanto vivir entre ellas, había terminado por creer que eran todas mías.
+Sin darme mucha cuenta, me construí un mundito interno bastante cómodo, a mi medida, con algunas convicciones mía y muchas que son herencias, otras las escuché por ahí, las adopté porque sonaban chidas o porque en algún momento me sirvieron para ganar una discusión. Entre ellas está mi firme convicción de que *gli spaghetti si mangiano con la sola forchetta*, que viene de un curso de italiano que compré en la calle cuando todavía existían los cassettes.
+
+Ahí encuentro mi primer escondite: mis certezas. Algunas heredadas, otras prestadas y unas cuantas que me había inventado. Lo curioso es que, de tanto vivir entre ellas, termino por creer que eran todas mías.
 
 Me gusta esto de cuestionar las costumbres, las tradiciones y los valores heredados. Tiene algo de rebelde el asunto y hasta me permite sentirme un poquito más liberal que aquellos que no los cuestionan, aunque curiosamente me resulta mucho más entretenido cuestionar las convicciones de otros.
 
