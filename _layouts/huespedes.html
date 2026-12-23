@@ -30,6 +30,9 @@ layout: base
       <p class="etiqueta"><a href="{{ indice | relative_url }}">{{ t.etiqueta }}</a> · {{ p.zona[i] }}</p>
       <h1 id="guia-titulo" class="guia-nombre">{{ p.nombre }}</h1>
       <p class="guia-lema">{{ p.lema[i] }}</p>
+      {%- if p.reserva_url and p.reserva_url != "" %}
+      <p class="guia-reserva"><a class="boton" href="{{ p.reserva_url | escape }}">{{ t.reservar }} <span aria-hidden="true">↗</span></a></p>
+      {%- endif %}
       <p class="guia-idioma"><a href="{{ page.otra_url | relative_url }}" hreflang="{% if i == 'en' %}es{% else %}en{% endif %}" lang="{% if i == 'en' %}es{% else %}en{% endif %}">{{ t.otro_idioma_nombre }} <span aria-hidden="true">→</span></a></p>
     </div>
     {%- unless il.archivo != "" and il.archivo %}

@@ -17,6 +17,7 @@ vitant:
   zona: { es: "Xoco, Ciudad de México", en: "Xoco, Mexico City" }
   pendiente: true   # quitar cuando ChatGPT/Lalo confirmen los datos de la propiedad
   # Anuncio de Airbnb (verificado por ChatGPT, issue #10): https://www.airbnb.com/rooms/1398747140761014587
+  reserva_url: "https://airbnb.mx/h/vitant1209"
   lema:
     es: "Cine, diseño y jazz en Xoco. Los jardines de Coyoacán, a un paseo."
     en: "Film, design and jazz in Xoco. Coyoacán's gardens, a short trip away."
@@ -231,6 +232,7 @@ be-grand-reforma:
   zona: { es: "Reforma y Tabacalera, Ciudad de México", en: "Reforma & Tabacalera, Mexico City" }
   pendiente: true   # quitar cuando ChatGPT/Lalo confirmen los datos de la propiedad
   # Anuncio de Airbnb (verificado por ChatGPT, issue #10): https://www.airbnb.com/rooms/1127009729441440131
+  reserva_url: "https://airbnb.mx/h/urbanluxuryoasis"
   lema:
     es: "Frente al Monumento a la Revolución, con Reforma y el Ángel para salir a explorar."
     en: "Facing the Monument to the Revolution, with Reforma and the Angel ready to explore."
