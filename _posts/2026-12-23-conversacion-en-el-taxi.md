@@ -18,7 +18,7 @@ image:
   <img src="{{ '/assets/img/taxi-moneda-ensayo-original.png' | relative_url }}" width="1672" height="941" loading="eager" decoding="async" alt="Interior nocturno de un taxi: un pasajero anónimo pensativo, una moneda de cobre girando apoyada de canto y naves translúcidas tras la ventana lluviosa, una de ellas incendiándose." />
 </figure>
 
-Uno cree que las conversaciones terminan cuando paga el taxi y cierra la puerta. No siempre.
+Uno cree que las conversaciones terminan cuando se paga el taxi y se cierra la puerta. No siempre.
 
 Algunas se quedan dentro, dando vueltas como una moneda que alguien dejó caer al suelo. Uno sigue con su vida, trabaja, come, duerme. Pero de vez en cuando escucha el tintineo. Y sabe que eso sigue ahí.
 
