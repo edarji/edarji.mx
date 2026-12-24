@@ -71,8 +71,8 @@ vitant:
       nombre: Museo Frida Kahlo (Casa Azul)
       destacado: true
       texto:
-        es: "Ya en Coyoacán. La casa donde nació y vivió Frida Kahlo. Los boletos se venden solo en línea y suelen agotarse: cómpralos con días de anticipación. Cierra los lunes."
-        en: "Over in Coyoacán. The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: buy them a few days ahead. Closed on Mondays."
+        es: "Ya en Coyoacán. La casa donde nació y vivió Frida Kahlo. Los boletos se venden solo en línea y suelen agotarse: cómpralos con días de anticipación. Cierra los lunes, el 25 de diciembre y el 1 de enero; el 24 y el 31 de diciembre abre de 11:00 a 14:00."
+        en: "Over in Coyoacán. The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: buy them a few days ahead. Closed on Mondays, December 25 and January 1; open 11 am to 2 pm on December 24 and 31."
       enlace: https://www.museofridakahlo.org.mx/
       mapa: "Museo Frida Kahlo, Coyoacán, Ciudad de México"
       ruta: { d: "970 m", min: 11, modo: pie }
@@ -166,7 +166,7 @@ vitant:
   #   etiquetas: [{ es: "Entrada libre", en: "Free entry" }]   # opcional, solo si está comprobado
   #   ruta: { d: "1 km", min: 12, modo: pie }                   # opcional
   #   enlace: https://...
-  eventos_revisado: 2026-12-18
+  eventos_revisado: 2026-12-24
   eventos:
     - hasta: 2027-01-17
       nombre: "Las apariencias engañan: los vestidos de Frida Kahlo"
@@ -186,15 +186,6 @@ vitant:
       etiquetas: [{ es: "Entrada libre", en: "Free entry" }]
       ruta: { d: "12 km", min: 24, modo: auto }
       enlace: https://jefadegobierno.cdmx.gob.mx/clara-brugada-anuncia-festival-luces-de-invierno-2026-el-zocalo-las-utopias-los-faros-y-los-territorios-de-paz-seran-escenarios-de-conciertos-pastorelas-artesanias-y-tradiciones-decembrinas/
-    - fecha: 2026-12-19
-      nombre: "Fernando Delgadillo y Alejandro Filio"
-      lugar: "La Maraka · 21:30"
-      texto:
-        es: "Dos voces de la trova mexicana en una misma noche."
-        en: "Two voices of Mexican trova on one night."
-      etiquetas: [{ es: "Solo mayores de edad", en: "Adults only (18+)" }]
-      ruta: { d: "5.4 km", min: 13, modo: auto }
-      enlace: https://tickets.lamaraka.com.mx/events/fernando-delgadillo-y-alejandro-filio-191226
     - fecha: 2027-01-24
       nombre: "Las 3 grandes: Guadalupe Pineda, Eugenia León y Tania Libertad"
       lugar: "La Maraka · 18:30"
@@ -374,7 +365,7 @@ be-grand-reforma:
       enlace: ""
       mapa: "supermercado, Tabacalera, Ciudad de México"
   # Verificados en las carteleras oficiales el 16 y 18-dic-2026.
-  eventos_revisado: 2026-12-18
+  eventos_revisado: 2026-12-24
   eventos:
     # INBAL, boletín 982 (27-ago-2026): muestra procedente del MUNAE y trasladada al Museo Palacio Postal.
     # Boletín indexado: https://inba.gob.mx/prensa/24274/la-muestra-irrupci-oacuten-manuel-felgu-eacuterez-donaci-oacuten-mercedes-oteyza-se-presenta-en-el-museo-palacio-postal
@@ -407,46 +398,6 @@ be-grand-reforma:
       etiquetas: [{ es: "Entrada libre", en: "Free entry" }]
       ruta: { d: "2.4 km", min: 29, modo: pie }
       enlace: https://jefadegobierno.cdmx.gob.mx/clara-brugada-anuncia-festival-luces-de-invierno-2026-el-zocalo-las-utopias-los-faros-y-los-territorios-de-paz-seran-escenarios-de-conciertos-pastorelas-artesanias-y-tradiciones-decembrinas/
-    - fecha: 2026-12-18
-      nombre: "Sylvie Henry y su Grupo Konbit"
-      lugar: "Parker & Lenox"
-      texto:
-        es: "Sylvie Henry y su grupo, en vivo."
-        en: "Sylvie Henry and her band, live."
-      ruta: { d: "690 m", min: 8, modo: pie }
-      enlace: https://parkerandlenox.com/cartelera
-    - fecha: 2026-12-18
-      nombre: "Zinco Big Band · Especial navideño"
-      lugar: "Zinco Jazz Club · 21:00"
-      texto:
-        es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
-        en: "The house big band, led by Christian Bernard, with its Christmas program."
-      ruta: { d: "2.1 km", min: 25, modo: pie }
-      enlace: https://zincojazz.com/event/zinco-big-band-dir-christian-bernard-especial-navideno/
-    - fecha: 2026-12-19
-      nombre: "Zinco Big Band · Especial navideño"
-      lugar: "Zinco Jazz Club · 21:00"
-      texto:
-        es: "La big band de la casa, dirigida por Christian Bernard, con su programa de Navidad."
-        en: "The house big band, led by Christian Bernard, with its Christmas program."
-      ruta: { d: "2.1 km", min: 25, modo: pie }
-      enlace: https://zincojazz.com/event/zinco-big-band-dir-christian-bernard-especial-navideno-copiar/
-    - fecha: 2026-12-19
-      nombre: "Sinatra with Style"
-      lugar: "Parker & Lenox"
-      texto:
-        es: "Richard Cortez canta a Sinatra."
-        en: "Richard Cortez sings Sinatra."
-      ruta: { d: "690 m", min: 8, modo: pie }
-      enlace: https://parkerandlenox.com/cartelera
-    - fecha: 2026-12-23
-      nombre: "Noche latina con Zaira Franco"
-      lugar: "Zinco Jazz Club · 21:00"
-      texto:
-        es: "Jazz latino en el club del Centro Histórico."
-        en: "Latin jazz at the Historic Center club."
-      ruta: { d: "2.1 km", min: 25, modo: pie }
-      enlace: https://zincojazz.com/event/noche-latina-por-zaira-franco-3/
     - fecha: 2026-12-26
       nombre: "Jose Ramirez Blues Little Big Band"
       lugar: "Parker & Lenox"
@@ -454,7 +405,7 @@ be-grand-reforma:
         es: "Blues con banda completa."
         en: "Blues with a full band."
       ruta: { d: "690 m", min: 8, modo: pie }
-      enlace: https://parkerandlenox.com/cartelera
+      enlace: https://parkerandlenox.com/cartelera/jose-ramirez-usa-par-1336
     - fecha: 2026-12-26
       nombre: "Jazz 4 All · The Christmas Party"
       lugar: "Zinco Jazz Club · 21:00"
@@ -471,6 +422,15 @@ be-grand-reforma:
         en: "New Year's special with a big band."
       ruta: { d: "2.1 km", min: 25, modo: pie }
       enlace: https://zincojazz.com/event/joe-detienne-big-band-con-nay-stanfield-especial-de-ano-nuevo/
+    - fecha: 2026-12-29
+      nombre: "Jam de Groove por Funk Dealers"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Jam de funk y groove abierta a músicos."
+        en: "A funk and groove jam session open to musicians."
+      etiquetas: [{ es: "Gratis con registro", en: "Free with registration" }]
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera/jam-de-groove-por-funk-dealers-par-1335
     - fecha: 2026-12-30
       nombre: "La Gozadera Orquesta"
       lugar: "Parker & Lenox"
@@ -478,7 +438,15 @@ be-grand-reforma:
         es: "La última rumba del año."
         en: "The last rumba of the year."
       ruta: { d: "690 m", min: 8, modo: pie }
-      enlace: https://parkerandlenox.com/cartelera
+      enlace: https://parkerandlenox.com/cartelera/la-gozadera-orquesta-la-ultima-rumba-del-ano-par-1334
+    - fecha: 2027-01-08
+      nombre: "Diego Maroto & The Hard Boppers"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Hard bop con el saxofonista Diego Maroto."
+        en: "Hard bop with saxophonist Diego Maroto."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera/diego-maroto-the-hard-boppers-par-1346
     - fecha: 2027-01-09
       nombre: "Funk Dealers + Jeary"
       lugar: "Parker & Lenox"
@@ -486,7 +454,23 @@ be-grand-reforma:
         es: "Homenaje a Marvin Gaye, Curtis Mayfield y Bill Withers."
         en: "A tribute to Marvin Gaye, Curtis Mayfield and Bill Withers."
       ruta: { d: "690 m", min: 8, modo: pie }
-      enlace: https://parkerandlenox.com/cartelera
+      enlace: https://parkerandlenox.com/cartelera/funk-dealers-jeary-presentan-marvin-gaye-curtis-mayfield-y-bill-withers-par-1342
+    - fecha: 2027-01-14
+      nombre: "Homenaje a Thelonious Monk"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Juan Ale Saenz Cuarteto toca la música de Monk."
+        en: "Juan Ale Saenz Quartet plays the music of Monk."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera/homaneja-a-thelonious-monk-por-juan-ale-saenz-cuarteto-par-1355
+    - fecha: 2027-01-15
+      nombre: "Cuarteto Mexicano de Jazz"
+      lugar: "Parker & Lenox"
+      texto:
+        es: "Jazz mexicano en formato de cuarteto."
+        en: "Mexican jazz in quartet form."
+      ruta: { d: "690 m", min: 8, modo: pie }
+      enlace: https://parkerandlenox.com/cartelera/cuarteto-mexicano-de-jazz-par-1350
     - fecha: 2027-01-30
       nombre: "Christian Balderas · Organ Latin Soul"
       lugar: "Parker & Lenox"
@@ -494,7 +478,7 @@ be-grand-reforma:
         es: "Órgano y soul latino."
         en: "Organ-driven Latin soul."
       ruta: { d: "690 m", min: 8, modo: pie }
-      enlace: https://parkerandlenox.com/cartelera
+      enlace: https://parkerandlenox.com/cartelera/christian-balderas-organ-latin-soul-par-1341
   agendas:
     - nombre: Parker & Lenox
       texto: { es: "Cartelera de jazz, de martes a sábado.", en: "Jazz lineup, Tuesday to Saturday." }

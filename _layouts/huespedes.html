@@ -119,6 +119,10 @@ layout: base
     <p class="guia-ceja"><span class="guia-numero">03</span> {{ t.eventos_ceja }}</p>
     <h2 id="eventos-titulo">{{ t.eventos }}</h2>
     <p class="guia-intro-bloque">{{ t.eventos_intro }}</p>
+    {%- assign festivos = site.data.huespedes.aviso_festivos -%}
+    {%- if festivos %}{% assign fin_festivos = festivos.hasta | date: "%Y-%m-%d" %}{% if fin_festivos >= hoy %}
+    <p class="guia-aviso guia-aviso-festivos" data-hasta="{{ fin_festivos }}">{{ festivos[i] }}</p>
+    {%- endif %}{% endif %}
     {%- assign proximos = "" | split: "" -%}
     {%- assign ordenados = p.eventos | sort: "fecha", "first" -%}
     {%- for e in ordenados -%}
@@ -197,6 +201,9 @@ layout: base
     var hoy;
     try { hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" }); }
     catch (e) { hoy = new Date().toISOString().slice(0, 10); }
+    document.querySelectorAll(".guia-aviso-festivos[data-hasta]").forEach(function (a) {
+      if (a.getAttribute("data-hasta") < hoy) a.hidden = true;
+    });
     var lista = document.querySelector(".guia-eventos");
     if (!lista) return;
     lista.classList.add("con-js");
