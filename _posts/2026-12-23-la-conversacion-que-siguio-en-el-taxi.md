@@ -4,6 +4,7 @@ title: "La conversación que siguió en el taxi"
 ref: la-conversacion-que-siguio-en-el-taxi
 category: ideas
 coleccion: filosofia-a-contratiempo
+ilustracion: taxi-moneda
 resumen: "Hay conversaciones que no terminan cuando cerramos la puerta del taxi. Una reflexión sobre la responsabilidad, la incertidumbre y el precio de actuar conforme a nuestra conciencia."
 description: "Una reflexión sobre la responsabilidad, la incertidumbre y el precio de actuar conforme a nuestra conciencia."
 tags: [Filosofía, Responsabilidad, Incertidumbre, Conciencia, Filosofía a contratiempo]
