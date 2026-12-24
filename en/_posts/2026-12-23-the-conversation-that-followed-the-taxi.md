@@ -1,6 +1,6 @@
 ---
 # English translation of «La conversación que siguió después del taxi» (Offbeat Philosophy). Same "ref" as the Spanish version.
-title: "The Conversation That Came After the Taxi"
+title: "The Conversation That Followed the Taxi"
 ref: conversacion-en-el-taxi
 subtitulo: "On responsibility, uncertainty and the consequences we cannot govern."
 category: ideas
