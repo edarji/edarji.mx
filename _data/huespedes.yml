@@ -5,6 +5,12 @@
 #   b = «Editorial por casa»: cada propiedad usa su serif de titulares (identidad.tipografia en propiedades.yml).
 tipografia: b
 
+# Aviso temporal en «Qué pasa en la ciudad». Se oculta solo después de "hasta" (hora de Ciudad de México).
+aviso_festivos:
+  hasta: 2027-01-06
+  es: "Del 24 de diciembre al 6 de enero muchos museos, clubes y restaurantes cierran o cambian de horario. Confirma en su sitio oficial antes de ir."
+  en: "From December 24 to January 6, many museums, clubs and restaurants close or change their hours. Check their official site before you go."
+
 # Mural de la portada /huespedes/ (ilustración original apaisada de ChatGPT, ~16:9).
 # Mientras "archivo" esté vacío se ve un fondo oscuro provisional.
 # Versiones esperadas: assets/img/<archivo>-800.webp, -1600.webp y -1600.jpg
