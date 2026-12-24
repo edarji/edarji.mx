@@ -1,6 +1,6 @@
 ---
 # Publicación de «Filosofía a contratiempo». Versión definitiva aprobada por el autor (23-dic-2026). Texto sin correcciones editoriales.
-title: "La conversación que siguió en el taxi"
+title: "La conversación que siguió después del taxi"
 ref: conversacion-en-el-taxi
 subtitulo: "Sobre la responsabilidad, la incertidumbre y las consecuencias que no podemos gobernar."
 category: ideas
