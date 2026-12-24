@@ -71,8 +71,9 @@ vitant:
       nombre: Museo Frida Kahlo (Casa Azul)
       destacado: true
       texto:
-        es: "Ya en Coyoacán. La casa donde nació y vivió Frida Kahlo. Los boletos se venden solo en línea y suelen agotarse: cómpralos con días de anticipación. Cierra los lunes, el 25 de diciembre y el 1 de enero; el 24 y el 31 de diciembre abre de 11:00 a 14:00."
-        en: "Over in Coyoacán. The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: buy them a few days ahead. Closed on Mondays, December 25 and January 1; open 11 am to 2 pm on December 24 and 31."
+        es: "Ya en Coyoacán. La casa donde nació y vivió Frida Kahlo. Los boletos se venden solo en línea y suelen agotarse: cómpralos con días de anticipación. Cierra los lunes. Fiestas 2026–27: cerrado el 25 de diciembre y el 1 de enero; el 24 y el 31 de diciembre abre de 11:00 a 14:00."
+        en: "Over in Coyoacán. The house where Frida Kahlo was born and lived. Tickets are sold online only and often sell out: buy them a few days ahead. Closed on Mondays. 2026–27 holidays: closed December 25 and January 1; open 11 am to 2 pm on December 24 and 31."
+      # Horario de fiestas 2026–27 (sitio oficial, revisado 24-dic-2026): quitar después del 1-ene-2027.
       enlace: https://www.museofridakahlo.org.mx/
       mapa: "Museo Frida Kahlo, Coyoacán, Ciudad de México"
       ruta: { d: "970 m", min: 11, modo: pie }
