@@ -25,8 +25,6 @@ vitant:
     es: "Bienvenido a Vitant. En Xoco conviven dos maneras de descubrir la ciudad: el cine y el diseño contemporáneo de la Cineteca y Mítikah, y, un poco más allá, los jardines, cafés y calles de Coyoacán. Esta guía no quiere enseñarte todo México; quiere ayudarte a elegir bien. Empieza por el cine, deja una tarde para Frida y guarda espacio para un café sin prisa. Todo lo práctico de tu estancia (llegada, reglas, acceso) está en la app de Airbnb."
     en: "Welcome to Vitant. In Xoco, contemporary Mexico City is at your doorstep: the Cineteca's films and architecture, Mítikah's restaurants and design, and, a little farther afield, Coyoacán's leafy streets and cafés. This isn't an endless city directory. It's a considered selection to help you make the most of your stay. Start with a film, save an afternoon for Frida, and leave time for an unhurried coffee. Everything practical about your stay (check-in, house rules, access) is in the Airbnb app."
   # En el edificio: amenidades confirmadas por Lalo (sin datos de acceso ni ubicación exacta).
-  edificio:
-    - { es: "Estacionamiento de pago en el edificio.", en: "Paid parking available in the building." }
   identidad:
     # Degradado del encabezado: de "a" a "c". "acento" para detalles y subrayados.
     a: "#14202b"
@@ -149,6 +147,13 @@ vitant:
         en: "The map shows the pharmacies closest to Xoco, with today's opening hours."
       enlace: ""
       mapa: "farmacia, Xoco, Ciudad de México"
+    - categoria: servicios
+      nombre: { es: "Estacionamiento", en: "Parking" }
+      texto:
+        es: "La estancia no incluye estacionamiento. Si llegas en auto, el mapa muestra los estacionamientos públicos de pago más cercanos a Xoco."
+        en: "Parking is not included with your stay. If you arrive by car, the map shows the nearest paid public parking in Xoco."
+      enlace: ""
+      mapa: "estacionamiento público, Xoco, Ciudad de México"
     - categoria: servicios
       nombre: { es: "Supermercados cerca", en: "Supermarkets nearby" }
       texto:
