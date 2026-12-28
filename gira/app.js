@@ -64,12 +64,20 @@ function escena(activo, alto, frase) {
     <path d="M0 286H400V330H0Z" fill="#5a2a18"/><path d="M0 286H400V291H0Z" fill="#a2603a"/>${tablas}${pos}${candilejas}</svg>
     ${frase ? `<p class="graffiti">${esc(frase)}</p>` : ''}</div>`;
 }
+const portada = (frase, titulo) => `<div class="mural"><p class="graffiti">${esc(frase)}</p>${titulo ? `<h1>${esc(titulo)}</h1>` : ''}</div>`;
+// Telón: el mural aparece al abrir la app y se quita solo o al tocarlo.
+function telon() {
+  const t = document.createElement('div'); t.className = 'telon'; t.innerHTML = portada('toca para salir a escena', 'La gira');
+  const fuera = () => t.remove();
+  t.addEventListener('click', fuera); document.body.append(t);
+  setTimeout(() => { t.classList.add('sube'); setTimeout(fuera, 500); }, 1900);
+}
 const color = () => document.documentElement.style.setProperty('--yo', D && yo ? D.banda[yo].col : '#efb975');
 
 /* ---------- Pantallas ---------- */
 function pintaElegir() {
   $('#tabs').hidden = true;
-  $('#app').innerHTML = escena(null, true, '¿y tú qué tocas?') + `<section class="elegir"><h1>¿Quién eres?</h1>` + ORDEN.map((k) => {
+  $('#app').innerHTML = `<div class="quien">${portada('')}<h1>¿Quién eres?</h1></div><section class="elegir">` + ORDEN.map((k) => {
     const b = D.banda[k];
     return `<button type="button" data-yo="${k}" style="--c:${b.col}"><svg aria-hidden="true"><use href="#i-${k}"/></svg><span><b>${esc(b.n)}</b><span>${esc(b.r)}</span></span></button>`;
   }).join('') + `</section>`;
@@ -194,7 +202,7 @@ async function comparteTodo() {
 const TABS = { ahora: ['Ahora', pintaAhora], ruta: ['Ruta', pintaRuta], banda: ['Banda', pintaBanda], bitacora: ['Bitácora', pintaBitacora] };
 function pinta(arriba = true) {
   color();
-  if (!yo) return pintaElegir();
+  if (!yo) { pintaElegir(); return scrollTo(0, 0); }
   $('#tabs').hidden = false;
   $('#tabs').innerHTML = '<div>' + Object.entries(TABS).map(([k, [n]]) => `<button type="button" data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</button>`).join('') + '</div>';
   TABS[tab][1]();
@@ -251,17 +259,20 @@ async function entra(clave, desdeForma) {
   try {
     D = await abrir(clave);
     mem.set('clave', limpia(clave));
+    // El cartel de la familia viene dentro del contenido cifrado; antes de abrir solo se ve portada.webp.
+    if (D.mural) document.documentElement.style.setProperty('--mural', `url("${D.mural}")`);
     // La clave se queda en la dirección para que «Agregar a inicio» la guarde en el ícono.
     if (limpia(location.hash.slice(1)) !== limpia(clave)) history.replaceState(null, '', '#' + limpia(clave));
     D.dias.forEach((d) => d.s.forEach((s, k) => pasos.push({ ...s, t0: s.t, t: instante(d, s.h), id: d.f + '-' + s.h, dia: d, i: pasos.length })));
     navigator.storage?.persist?.().catch(() => {});
+    if (yo && !desdeForma) telon();
     pinta();
   } catch (e) {
     D = undefined; pasos = [];
     err.textContent = e.message === 'clave' ? (desdeForma ? 'Esa no es. Revisa el mensaje de la familia.' : 'La clave guardada ya no sirve. Escribe la nueva.') : 'No hay conexión y esta app aún no se había guardado. Ábrela una vez con wifi.';
   }
 }
-$('#escena-candado').outerHTML = escena(null, true, 'aquí no pasa nada (todavía)');
+$('#escena-candado').outerHTML = portada('aquí no pasa nada (todavía)');
 $('#forma-clave').addEventListener('submit', (e) => { e.preventDefault(); $('#error-clave').textContent = ''; entra($('#clave').value, true); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const previa = location.hash.slice(1) || mem.get('clave', '');
