@@ -111,8 +111,8 @@ nav#tabs button{min-height:60px;padding:0 2px;font:700 clamp(17px,5.3vw,21px)/1 
 nav#tabs button[aria-current=page]{color:#10191e;background:var(--yo)}
 
 /* Todos: en el teléfono, una columna; en la computadora, a lo ancho */
-.lista{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lista li{background:var(--placa);border-radius:4px;padding:10px 12px}.lista b{display:block;font:700 23px/1 var(--t);color:var(--c)}.lista span{color:var(--tenue);font-size:14px}
+.atriles{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.atriles li{background:var(--placa);border-radius:4px;padding:10px 12px}.atriles b{display:block;font:700 23px/1 var(--t);color:var(--c)}.atriles span{color:var(--tenue);font-size:14px}
 .jornada{margin:34px 0}.jornada h2{font-size:42px}.jornada .donde{margin:4px 0 14px}
 .coro{display:grid;gap:24px}.voces h3{font:700 27px/1 var(--t);color:var(--c);margin:0 0 6px}.voces p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}
 .funcion{width:100vw;height:100dvh;max-width:none;overflow:hidden}
@@ -123,7 +123,7 @@ nav#tabs button[aria-current=page]{color:#10191e;background:var(--yo)}
   body[data-tab=todos] main{max-width:1500px}
   body[data-tab=todos] .cab,body[data-tab=todos] .cuerpo{padding-left:4vw;padding-right:4vw}
   body[data-tab=todos] .cab h1{font-size:110px}
-  body[data-tab=todos] .lista{grid-template-columns:repeat(4,1fr)}body[data-tab=todos] .acciones{max-width:760px}
+  body[data-tab=todos] .atriles{grid-template-columns:repeat(4,1fr)}body[data-tab=todos] .acciones{max-width:760px}
   .jornada{margin:72px 0}.jornada h2{font-size:80px}
   .coro{grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:40px}.voces h3{font-size:36px}.voces p{font-size:21px}
   .coro .fotos{grid-template-columns:repeat(2,1fr)}
