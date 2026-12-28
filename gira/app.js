@@ -83,6 +83,7 @@ function pintaElegir() {
   }).join('') + `</section>`;
 }
 
+let chiste = '', bolsa = [];
 function pintaAhora() {
   const v = vigente(), i = ver ?? v, p = pasos[i], d = p.dia, f = fecha(d.f), listo = hechos.has(p.id);
   const despues = pasos[i + 1];
@@ -104,6 +105,9 @@ function pintaAhora() {
         <button type="button" data-acc="sig" ${despues ? '' : 'disabled'}>Siguiente</button></div>
     </article>
     <p class="voz">${esc(d.v[yo])}<cite>La voz de ${esc(D.banda[yo].r.toLowerCase())}, solo en tu teléfono</cite></p>
+    ${d.reto ? `<article class="reto"><p>Reto de hoy, para los cuatro</p><h3>${esc(d.reto[0])}</h3><p class="x">${esc(d.reto[1])}</p>
+      <div class="fila"><button class="b" type="button" data-logro="reto-${d.f}" aria-pressed="${logros.has('reto-' + d.f)}">${logros.has('reto-' + d.f) ? 'Superado ×' : 'Reto superado'}</button><button class="b" type="button" data-acc="prueba" data-dia="${d.f}">Guardar la prueba</button></div></article>` : ''}
+    ${D.risas ? `<button class="b risa" type="button" data-acc="risa">Necesito reírme</button><p class="chiste" id="chiste" role="status">${esc(chiste)}</p>` : ''}
   </section>`;
 }
 
@@ -300,6 +304,12 @@ document.addEventListener('click', async (e) => {
     else if (q.acc === 'ant') { ver = Math.max(0, i - 1); pinta(); }
     else if (q.acc === 'sig') { ver = Math.min(pasos.length - 1, i + 1); pinta(); }
     else if (q.acc === 'hoy') { ver = null; pinta(); }
+    else if (q.acc === 'prueba') { diaBit = q.dia; tab = 'bitacora'; pinta(); }
+    else if (q.acc === 'risa') {
+      // Se reparten todas antes de repetir.
+      if (!bolsa.length) bolsa = D.risas.filter((r) => r !== chiste);
+      chiste = bolsa.splice(Math.floor(Math.random() * bolsa.length), 1)[0]; $('#chiste').textContent = chiste;
+    }
     else if (q.acc === 'cambiar') { yo = null; pinta(); }
     else if (q.acc === 'dia') comparteDia();
     else if (q.acc === 'todo') comparteTodo();
