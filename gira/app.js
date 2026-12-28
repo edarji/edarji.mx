@@ -1,0 +1,269 @@
+'use strict';
+// La gira: app familiar. El contenido llega cifrado en datos.json y se abre con la clave en el teléfono.
+// Nada de lo que se escribe o fotografía sale del teléfono, salvo que la persona lo comparta.
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mem = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('gira.' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('gira.' + k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+const ORDEN = ['emi', 'pau', 'fava', 'eda'];
+let D, pasos = [], yo = mem.get('yo', null), tab = 'ahora', ver = null, quien = null, diaBit = null;
+let hechos = new Set(mem.get('hechos', [])), logros = new Set(mem.get('logros', []));
+
+/* ---------- Candado ---------- */
+const limpia = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const bytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+async function abrir(clave) {
+  const r = await fetch('datos.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('red');
+  const j = await r.json(), te = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', te.encode(limpia(clave)), 'PBKDF2', false, ['deriveKey']);
+  const llave = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(j.sal), iterations: j.vueltas },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let claro;
+  try { claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(j.iv) }, llave, bytes(j.datos)); }
+  catch { throw new Error('clave'); }
+  return JSON.parse(new TextDecoder().decode(claro));
+}
+
+/* ---------- Tiempo ---------- */
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fecha = (f) => { const [a, m, d] = f.split('-').map(Number); return { d, m: MESES[m - 1], s: DIAS[new Date(Date.UTC(a, m - 1, d)).getUTCDay()] }; };
+const instante = (dia, h) => Date.parse(dia.f + 'T00:00:00' + dia.z) + (+h.slice(0, 2) * 60 + +h.slice(3)) * 60000;
+const reloj = (h) => String(+h.slice(0, 2) % 24).padStart(2, '0') + h.slice(2);
+const ahora = () => Date.now();
+const horaEn = (tz) => new Intl.DateTimeFormat('es-MX', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }).format(ahora());
+// Paso vigente: el último que ya empezó (o empieza en menos de media hora); si ya está hecho, el siguiente pendiente.
+function vigente() {
+  let i = 0;
+  pasos.forEach((p, k) => { if (p.t - 1800000 <= ahora()) i = k; });
+  while (i < pasos.length - 1 && hechos.has(pasos[i].id)) i++;
+  return i;
+}
+function falta(t) {
+  const m = Math.round((t - ahora()) / 60000);
+  if (m < -720) return 'Ya pasó';
+  if (m <= 0) return 'Es ahora';
+  if (m < 60) return `Faltan ${m} min`;
+  if (m < 1440) { const h = Math.floor(m / 60), r = m % 60; return `Faltan ${h} h${r ? ` ${r} min` : ''}`; }
+  const d = Math.round(m / 1440); return d === 1 ? 'Falta un día' : `Faltan ${d} días`;
+}
+
+/* ---------- Escenario ---------- */
+function escena(activo, alto, frase) {
+  const x = { emi: 4, pau: 78, fava: 187, eda: 279 }, w = { emi: 80, pau: 113, fava: 104, eda: 112 };
+  const pos = ORDEN.map((k) => `<g data-p="${k}" class="${k === activo ? 'on' : ''}">
+    <path d="M${x[k] + w[k] / 2 - 9} 0h18L${x[k] + w[k] / 2 + 54} 300H${x[k] + w[k] / 2 - 54}Z" fill="url(#luz)" opacity="${k === activo || !activo ? .8 : 0}"/>
+    <ellipse cx="${x[k] + w[k] / 2}" cy="297" rx="46" ry="7" fill="#000" opacity=".5"/>
+    <use href="#i-${k}" x="${x[k]}" y="110" width="${w[k]}" height="188"/></g>`).join('');
+  const tablas = Array.from({ length: 13 }, (_, i) => `<path d="M${200 + (i - 6) * 30} 288L${200 + (i - 6) * 52} 330" stroke="#1d0f09" stroke-width="2"/>`).join('');
+  const candilejas = Array.from({ length: 9 }, (_, i) => `<path d="M${14 + i * 44} 330a10 11 0 0 1 20 0z" fill="#ffd796"/>`).join('');
+  return `<div class="escenario ${alto ? 'alto' : ''} ${activo ? '' : 'todos'}"><svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 286H400V330H0Z" fill="#5a2a18"/><path d="M0 286H400V291H0Z" fill="#a2603a"/>${tablas}${pos}${candilejas}</svg>
+    ${frase ? `<p class="graffiti">${esc(frase)}</p>` : ''}</div>`;
+}
+const color = () => document.documentElement.style.setProperty('--yo', D && yo ? D.banda[yo].col : '#efb975');
+
+/* ---------- Pantallas ---------- */
+function pintaElegir() {
+  $('#tabs').hidden = true;
+  $('#app').innerHTML = escena(null, true, '¿y tú qué tocas?') + `<section class="elegir"><h1>¿Quién eres?</h1>` + ORDEN.map((k) => {
+    const b = D.banda[k];
+    return `<button type="button" data-yo="${k}" style="--c:${b.col}"><svg aria-hidden="true"><use href="#i-${k}"/></svg><span><b>${esc(b.n)}</b><span>${esc(b.r)}</span></span></button>`;
+  }).join('') + `</section>`;
+}
+
+function pintaAhora() {
+  const v = vigente(), i = ver ?? v, p = pasos[i], d = p.dia, f = fecha(d.f), listo = hechos.has(p.id);
+  const despues = pasos[i + 1];
+  $('#app').innerHTML = escena(yo, false, d.n) + `<section class="cuerpo">
+    <p class="donde"><span>${f.s} ${f.d} ${f.m}, ${esc(d.c)}</span><span>${D.relojes.map(([n, tz]) => `${esc(n)} ${horaEn(tz)}`).join(' / ')}</span></p>
+    <article class="paso">
+      <p class="hora">${reloj(p.h)}<small>${listo ? 'Hecho' : falta(p.t)}<br>${p.ok ? 'Confirmado' : p.prop ? 'Sugerencia' : 'En el plan'}</small></p>
+      <h2>${esc(p.t0)}</h2>
+      <p class="x">${esc(p.x)}</p>
+      ${p.av ? `<p class="ojo">${esc(p.av)}</p>` : ''}
+      <button class="grande" type="button" data-acc="listo">${listo ? 'Desmarcar' : despues ? 'Listo, ¿qué sigue?' : 'Fin de la gira'}</button>
+      <div class="fila">
+        ${p.m ? `<a class="b" href="${esc(p.m)}">Cómo llegar</a>` : ''}
+        ${p.web ? `<a class="b" href="${esc(p.web)}" target="_blank" rel="noopener">Ver horarios</a>` : ''}
+        ${d.hotel ? `<a class="b" href="https://maps.apple.com/?daddr=${encodeURIComponent(d.hotel)}&dirflg=r">Me perdí: al hotel</a>` : ''}
+      </div>
+      <div class="nav"><button type="button" data-acc="ant" ${i ? '' : 'disabled'}>Anterior</button>
+        ${i === v ? `<span>${i + 1} de ${pasos.length}</span>` : '<button type="button" data-acc="hoy">Volver a ahora</button>'}
+        <button type="button" data-acc="sig" ${despues ? '' : 'disabled'}>Siguiente</button></div>
+    </article>
+    <p class="voz">${esc(d.v[yo])}<cite>La voz de ${esc(D.banda[yo].r.toLowerCase())}, solo en tu teléfono</cite></p>
+  </section>`;
+}
+
+function pintaRuta() {
+  const hoy = pasos[vigente()].dia;
+  $('#app').innerHTML = `<header class="cab"><h1>La ruta</h1><p>${D.dias.length} días. Toca un día para abrirlo y un paso para verlo completo.</p></header>` +
+    D.dias.map((d) => {
+      const f = fecha(d.f);
+      return `<details class="${d === hoy ? 'hoy' : ''}" ${d === hoy ? 'open' : ''}><summary><span class="d">${f.d}<small>${f.s} ${f.m}</small></span><span class="n">${esc(d.n)}<small>${esc(d.c)}</small></span></summary>
+      <ul class="lista">${pasos.filter((p) => p.dia === d).map((p) => `<li><button type="button" data-paso="${p.i}"><time>${reloj(p.h)}</time><span class="${hechos.has(p.id) ? 'hecho' : ''}">${esc(p.t0)}${p.prop ? '<small>Sugerencia</small>' : ''}</span></button></li>`).join('')}</ul></details>`;
+    }).join('') + `<div class="cuerpo"><p class="nota">${esc(D.revisado)} Emergencias en el Reino Unido: <a href="tel:999" style="color:inherit">999</a>.</p></div>`;
+}
+
+function pintaBanda() {
+  const k = quien ?? yo, b = D.banda[k];
+  $('#app').innerHTML = `<header class="cab"><h1>La banda</h1></header>
+    <div class="chicos">${ORDEN.map((q) => `<button type="button" data-quien="${q}" aria-pressed="${q === k}" style="--c:${D.banda[q].col}">${esc(D.banda[q].n)}</button>`).join('')}</div>
+    <div style="--c:${b.col}"><div class="cartel"><svg aria-hidden="true"><use href="#i-${k}"/></svg><div><h2>${esc(b.r)}</h2><p>${esc(b.lema)}</p></div></div>
+    <section class="cuerpo"><h3>Misiones</h3><ul class="cosas">${b.m.map(([t, x, m], i) => {
+      const id = k + i, on = logros.has(id);
+      return `<li><button type="button" class="ck" role="checkbox" aria-checked="${on}" aria-label="${esc(t)}" data-logro="${id}">${on ? '×' : ''}</button><div><b>${esc(t)}</b><p>${esc(x)}</p>${m ? `<a href="${esc(m)}">Cómo llegar</a>` : ''}</div></li>`;
+    }).join('')}</ul>
+    <h3>Para los audífonos</h3>${b.d.map(([t, a]) => `<a class="disco" href="https://open.spotify.com/search/${encodeURIComponent(t + ' ' + a)}" target="_blank" rel="noopener"><div>${esc(t)}<br><span>${esc(a)}</span></div><i>Oír</i></a>`).join('')}
+    <p style="margin-top:24px"><button class="b" type="button" data-acc="cambiar" style="width:100%">Cambiar de persona en este teléfono</button></p></section></div>`;
+}
+
+/* ---------- Bitácora: texto en localStorage, fotos en IndexedDB ---------- */
+let base;
+const db = () => base ??= new Promise((ok, no) => {
+  const r = indexedDB.open('gira', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('fotos', { keyPath: 'id', autoIncrement: true }).createIndex('dia', 'dia');
+  r.onsuccess = () => ok(r.result); r.onerror = () => { base = null; no(r.error); };
+});
+const tx = async (modo, f) => { const b = await db(); return new Promise((ok, no) => { const t = b.transaction('fotos', modo), q = f(t.objectStore('fotos')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }); };
+const fotosDe = (dia) => tx('readonly', (s) => s.index('dia').getAll(dia));
+async function achica(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const e = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * e); c.height = Math.round(im.naturalHeight * e);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .82);   // el lienzo también borra la ubicación y demás metadatos
+  } finally { URL.revokeObjectURL(url); }
+}
+async function pintaBitacora() {
+  diaBit ??= pasos[vigente()].dia.f;
+  const d = D.dias.find((q) => q.f === diaBit), notas = mem.get('notas', {});
+  $('#app').innerHTML = `<header class="cab"><h1>Bitácora</h1><p>Lo que pasó de verdad, contado por ti.</p></header><section class="cuerpo"><div class="bloque">
+    <select id="dia" aria-label="Día">${D.dias.map((q) => { const f = fecha(q.f); return `<option value="${q.f}" ${q.f === diaBit ? 'selected' : ''}>${f.s} ${f.d} ${f.m}: ${esc(q.n)}</option>`; }).join('')}</select>
+    <textarea id="nota" aria-label="Notas del día" placeholder="¿Qué se comió, qué se oyó, quién se perdió?">${esc(notas[diaBit])}</textarea>
+    <div class="fotos" id="fotos"></div>
+    <div class="fila"><span><input type="file" id="foto" accept="image/*" multiple><label class="b" for="foto">Agregar fotos</label></span><button class="b" type="button" data-acc="dia">Compartir este día</button></div>
+    <p class="aviso" id="msg" role="status"></p></div>
+    <button class="grande" type="button" data-acc="todo">Compartir toda mi bitácora</button>
+    <p class="nota" style="margin-top:14px">Todo se guarda solo en este teléfono. Si borras la app, se borra también: comparte tu bitácora de vez en cuando.</p></section>
+    <dialog id="visor"></dialog>`;
+  await pintaFotos();
+}
+async function pintaFotos() {
+  const caja = $('#fotos'), dia = diaBit; if (!caja) return;
+  try {
+    const fs = await fotosDe(dia); if (dia !== diaBit || !caja.isConnected) return;
+    caja.innerHTML = fs.map((f) => `<button type="button" data-foto="${f.id}" aria-label="Ver foto"><img src="${f.src}" alt=""></button>`).join('');
+  } catch { aviso('Este teléfono no dejó abrir las fotos guardadas.'); }
+}
+const aviso = (t) => { const m = $('#msg'); if (m) m.textContent = t; };
+async function comparte(datos, nombre) {
+  try {
+    if (navigator.canShare?.(datos)) { await navigator.share(datos); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'), f = datos.files?.[0] ?? new File([datos.text], nombre, { type: 'text/plain' });
+  a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const archivo = (src, n) => new File([bytes(src.split(',')[1])], n, { type: 'image/jpeg' });
+async function comparteDia() {
+  const d = D.dias.find((q) => q.f === diaBit), f = fecha(diaBit), n = mem.get('notas', {})[diaBit] || '', fs = await fotosDe(diaBit).catch(() => []);
+  if (!n && !fs.length) return aviso('Este día todavía está en blanco.');
+  const text = `${d.n} (${f.d} ${f.m}), por ${D.banda[yo].n}\n\n${n}`, datos = { text };
+  if (fs.length) datos.files = fs.map((q, i) => archivo(q.src, `${diaBit}-${i + 1}.jpg`));
+  await comparte(datos, `bitacora-${diaBit}.txt`);
+}
+async function comparteTodo() {
+  const notas = mem.get('notas', {}); let cuerpo = '';
+  for (const d of D.dias) {
+    const fs = await fotosDe(d.f).catch(() => []); if (!notas[d.f] && !fs.length) continue;
+    const f = fecha(d.f);
+    cuerpo += `<h2>${esc(d.n)}</h2><p><i>${f.s} ${f.d} ${f.m}, ${esc(d.c)}</i></p><p style="white-space:pre-wrap">${esc(notas[d.f])}</p>${fs.map((q) => `<img src="${q.src}" alt="">`).join('')}`;
+  }
+  if (!cuerpo) return aviso('Todavía no hay nada que compartir. Escribe algo o agrega una foto.');
+  const nom = D.banda[yo].n, html = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Bitácora de ${esc(nom)}</title><style>body{max-width:640px;margin:auto;padding:24px;background:#10191e;color:#f2e6d2;font:18px/1.55 Georgia,serif}img{max-width:100%;margin:8px 0}h1,h2{font-family:"Arial Narrow",sans-serif;color:${D.banda[yo].col}}</style><h1>La gira, según ${esc(nom)}</h1>${cuerpo}</html>`;
+  await comparte({ files: [new File([html], `bitacora-${nom.toLowerCase()}.html`, { type: 'text/html' })] });
+}
+
+/* ---------- Navegación ---------- */
+const TABS = { ahora: ['Ahora', pintaAhora], ruta: ['Ruta', pintaRuta], banda: ['Banda', pintaBanda], bitacora: ['Bitácora', pintaBitacora] };
+function pinta(arriba = true) {
+  color();
+  if (!yo) return pintaElegir();
+  $('#tabs').hidden = false;
+  $('#tabs').innerHTML = '<div>' + Object.entries(TABS).map(([k, [n]]) => `<button type="button" data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</button>`).join('') + '</div>';
+  TABS[tab][1]();
+  if (arriba) scrollTo(0, 0);
+}
+const guarda = () => { mem.set('hechos', [...hechos]); mem.set('logros', [...logros]); };
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || !D) return; const q = b.dataset;
+  if (q.yo) { yo = q.yo; quien = null; mem.set('yo', yo); tab = 'ahora'; pinta(); }
+  else if (q.tab) { tab = q.tab; ver = null; quien = null; pinta(); }
+  else if (q.paso) { ver = +q.paso; tab = 'ahora'; pinta(); }
+  else if (q.quien) { quien = q.quien; pinta(false); }
+  else if (q.logro) { logros.has(q.logro) ? logros.delete(q.logro) : logros.add(q.logro); guarda(); pinta(false); }
+  else if (q.foto) {
+    const id = +q.foto, f = await tx('readonly', (s) => s.get(id)), v = $('#visor');
+    v.innerHTML = `<img src="${f.src}" alt=""><div class="fila"><button class="b" type="button" data-borra="${id}">Borrar foto</button><button class="b" type="button" data-acc="cierra">Cerrar</button></div>`; v.showModal();
+  }
+  else if (q.borra) { await tx('readwrite', (s) => s.delete(+q.borra)); $('#visor').close(); pintaFotos(); }
+  else if (q.acc) {
+    const i = ver ?? vigente();
+    if (q.acc === 'listo') {
+      const id = pasos[i].id;
+      if (hechos.has(id)) { hechos.delete(id); ver = i; } else { hechos.add(id); ver = i < pasos.length - 1 ? i + 1 : i; if (ver === vigente()) ver = null; }
+      guarda(); pinta();
+    }
+    else if (q.acc === 'ant') { ver = Math.max(0, i - 1); pinta(); }
+    else if (q.acc === 'sig') { ver = Math.min(pasos.length - 1, i + 1); pinta(); }
+    else if (q.acc === 'hoy') { ver = null; pinta(); }
+    else if (q.acc === 'cambiar') { yo = null; pinta(); }
+    else if (q.acc === 'dia') comparteDia();
+    else if (q.acc === 'todo') comparteTodo();
+    else if (q.acc === 'cierra') $('#visor').close();
+  }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'nota') { const n = mem.get('notas', {}); n[diaBit] = e.target.value; if (!mem.set('notas', n)) aviso('No se pudo guardar: el teléfono no tiene espacio.'); }
+});
+document.addEventListener('change', async (e) => {
+  if (e.target.id === 'dia') { diaBit = e.target.value; pinta(false); }
+  if (e.target.id === 'foto') {
+    const dia = diaBit, fs = [...e.target.files]; e.target.value = ''; aviso('Guardando…');
+    try { for (const f of fs) { const src = await achica(f); await tx('readwrite', (s) => s.add({ dia, src })); } aviso(''); }
+    catch { aviso('No se pudo guardar alguna foto. Prueba con otra o libera espacio.'); }
+    pintaFotos();
+  }
+});
+// Al volver a la app se actualiza la hora y el paso vigente.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && D && yo && tab === 'ahora') pinta(false); });
+setInterval(() => { if (!document.hidden && D && yo && tab === 'ahora') pinta(false); }, 60000);
+
+async function entra(clave, desdeForma) {
+  const err = $('#error-clave');
+  try {
+    D = await abrir(clave);
+    mem.set('clave', limpia(clave));
+    // La clave se queda en la dirección para que «Agregar a inicio» la guarde en el ícono.
+    if (limpia(location.hash.slice(1)) !== limpia(clave)) history.replaceState(null, '', '#' + limpia(clave));
+    D.dias.forEach((d) => d.s.forEach((s, k) => pasos.push({ ...s, t0: s.t, t: instante(d, s.h), id: d.f + '-' + s.h, dia: d, i: pasos.length })));
+    navigator.storage?.persist?.().catch(() => {});
+    pinta();
+  } catch (e) {
+    D = undefined; pasos = [];
+    err.textContent = e.message === 'clave' ? (desdeForma ? 'Esa no es. Revisa el mensaje de la familia.' : 'La clave guardada ya no sirve. Escribe la nueva.') : 'No hay conexión y esta app aún no se había guardado. Ábrela una vez con wifi.';
+  }
+}
+$('#escena-candado').outerHTML = escena(null, true, 'aquí no pasa nada (todavía)');
+$('#forma-clave').addEventListener('submit', (e) => { e.preventDefault(); $('#error-clave').textContent = ''; entra($('#clave').value, true); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const previa = location.hash.slice(1) || mem.get('clave', '');
+if (previa) entra(previa, false);
+})();

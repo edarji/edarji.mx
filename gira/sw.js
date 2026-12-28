@@ -1,0 +1,20 @@
+// Guarda la app completa para usarla sin señal. Con señal, siempre busca primero la versión nueva.
+const CACHE = 'gira-v1';
+const ARCHIVOS = ['./', 'app.css', 'app.js', 'datos.json', 'icono.png', '../assets/img/muro-portada.webp',
+  '../assets/fonts/barlow-condensed-latin-700.woff2', '../assets/fonts/source-sans-3-latin-wght-normal.woff2', '../assets/fonts/caveat-latin-700-normal.woff2'];
+self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
+  .then((ks) => Promise.all(ks.filter((k) => k.startsWith('gira-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', (e) => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const guardado = () => caches.match(e.request, { ignoreSearch: true });
+  const red = fetch(e.request).then((r) => {
+    if (r.ok) { const copia = r.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copia))); }
+    return r;
+  });
+  if (u.pathname.includes('/assets/')) { red.catch(() => {}); e.respondWith(guardado().then((r) => r || red)); return; }
+  // Con señal mala no se espera más de 3 segundos si ya hay copia.
+  const espera = new Promise((ok) => setTimeout(ok, 3000)).then(guardado);
+  e.respondWith(Promise.race([red.catch(guardado), espera]).then((r) => r || red));
+});

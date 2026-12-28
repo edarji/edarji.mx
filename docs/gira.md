@@ -1,0 +1,16 @@
+# La gira · app privada
+
+App familiar en `/gira/`: HTML, CSS y JavaScript sin dependencias. Se agrega a la pantalla de inicio del iPhone y funciona sin señal después de abrirla una vez con conexión.
+
+**Este repositorio es público. El contenido solo entra cifrado.** No escribir fechas, lugares ni nombres en archivos, commits, issues ni PR.
+
+| Archivo | Qué es |
+|---|---|
+| `gira/index.html`, `app.css`, `app.js` | La app. Sin contenido privado |
+| `gira/datos.json` | Contenido cifrado (AES‑256‑GCM, PBKDF2) |
+| `gira/sw.js` | Copia para usarla sin señal. Cambiar `CACHE` si se agregan archivos |
+| `scripts/cifrar_gira.mjs` | Genera `datos.json` a partir del contenido y la clave, que se guardan fuera del repositorio |
+
+Para cambiar el contenido: editar el archivo privado, ejecutar `node scripts/cifrar_gira.mjs <contenido.mjs> <clave.txt>` y subir solo `gira/datos.json`. Con la misma clave, los teléfonos reciben el cambio al abrir la app con señal.
+
+La página lleva `noindex` y no aparece en el mapa del sitio. No usa manifest: así iOS guarda en el ícono la dirección con la clave después del `#`, que nunca se envía al servidor.
