@@ -130,3 +130,9 @@ nav#tabs button[aria-current=page]{color:#10191e;background:var(--yo)}
   .funcion img{height:calc(100dvh - 140px)}.funcion .fila{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:350px){.cartel{grid-template-columns:84px 1fr;gap:12px}}
+
+/* Reto del día y botón de risa */
+.reto{background:var(--placa);border-radius:4px;padding:16px;margin:26px 0 12px;display:grid;gap:8px;transform:rotate(-.6deg)}
+.reto>p:first-child{color:var(--tenue);font-size:15px}.reto h3{font:700 32px/1 var(--t);color:var(--yo);margin:0}.reto .x{line-height:1.45}
+.reto [aria-pressed=true]{background:var(--yo);color:#10191e}
+.risa{width:100%}.chiste{font:700 25px/1.2 var(--m);text-align:center;padding:14px 8px 0;min-height:76px}
