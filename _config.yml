@@ -57,6 +57,12 @@ defaults:
       lang: en
       locale: en_US
 
+  # App privada «La gira»: fuera del mapa del sitio (además lleva noindex y su contenido va cifrado).
+  - scope:
+      path: "gira"
+    values:
+      sitemap: false
+
 # Archivos del repositorio que NO se publican en el sitio
 exclude:
   - README.md

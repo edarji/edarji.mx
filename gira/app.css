@@ -1,0 +1,98 @@
+/* La gira · muro oxidado, esténcil y luz de escenario. Misma familia visual que edarji.mx. */
+@font-face{font-family:"Barlow Condensed";src:url("../assets/fonts/barlow-condensed-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Caveat";src:url("../assets/fonts/caveat-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--noche:#10191e;--placa:#1a272e;--placa2:#22333b;--crema:#f2e6d2;--tenue:#b9b3a4;--luz:#efb975;--oxido:#8d4028;--yo:#efb975;
+  --t:"Barlow Condensed","Arial Narrow",sans-serif;--s:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--m:"Caveat","Bradley Hand",cursive}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--noche)}
+body{margin:0;background:var(--noche);color:var(--crema);font:17px/1.5 var(--s);overflow-x:clip;min-height:100dvh}
+main{max-width:560px;margin:auto;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--t);line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:46px}h2{font-size:34px}h3{font-size:24px}p{margin:0}
+button,input,textarea,a.b{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Escenario */
+.escenario{position:relative;height:calc(286px + env(safe-area-inset-top));overflow:hidden;background:#16242b url("../assets/img/muro-portada.webp") center/cover}
+.escenario.alto{height:calc(330px + env(safe-area-inset-top))}
+.escenario svg{position:absolute;inset:auto 0 0;width:100%;height:330px;display:block}
+.escenario .graffiti{position:absolute;left:20px;top:calc(14px + env(safe-area-inset-top));font:700 23px/1 var(--m);transform:rotate(-3deg);color:var(--crema);opacity:.88}
+.escenario [data-p]{opacity:.34}.escenario [data-p].on,.escenario.todos [data-p]{opacity:1}
+.escenario button.quien{position:absolute;bottom:24px;height:200px;width:23%;z-index:2}
+
+.portada .panel{padding:26px 20px 40px;display:grid;gap:12px}
+.portada label{font-weight:600}
+input,textarea{width:100%;background:#0b1216;border:2px solid #4a5c63;border-radius:4px;padding:13px;font-size:18px}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+.grande{display:block;width:100%;min-height:62px;padding:12px 18px;background:var(--yo);color:#10191e;font:700 25px/1.05 var(--t);border-radius:4px;box-shadow:0 5px 0 rgba(0,0,0,.45)}
+.grande:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.aviso{color:#ffb59f;font-weight:600}
+
+/* Elegir quién */
+.elegir{display:grid;gap:12px;padding:24px 16px}
+.elegir button{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;text-align:left;background:var(--placa);padding:10px 14px;border-radius:4px;min-height:92px}
+.elegir svg{height:76px;width:62px}.elegir b{font:700 27px/1 var(--t);color:var(--c)}.elegir span{display:block;color:var(--tenue)}
+
+/* Ahora */
+.cuerpo{padding:20px 18px}
+.donde{display:flex;justify-content:space-between;gap:12px;color:var(--tenue);font-size:15px;margin-bottom:14px}
+.paso{display:grid;gap:14px}
+.hora{font:700 82px/.8 var(--t);color:var(--yo);letter-spacing:-.02em;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hora small{font:600 15px/1.25 var(--s);letter-spacing:0;color:var(--crema);padding-bottom:1px}
+.paso h2{font-size:40px}.paso p.x{font-size:19px;line-height:1.48}
+.ojo{background:var(--oxido);color:#fff3e2;padding:12px 14px;border-radius:4px;font-weight:600;line-height:1.38}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+a.b,.b{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 12px;background:var(--placa2);color:var(--crema);border-radius:4px;text-decoration:none;font-weight:650;text-align:center;line-height:1.2}
+.voz{font:700 25px/1.14 var(--m);color:var(--yo);padding:16px 4px 0;transform:rotate(-1deg)}
+.voz cite{display:block;font:15px/1.4 var(--s);color:var(--tenue);font-style:normal;margin-top:5px}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--tenue);font-size:15px;text-align:center}
+.nav button{min-height:44px;font-weight:650;color:var(--crema)}.nav button:first-child{text-align:left}.nav button:last-child{text-align:right}.nav button:disabled{opacity:.3}
+
+/* Ruta */
+.cab{padding:calc(22px + env(safe-area-inset-top)) 18px 16px;background:#16242b url("../assets/img/muro-portada.webp") center/cover}
+.cab p{color:#ded5c3;margin-top:6px}
+details{border-bottom:1px solid #33464e}
+summary{list-style:none;display:grid;grid-template-columns:58px 1fr 20px;gap:12px;align-items:center;padding:14px 18px;min-height:74px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .d{font:700 38px/.85 var(--t);text-align:center}summary .d small{display:block;font:600 14px/1.3 var(--s);color:var(--tenue)}
+summary .n{font:700 24px/1.05 var(--t)}summary .n small{display:block;font:15px/1.4 var(--s);color:var(--tenue)}
+summary::after{content:"+";font:700 28px/1 var(--t);color:var(--tenue)}details[open] summary::after{content:"–"}
+details.hoy summary{background:var(--placa2)}details.hoy .d{color:var(--yo)}
+.lista{padding:0 18px 16px;margin:0;list-style:none}
+.lista button{width:100%;display:grid;grid-template-columns:52px 1fr;gap:12px;text-align:left;padding:11px 0;min-height:48px;line-height:1.3}
+.lista time{font:700 20px/1.2 var(--t);color:var(--yo)}.lista .hecho{color:var(--tenue);text-decoration:line-through}
+.lista small{display:block;color:var(--tenue);font-size:14.5px}
+
+/* Banda */
+.chicos{display:grid;grid-template-columns:repeat(4,1fr)}
+.chicos button{min-height:52px;font:700 19px/1 var(--t);border-bottom:4px solid #33464e;color:var(--tenue)}
+.chicos button[aria-pressed=true]{color:var(--c);border-color:var(--c)}
+.cartel{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:20px 18px;background:#16242b url("../assets/img/muro-portada.webp") center/cover}
+.cartel svg{height:190px;width:112px}.cartel h2{color:var(--c);font-size:44px}.cartel p{font:700 25px/1.1 var(--m);margin-top:8px}
+.cosas{list-style:none;margin:10px 0 26px;padding:0}
+.cosas li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid #33464e}
+.cosas .ck{width:32px;height:32px;margin-top:2px;border:3px solid var(--c);border-radius:4px;font:700 26px/22px var(--t);color:#10191e;padding:0;position:relative}
+.cosas .ck::before{content:"";position:absolute;inset:-9px}
+.cosas .ck[aria-checked=true]{background:var(--c)}
+.cosas b{font:700 23px/1.1 var(--t)}.cosas a{color:var(--c);font-weight:650;display:inline-block;padding:9px 0}
+.disco{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid #33464e;color:var(--crema);text-decoration:none}
+.disco span{color:var(--tenue)}.disco i{font-style:normal;color:var(--c);font-weight:650}
+
+/* Bitácora */
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fotos:empty{display:none}
+.fotos button{padding:0;aspect-ratio:1;overflow:hidden;border-radius:4px}.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.bloque{display:grid;gap:12px;margin-bottom:26px}
+select{width:100%;font:700 22px/1.2 var(--t);color:var(--crema);background:var(--placa2);border:0;border-radius:4px;padding:13px;min-height:52px}
+.nota{color:var(--tenue);font-size:15px;line-height:1.45}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+input[type=file]:focus-visible+label{outline:3px solid var(--luz)}
+dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100dvh;margin:auto;color:var(--crema)}dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{max-width:100vw;max-height:76dvh;display:block;margin:auto}dialog .fila{padding:12px}
+
+nav#tabs{position:fixed;inset:auto 0 0;z-index:9;background:#0b1216;border-top:3px solid var(--oxido);padding-bottom:env(safe-area-inset-bottom)}
+nav#tabs div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav#tabs button{min-height:60px;font:700 21px/1 var(--t);color:var(--tenue)}
+nav#tabs button[aria-current=page]{color:#10191e;background:var(--yo)}
