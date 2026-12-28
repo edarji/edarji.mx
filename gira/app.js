@@ -77,7 +77,7 @@ const color = () => document.documentElement.style.setProperty('--yo', D && yo ?
 /* ---------- Pantallas ---------- */
 function pintaElegir() {
   $('#tabs').hidden = true;
-  $('#app').innerHTML = portada('¿y tú qué tocas?', '¿Quién eres?') + `<section class="elegir">` + ORDEN.map((k) => {
+  $('#app').innerHTML = `<div class="quien">${portada('')}<h1>¿Quién eres?</h1></div><section class="elegir">` + ORDEN.map((k) => {
     const b = D.banda[k];
     return `<button type="button" data-yo="${k}" style="--c:${b.col}"><svg aria-hidden="true"><use href="#i-${k}"/></svg><span><b>${esc(b.n)}</b><span>${esc(b.r)}</span></span></button>`;
   }).join('') + `</section>`;
@@ -259,6 +259,8 @@ async function entra(clave, desdeForma) {
   try {
     D = await abrir(clave);
     mem.set('clave', limpia(clave));
+    // El cartel de la familia viene dentro del contenido cifrado; antes de abrir solo se ve portada.webp.
+    if (D.mural) document.documentElement.style.setProperty('--mural', `url("${D.mural}")`);
     // La clave se queda en la dirección para que «Agregar a inicio» la guarde en el ícono.
     if (limpia(location.hash.slice(1)) !== limpia(clave)) history.replaceState(null, '', '#' + limpia(clave));
     D.dias.forEach((d) => d.s.forEach((s, k) => pasos.push({ ...s, t0: s.t, t: instante(d, s.h), id: d.f + '-' + s.h, dia: d, i: pasos.length })));

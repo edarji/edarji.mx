@@ -37,9 +37,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .elegir svg{height:64px;width:44px}.elegir b{font:700 25px/1 var(--t);color:var(--c)}.elegir span{display:block;color:var(--tenue);font-size:15px;line-height:1.25}
 
 /* Mural de portada */
-.mural{position:relative;aspect-ratio:2/3;max-height:calc(100dvh - 210px);width:100%;background:#10191e url("portada.webp") center top/cover;overflow:hidden}
+.mural{position:relative;aspect-ratio:2/3;max-height:calc(100dvh - 210px);width:100%;background:#10191e var(--mural,url("portada.webp")) center top/cover;overflow:hidden}
 .mural h1{position:absolute;left:20px;right:20px;bottom:10px;font-size:clamp(52px,17vw,84px);line-height:.86;text-shadow:0 3px 18px #000}
 .mural .graffiti{position:absolute;left:20px;top:calc(12px + env(safe-area-inset-top));font:700 23px/1 var(--m);transform:rotate(-3deg);max-width:62%;text-shadow:0 1px 6px #000}
+.quien .mural{max-height:calc(100dvh - 285px);min-height:300px;background-position:center 48%}
+.quien h1{padding:12px 18px 0;font-size:46px}
 .portada .mural{max-height:calc(100dvh - 330px)}
 .telon{position:fixed;inset:0;z-index:20;background:#10191e;display:grid;align-content:center;cursor:pointer}
 .telon .mural{height:100dvh;max-height:none;aspect-ratio:auto;background-size:max(100%,54dvh) auto;background-repeat:no-repeat;max-width:560px;margin:auto}

@@ -8,7 +8,7 @@ App familiar en `/gira/`: HTML, CSS y JavaScript sin dependencias. Se agrega a l
 |---|---|
 | `gira/index.html`, `app.css`, `app.js` | La app. Sin contenido privado |
 | `gira/datos.json` | Contenido cifrado (AES‑256‑GCM, PBKDF2) |
-| `gira/portada.webp` | Mural de portada. Composición original sobre el mural de edarji.net |
+| `gira/portada.webp` | Mural que se ve antes de la clave, sin personas de la familia. El cartel con sus fotos va dentro de `datos.json`, cifrado |
 | `gira/sw.js` | Copia para usarla sin señal. Cambiar `CACHE` si se agregan archivos |
 | `scripts/cifrar_gira.mjs` | Genera `datos.json` a partir del contenido y la clave, que se guardan fuera del repositorio |
 
