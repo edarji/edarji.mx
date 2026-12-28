@@ -249,7 +249,7 @@ async function pintaTodos(mensaje = '') {
     return partes && `<section class="jornada"><h2>${esc(d.n)}</h2><p class="donde">${f.s} ${f.d} ${f.m}, ${esc(d.c)}</p><div class="coro">${partes}</div></section>`;
   }).join('');
   $('#app').innerHTML = `<header class="cab"><h1>Todos</h1><p>La misma gira, cuatro versiones.</p></header><section class="cuerpo">
-    <ul class="lista">${ORDEN.map((k) => `<li style="--c:${D.banda[k].col}"><b>${esc(D.banda[k].n)}</b><span>${!de[k] ? 'Falta' : de[k].aqui ? 'En este aparato' : 'Al ' + new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(de[k].hecho)}</span></li>`).join('')}</ul>
+    <ul class="atriles">${ORDEN.map((k) => `<li style="--c:${D.banda[k].col}"><b>${esc(D.banda[k].n)}</b><span>${!de[k] ? 'Falta' : de[k].aqui ? 'En este aparato' : 'Al ' + new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(de[k].hecho)}</span></li>`).join('')}</ul>
     <div class="fila acciones"><button class="b" type="button" data-acc="todo">Mandar la mía</button><span><input type="file" id="juntar" accept=".html,text/html" multiple><label class="b" for="juntar">Juntar archivos</label></span>${carrete.length ? '<button class="b" type="button" data-acc="funcion">Pasar las fotos</button>' : ''}</div>
     <p class="aviso" id="msg" role="status">${esc(mensaje)}</p>
     ${dias || '<p class="nota">Todavía no hay nada. Cada quien toca «Mandar la mía» y la manda al grupo de la familia. Guarda los archivos que te lleguen y júntalos aquí.</p>'}
