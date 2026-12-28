@@ -159,7 +159,7 @@ async function pintaBitacora() {
     <div class="fila"><span><input type="file" id="foto" accept="image/*" multiple><label class="b" for="foto">Agregar fotos</label></span><button class="b" type="button" data-acc="dia">Compartir este día</button></div>
     <p class="aviso" id="msg" role="status"></p></div>
     <button class="grande" type="button" data-acc="todo">Compartir toda mi bitácora</button>
-    <p class="nota" style="margin-top:14px">Todo se guarda solo en este teléfono. Si borras la app, se borra también: comparte tu bitácora de vez en cuando.</p></section>
+    <p class="nota" style="margin-top:14px">Todo se guarda solo en este teléfono. Si borras la app, se borra también. Comparte tu bitácora cada noche: ese archivo es tu respaldo y el que se junta en «Todos».</p></section>
     <dialog id="visor"></dialog>`;
   await pintaFotos();
 }
@@ -186,22 +186,89 @@ async function comparteDia() {
   if (fs.length) datos.files = fs.map((q, i) => archivo(q.src, `${diaBit}-${i + 1}.jpg`));
   await comparte(datos, `bitacora-${diaBit}.txt`);
 }
+// Un solo archivo sirve para leerse en cualquier teléfono y para juntarse en «Todos»:
+// las fotos llevan su día (data-dia) y las notas van aparte en #gira-datos.
 async function comparteTodo() {
-  const notas = mem.get('notas', {}); let cuerpo = '';
+  const notas = mem.get('notas', {}), cuerpo = []; let hay = 0;
+  aviso('Armando tu archivo…');
   for (const d of D.dias) {
     const fs = await fotosDe(d.f).catch(() => []); if (!notas[d.f] && !fs.length) continue;
-    const f = fecha(d.f);
-    cuerpo += `<h2>${esc(d.n)}</h2><p><i>${f.s} ${f.d} ${f.m}, ${esc(d.c)}</i></p><p style="white-space:pre-wrap">${esc(notas[d.f])}</p>${fs.map((q) => `<img src="${q.src}" alt="">`).join('')}`;
+    const f = fecha(d.f); hay++;
+    cuerpo.push(`<h2>${esc(d.n)}</h2><p><i>${f.s} ${f.d} ${f.m}, ${esc(d.c)}</i></p><p style="white-space:pre-wrap">${esc(notas[d.f])}</p>`, ...fs.map((q) => `<img data-dia="${d.f}" src="${q.src}" alt="">`));
   }
-  if (!cuerpo) return aviso('Todavía no hay nada que compartir. Escribe algo o agrega una foto.');
-  const nom = D.banda[yo].n, html = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Bitácora de ${esc(nom)}</title><style>body{max-width:640px;margin:auto;padding:24px;background:#10191e;color:#f2e6d2;font:18px/1.55 Georgia,serif}img{max-width:100%;margin:8px 0}h1,h2{font-family:"Arial Narrow",sans-serif;color:${D.banda[yo].col}}</style><h1>La gira, según ${esc(nom)}</h1>${cuerpo}</html>`;
-  await comparte({ files: [new File([html], `bitacora-${nom.toLowerCase()}.html`, { type: 'text/html' })] });
+  if (!hay) return aviso('Todavía no hay nada que compartir. Escribe algo o agrega una foto.');
+  const nom = D.banda[yo].n, datos = JSON.stringify({ gira: 1, k: yo, hecho: ahora(), notas }).replace(/</g, '\\u003c');
+  const html = [`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Bitácora de ${esc(nom)}</title><style>body{max-width:640px;margin:auto;padding:24px;background:#10191e;color:#f2e6d2;font:18px/1.55 Georgia,serif}img{max-width:100%;margin:8px 0}h1,h2{font-family:"Arial Narrow",sans-serif;color:${D.banda[yo].col}}</style><h1>La gira, según ${esc(nom)}</h1>`, ...cuerpo, `<script type="application/json" id="gira-datos">${datos}</script></html>`];
+  aviso('');
+  await comparte({ files: [new File(html, `bitacora-${nom.toLowerCase()}.html`, { type: 'text/html' })] });
 }
 
+/* ---------- Todos: junta los archivos de la banda en este aparato, sin servidor ---------- */
+let baseT, urls = [], carrete = [], cuadro = 0, pase = null;
+const dbT = () => baseT ??= new Promise((ok, no) => {
+  const r = indexedDB.open('gira-todos', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('de', { keyPath: 'k' });
+  r.onsuccess = () => ok(r.result); r.onerror = () => { baseT = null; no(r.error); };
+});
+const txT = async (modo, f) => { const b = await dbT(); return new Promise((ok, no) => { const t = b.transaction('de', modo), q = f(t.objectStore('de')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }); };
+const FOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+async function junta(file) {
+  const doc = new DOMParser().parseFromString(await file.text(), 'text/html');
+  let j; try { j = JSON.parse(doc.getElementById('gira-datos').textContent); } catch { j = null; }
+  if (j?.gira !== 1 || !ORDEN.includes(j.k)) return `«${file.name}» no es una bitácora de la gira.`;
+  const nom = D.banda[j.k].n, antes = await txT('readonly', (s) => s.get(j.k)), hecho = +j.hecho || 0;
+  if (antes && antes.hecho > hecho) return `Ya tenías una bitácora más nueva de ${nom}. Se queda esa.`;
+  const dias = new Set(D.dias.map((d) => d.f)), notas = {};
+  for (const [d, t] of Object.entries(j.notas ?? {})) if (dias.has(d) && typeof t === 'string') notas[d] = t;
+  const fotos = [...doc.querySelectorAll('img[data-dia]')].map((i) => ({ dia: i.dataset.dia, src: i.getAttribute('src') }))
+    .filter((q) => dias.has(q.dia) && FOTO.test(q.src)).map((q) => ({ dia: q.dia, src: q.src }));
+  await txT('readwrite', (s) => s.put({ k: j.k, hecho, notas, fotos }));
+  return `Listo: ${nom}, ${fotos.length} ${fotos.length === 1 ? 'foto' : 'fotos'}.`;
+}
+// Lo propio sale directo de la bitácora de este aparato; si está vacía, del archivo que se haya juntado.
+async function deTodos() {
+  const de = Object.fromEntries((await txT('readonly', (s) => s.getAll())).map((q) => [q.k, q]));
+  const mias = await tx('readonly', (s) => s.getAll()), notas = mem.get('notas', {});
+  if (mias.length || Object.values(notas).some(Boolean)) de[yo] = { k: yo, notas, fotos: mias, aqui: true };
+  return de;
+}
+async function pintaTodos(mensaje = '') {
+  let de = {};
+  try { de = await deTodos(); } catch { mensaje = 'Este aparato no dejó abrir lo guardado.'; }
+  if (tab !== 'todos' || !yo) return;
+  urls.forEach(URL.revokeObjectURL); urls = []; carrete = [];
+  const dias = D.dias.map((d) => {
+    const f = fecha(d.f), partes = ORDEN.filter((k) => de[k]).map((k) => {
+      const n = de[k].notas[d.f], fs = de[k].fotos.filter((q) => q.dia === d.f); if (!n && !fs.length) return '';
+      return `<article class="voces" style="--c:${D.banda[k].col}"><h3>${esc(D.banda[k].n)}</h3>${n ? `<p>${esc(n)}</p>` : ''}<div class="fotos">${fs.map((q) => {
+        const u = URL.createObjectURL(new Blob([bytes(q.src.split(',')[1])], { type: 'image/jpeg' })); urls.push(u);
+        carrete.push({ u, pie: `${D.banda[k].n}, ${f.d} ${f.m}: ${d.n}` });
+        return `<button type="button" data-cuadro="${carrete.length - 1}" aria-label="Ver foto de ${esc(D.banda[k].n)}"><img src="${u}" alt="" loading="lazy"></button>`;
+      }).join('')}</div></article>`;
+    }).join('');
+    return partes && `<section class="jornada"><h2>${esc(d.n)}</h2><p class="donde">${f.s} ${f.d} ${f.m}, ${esc(d.c)}</p><div class="coro">${partes}</div></section>`;
+  }).join('');
+  $('#app').innerHTML = `<header class="cab"><h1>Todos</h1><p>La misma gira, cuatro versiones.</p></header><section class="cuerpo">
+    <ul class="lista">${ORDEN.map((k) => `<li style="--c:${D.banda[k].col}"><b>${esc(D.banda[k].n)}</b><span>${!de[k] ? 'Falta' : de[k].aqui ? 'En este aparato' : 'Al ' + new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(de[k].hecho)}</span></li>`).join('')}</ul>
+    <div class="fila acciones"><button class="b" type="button" data-acc="todo">Mandar la mía</button><span><input type="file" id="juntar" accept=".html,text/html" multiple><label class="b" for="juntar">Juntar archivos</label></span>${carrete.length ? '<button class="b" type="button" data-acc="funcion">Pasar las fotos</button>' : ''}</div>
+    <p class="aviso" id="msg" role="status">${esc(mensaje)}</p>
+    ${dias || '<p class="nota">Todavía no hay nada. Cada quien toca «Mandar la mía» y la manda al grupo de la familia. Guarda los archivos que te lleguen y júntalos aquí.</p>'}
+    <p class="nota">Nada pasa por internet: solo se ve aquí lo que juntes en este aparato. Para verlo en grande, abre la misma liga en la computadora y junta los cuatro archivos.</p></section>
+    <dialog id="visor" class="funcion"></dialog>`;
+  $('#visor').addEventListener('close', paraPase);
+}
+const paraPase = () => { clearInterval(pase); pase = null; };
+function pintaCuadro(i) {
+  cuadro = (i + carrete.length) % carrete.length; const q = carrete[cuadro], v = $('#visor');
+  v.innerHTML = `<img src="${q.u}" alt=""><p>${esc(q.pie)}</p><div class="fila"><button class="b" type="button" data-acc="foto-ant">Anterior</button><button class="b" type="button" data-acc="pase">${pase ? 'Pausa' : 'Seguir solo'}</button><button class="b" type="button" data-acc="foto-sig">Siguiente</button><button class="b" type="button" data-acc="cierra">Cerrar</button></div>`;
+  if (!v.open) v.showModal();
+}
+const arrancaPase = () => { paraPase(); pase = setInterval(() => $('#visor')?.open ? pintaCuadro(cuadro + 1) : paraPase(), 6000); };
+
 /* ---------- Navegación ---------- */
-const TABS = { ahora: ['Ahora', pintaAhora], ruta: ['Ruta', pintaRuta], banda: ['Banda', pintaBanda], bitacora: ['Bitácora', pintaBitacora] };
+const TABS = { ahora: ['Ahora', pintaAhora], ruta: ['Ruta', pintaRuta], banda: ['Banda', pintaBanda], bitacora: ['Bitácora', pintaBitacora], todos: ['Todos', () => pintaTodos()] };
 function pinta(arriba = true) {
-  color();
+  color(); document.body.dataset.tab = yo ? tab : '';
   if (!yo) { pintaElegir(); return scrollTo(0, 0); }
   $('#tabs').hidden = false;
   $('#tabs').innerHTML = '<div>' + Object.entries(TABS).map(([k, [n]]) => `<button type="button" data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</button>`).join('') + '</div>';
@@ -221,6 +288,7 @@ document.addEventListener('click', async (e) => {
     const id = +q.foto, f = await tx('readonly', (s) => s.get(id)), v = $('#visor');
     v.innerHTML = `<img src="${f.src}" alt=""><div class="fila"><button class="b" type="button" data-borra="${id}">Borrar foto</button><button class="b" type="button" data-acc="cierra">Cerrar</button></div>`; v.showModal();
   }
+  else if (q.cuadro) pintaCuadro(+q.cuadro);
   else if (q.borra) { await tx('readwrite', (s) => s.delete(+q.borra)); $('#visor').close(); pintaFotos(); }
   else if (q.acc) {
     const i = ver ?? vigente();
@@ -235,6 +303,9 @@ document.addEventListener('click', async (e) => {
     else if (q.acc === 'cambiar') { yo = null; pinta(); }
     else if (q.acc === 'dia') comparteDia();
     else if (q.acc === 'todo') comparteTodo();
+    else if (q.acc === 'funcion') { arrancaPase(); pintaCuadro(0); }
+    else if (q.acc === 'pase') { pase ? paraPase() : arrancaPase(); pintaCuadro(cuadro); }
+    else if (q.acc === 'foto-ant' || q.acc === 'foto-sig') { if (pase) arrancaPase(); pintaCuadro(cuadro + (q.acc === 'foto-sig' ? 1 : -1)); }
     else if (q.acc === 'cierra') $('#visor').close();
   }
 });
@@ -243,12 +314,21 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', async (e) => {
   if (e.target.id === 'dia') { diaBit = e.target.value; pinta(false); }
+  if (e.target.id === 'juntar') {
+    const fs = [...e.target.files], r = []; e.target.value = ''; aviso('Juntando…');
+    for (const f of fs) { try { r.push(await junta(f)); } catch { r.push(`No se pudo guardar «${f.name}». Libera espacio y prueba otra vez.`); } }
+    if (fs.length) pintaTodos(r.join(' ')); else aviso('');
+  }
   if (e.target.id === 'foto') {
     const dia = diaBit, fs = [...e.target.files]; e.target.value = ''; aviso('Guardando…');
     try { for (const f of fs) { const src = await achica(f); await tx('readwrite', (s) => s.add({ dia, src })); } aviso(''); }
     catch { aviso('No se pudo guardar alguna foto. Prueba con otra o libera espacio.'); }
     pintaFotos();
   }
+});
+document.addEventListener('keydown', (e) => {
+  if (!$('#visor.funcion')?.open) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (pase) arrancaPase(); pintaCuadro(cuadro + (e.key === 'ArrowRight' ? 1 : -1)); }
 });
 // Al volver a la app se actualiza la hora y el paso vigente.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && D && yo && tab === 'ahora') pinta(false); });
