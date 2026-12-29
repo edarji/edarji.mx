@@ -83,7 +83,6 @@ function pintaElegir() {
   }).join('') + `</section>`;
 }
 
-let chiste = '', bolsa = [];
 function pintaAhora() {
   const v = vigente(), i = ver ?? v, p = pasos[i], d = p.dia, f = fecha(d.f), listo = hechos.has(p.id);
   const despues = pasos[i + 1];
@@ -107,7 +106,6 @@ function pintaAhora() {
     <p class="voz">${esc(d.v[yo])}<cite>La voz de ${esc(D.banda[yo].r.toLowerCase())}, solo en tu teléfono</cite></p>
     ${d.reto ? `<article class="reto"><p>Reto de hoy, para los cuatro</p><h3>${esc(d.reto[0])}</h3><p class="x">${esc(d.reto[1])}</p>
       <div class="fila"><button class="b" type="button" data-logro="reto-${d.f}" aria-pressed="${logros.has('reto-' + d.f)}">${logros.has('reto-' + d.f) ? 'Superado ×' : 'Reto superado'}</button><button class="b" type="button" data-acc="prueba" data-dia="${d.f}">Guardar la prueba</button></div></article>` : ''}
-    ${D.risas ? `<button class="b risa" type="button" data-acc="risa">Necesito reírme</button><p class="chiste" id="chiste" role="status">${esc(chiste)}</p>` : ''}
   </section>`;
 }
 
@@ -121,20 +119,66 @@ function pintaRuta() {
     }).join('') + `<div class="cuerpo"><p class="nota">${esc(D.revisado)} Emergencias en el Reino Unido: <a href="tel:999" style="color:inherit">999</a>.</p></div>`;
 }
 
+const discos = (l) => l.map(([t, a]) => `<a class="disco" href="https://open.spotify.com/search/${encodeURIComponent(t + ' ' + a)}" target="_blank" rel="noopener"><div>${esc(t)}<br><span>${esc(a)}</span></div><i>Oír</i></a>`).join('');
 function pintaBanda() {
   const k = quien ?? yo, b = D.banda[k];
   $('#app').innerHTML = `<header class="cab"><h1>La banda</h1></header>
     <div class="chicos">${ORDEN.map((q) => `<button type="button" data-quien="${q}" aria-pressed="${q === k}" style="--c:${D.banda[q].col}">${esc(D.banda[q].n)}</button>`).join('')}</div>
     <div style="--c:${b.col}"><div class="cartel"><svg aria-hidden="true"><use href="#i-${k}"/></svg><div><h2>${esc(b.r)}</h2><p>${esc(b.lema)}</p></div></div>
-    <section class="cuerpo"><h3>Misiones</h3><ul class="cosas">${b.m.map(([t, x, m], i) => {
+    <section class="cuerpo">${b.x ? `<h3>${esc(b.x.t)}</h3><ul class="fichas">${b.x.l.map(([t, x, m]) => `<li><b>${esc(t)}</b><p>${esc(x)}</p>${m ? `<a href="${esc(m)}">Cómo llegar</a>` : ''}</li>`).join('')}</ul>${b.x.d ? discos(b.x.d) : ''}` : ''}<h3>Misiones</h3><ul class="cosas">${b.m.map(([t, x, m], i) => {
       const id = k + i, on = logros.has(id);
       return `<li><button type="button" class="ck" role="checkbox" aria-checked="${on}" aria-label="${esc(t)}" data-logro="${id}">${on ? '×' : ''}</button><div><b>${esc(t)}</b><p>${esc(x)}</p>${m ? `<a href="${esc(m)}">Cómo llegar</a>` : ''}</div></li>`;
     }).join('')}</ul>
-    <h3>Para los audífonos</h3>${b.d.map(([t, a]) => `<a class="disco" href="https://open.spotify.com/search/${encodeURIComponent(t + ' ' + a)}" target="_blank" rel="noopener"><div>${esc(t)}<br><span>${esc(a)}</span></div><i>Oír</i></a>`).join('')}
+    <h3>Para los audífonos</h3>${discos(b.d)}
     <p style="margin-top:24px"><button class="b" type="button" data-acc="cambiar" style="width:100%">Cambiar de persona en este teléfono</button></p></section></div>`;
 }
 
-/* ---------- Bitácora: texto en localStorage, fotos en IndexedDB ---------- */
+/* ---------- Bitácora: texto en localStorage, fotos en IndexedDB ----------
+   Cada entrada es { id, h, x } en «entradas»[día] y sus fotos llevan su id en «e».
+   Lo que se está escribiendo vive en «borrador» y sus fotos llevan e = BORRADOR.
+   Lo guardado antes de que hubiera entradas («notas» y fotos sin «e») se lee como la entrada PREVIA, sin moverlo. */
+const BORRADOR = 'borrador', PREVIA = 'previa';
+let guardando = 0;
+function entradasDe({ notas = {}, entradas = {}, fotos = [] }, dia) {
+  const es = (entradas[dia] ?? []).map((q) => ({ ...q, fotos: [] }));
+  let previa = es.find((q) => q.id === PREVIA);
+  if (!previa) es.unshift(previa = { id: PREVIA, h: '', x: notas[dia] || '', fotos: [] });
+  // Una foto sin entrada conocida nunca se esconde: cae en la previa.
+  for (const f of fotos) if (f.dia === dia && f.e !== BORRADOR) (es.find((q) => q.id === f.e) ?? previa).fotos.push(f);
+  return es.filter((q) => q.x || q.fotos.length);
+}
+const mio = (fotos) => ({ notas: mem.get('notas', {}), entradas: mem.get('entradas', {}), fotos });
+const textoDe = (es) => es.filter((q) => q.x).map((q) => (q.h ? q.h + '\n' : '') + q.x).join('\n\n');
+// La hora se guarda ya escrita, para que no cambie al leerla en otro huso.
+function marca(dia) {
+  const a = new Date(ahora()), dos = (n) => String(n).padStart(2, '0'), f = `${a.getFullYear()}-${dos(a.getMonth() + 1)}-${dos(a.getDate())}`;
+  return f === dia ? `${dos(a.getHours())}:${dos(a.getMinutes())}` : `Anotado el ${a.getDate()} ${MESES[a.getMonth()]}`;
+}
+async function registra() {
+  if (guardando) return aviso('Espera un momento: se están guardando las fotos.');
+  guardando++;
+  try {
+    const dia = diaBit, borr = mem.get('borrador', {}), x = (borr[dia] ?? '').trim();
+    const nuevas = (await fotosDe(dia).catch(() => [])).filter((f) => f.e === BORRADOR);
+    if (!x && !nuevas.length) return aviso('Escribe algo o agrega una foto primero.');
+    const antes = mem.get('entradas', {}), id = 'e' + ahora();
+    if (!mem.set('entradas', { ...antes, [dia]: [...(antes[dia] ?? []), { id, h: marca(dia), x }] })) return aviso('No se pudo registrar: el teléfono no tiene espacio.');
+    try { if (nuevas.length) await tx('readwrite', (t) => { let q; for (const f of nuevas) q = t.put({ ...f, e: id }); return q; }); }
+    catch { mem.set('entradas', antes); return aviso('No se pudo registrar. Lo que escribiste sigue aquí.'); }
+    delete borr[dia]; mem.set('borrador', borr);
+    if (dia === diaBit && $('#nota')) { $('#nota').value = ''; await pintaFotos(); aviso('Entrada registrada. Va la siguiente.'); }
+  } finally { guardando--; }
+}
+async function borraEntrada(id) {
+  const dia = diaBit, es = mem.get('entradas', {});
+  try {
+    const fs = (entradasDe(mio(await fotosDe(dia)), dia).find((q) => q.id === id)?.fotos) ?? [];
+    if (fs.length) await tx('readwrite', (t) => { let q; for (const f of fs) q = t.delete(f.id); return q; });
+  } catch { return aviso('No se pudo borrar. Inténtalo otra vez.'); }
+  if (id === PREVIA) { const n = mem.get('notas', {}); delete n[dia]; mem.set('notas', n); }
+  else { es[dia] = (es[dia] ?? []).filter((q) => q.id !== id); mem.set('entradas', es); }
+  await pintaFotos(); aviso('Entrada borrada.');
+}
 let base;
 const db = () => base ??= new Promise((ok, no) => {
   const r = indexedDB.open('gira', 1);
@@ -155,14 +199,16 @@ async function achica(file) {
 }
 async function pintaBitacora() {
   diaBit ??= pasos[vigente()].dia.f;
-  const d = D.dias.find((q) => q.f === diaBit), notas = mem.get('notas', {});
+  const d = D.dias.find((q) => q.f === diaBit), borr = mem.get('borrador', {});
   $('#app').innerHTML = `<header class="cab"><h1>Bitácora</h1><p>Lo que pasó de verdad, contado por ti.</p></header><section class="cuerpo"><div class="bloque">
     <select id="dia" aria-label="Día">${D.dias.map((q) => { const f = fecha(q.f); return `<option value="${q.f}" ${q.f === diaBit ? 'selected' : ''}>${f.s} ${f.d} ${f.m}: ${esc(q.n)}</option>`; }).join('')}</select>
-    <textarea id="nota" aria-label="Notas del día" placeholder="¿Qué se comió, qué se oyó, quién se perdió?">${esc(notas[diaBit])}</textarea>
+    <textarea id="nota" aria-label="Nueva entrada" placeholder="¿Qué se comió, qué se oyó, quién se perdió?">${esc(borr[diaBit])}</textarea>
     <div class="fotos" id="fotos"></div>
-    <div class="fila"><span><input type="file" id="foto" accept="image/*" multiple><label class="b" for="foto">Agregar fotos</label></span><button class="b" type="button" data-acc="dia">Compartir este día</button></div>
+    <span><input type="file" id="foto" accept="image/*" multiple><label class="b" for="foto">Agregar fotos</label></span>
+    <button class="grande" type="button" data-acc="registra">Registrar entrada</button>
     <p class="aviso" id="msg" role="status"></p></div>
-    <button class="grande" type="button" data-acc="todo">Compartir toda mi bitácora</button>
+    <div id="entradas"></div>
+    <div class="fila"><button class="b" type="button" data-acc="dia">Compartir este día</button><button class="b" type="button" data-acc="todo">Compartir toda mi bitácora</button></div>
     <p class="nota" style="margin-top:14px">Todo se guarda solo en este teléfono. Si borras la app, se borra también. Comparte tu bitácora cada noche: ese archivo es tu respaldo y el que se junta en «Todos».</p></section>
     <dialog id="visor"></dialog>`;
   await pintaFotos();
@@ -171,7 +217,10 @@ async function pintaFotos() {
   const caja = $('#fotos'), dia = diaBit; if (!caja) return;
   try {
     const fs = await fotosDe(dia); if (dia !== diaBit || !caja.isConnected) return;
-    caja.innerHTML = fs.map((f) => `<button type="button" data-foto="${f.id}" aria-label="Ver foto"><img src="${f.src}" alt=""></button>`).join('');
+    const mini = (f) => `<button type="button" data-foto="${f.id}" aria-label="Ver foto"><img src="${f.src}" alt=""></button>`;
+    caja.innerHTML = fs.filter((f) => f.e === BORRADOR).map(mini).join('');
+    const es = entradasDe(mio(fs), dia).reverse();   // la más nueva queda junto al campo
+    $('#entradas').innerHTML = es.length ? `<h3>${es.length === 1 ? 'Una entrada' : es.length + ' entradas'} este día</h3>` + es.map((q) => `<article class="entrada"><header><span>${esc(q.h || 'Anotado antes')}</span><button type="button" data-quita="${esc(q.id)}">Borrar</button></header>${q.x ? `<p>${esc(q.x)}</p>` : ''}<div class="fotos">${q.fotos.map(mini).join('')}</div></article>`).join('') : '';
   } catch { aviso('Este teléfono no dejó abrir las fotos guardadas.'); }
 }
 const aviso = (t) => { const m = $('#msg'); if (m) m.textContent = t; };
@@ -184,8 +233,8 @@ async function comparte(datos, nombre) {
 }
 const archivo = (src, n) => new File([bytes(src.split(',')[1])], n, { type: 'image/jpeg' });
 async function comparteDia() {
-  const d = D.dias.find((q) => q.f === diaBit), f = fecha(diaBit), n = mem.get('notas', {})[diaBit] || '', fs = await fotosDe(diaBit).catch(() => []);
-  if (!n && !fs.length) return aviso('Este día todavía está en blanco.');
+  const d = D.dias.find((q) => q.f === diaBit), f = fecha(diaBit), es = entradasDe(mio(await fotosDe(diaBit).catch(() => [])), diaBit), n = textoDe(es), fs = es.flatMap((q) => q.fotos);
+  if (!es.length) return aviso('Este día no tiene entradas registradas.');
   const text = `${d.n} (${f.d} ${f.m}), por ${D.banda[yo].n}\n\n${n}`, datos = { text };
   if (fs.length) datos.files = fs.map((q, i) => archivo(q.src, `${diaBit}-${i + 1}.jpg`));
   await comparte(datos, `bitacora-${diaBit}.txt`);
@@ -193,17 +242,21 @@ async function comparteDia() {
 // Un solo archivo sirve para leerse en cualquier teléfono y para juntarse en «Todos»:
 // las fotos llevan su día (data-dia) y las notas van aparte en #gira-datos.
 async function comparteTodo() {
-  const notas = mem.get('notas', {}), cuerpo = []; let hay = 0;
+  const notas = {}, entradas = {}, cuerpo = [], borr = mem.get('borrador', {}); let hay = 0, sueltas = 0;
   aviso('Armando tu archivo…');
   for (const d of D.dias) {
-    const fs = await fotosDe(d.f).catch(() => []); if (!notas[d.f] && !fs.length) continue;
+    const fs = await fotosDe(d.f).catch(() => []), es = entradasDe(mio(fs), d.f);
+    if ((borr[d.f] ?? '').trim() || fs.some((q) => q.e === BORRADOR)) sueltas++;
+    if (!es.length) continue;
     const f = fecha(d.f); hay++;
-    cuerpo.push(`<h2>${esc(d.n)}</h2><p><i>${f.s} ${f.d} ${f.m}, ${esc(d.c)}</i></p><p style="white-space:pre-wrap">${esc(notas[d.f])}</p>`, ...fs.map((q) => `<img data-dia="${d.f}" src="${q.src}" alt="">`));
+    notas[d.f] = textoDe(es);   // para teléfonos con la versión anterior
+    entradas[d.f] = es.map(({ id, h, x }) => ({ id, h, x }));
+    cuerpo.push(`<h2>${esc(d.n)}</h2><p><i>${f.s} ${f.d} ${f.m}, ${esc(d.c)}</i></p>`, ...es.flatMap((n) => [`${n.h ? `<p><b>${esc(n.h)}</b></p>` : ''}<p style="white-space:pre-wrap">${esc(n.x)}</p>`, ...n.fotos.map((q) => `<img data-dia="${d.f}" data-e="${esc(n.id)}" src="${q.src}" alt="">`)]));
   }
-  if (!hay) return aviso('Todavía no hay nada que compartir. Escribe algo o agrega una foto.');
-  const nom = D.banda[yo].n, datos = JSON.stringify({ gira: 1, k: yo, hecho: ahora(), notas }).replace(/</g, '\\u003c');
+  if (!hay) return aviso('Todavía no hay entradas registradas que compartir.');
+  const nom = D.banda[yo].n, datos = JSON.stringify({ gira: 1, k: yo, hecho: ahora(), notas, entradas }).replace(/</g, '\\u003c');
   const html = [`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Bitácora de ${esc(nom)}</title><style>body{max-width:640px;margin:auto;padding:24px;background:#10191e;color:#f2e6d2;font:18px/1.55 Georgia,serif}img{max-width:100%;margin:8px 0}h1,h2{font-family:"Arial Narrow",sans-serif;color:${D.banda[yo].col}}</style><h1>La gira, según ${esc(nom)}</h1>`, ...cuerpo, `<script type="application/json" id="gira-datos">${datos}</script></html>`];
-  aviso('');
+  aviso(sueltas ? 'Ojo: tienes algo escrito sin registrar y no va en este archivo.' : '');
   await comparte({ files: [new File(html, `bitacora-${nom.toLowerCase()}.html`, { type: 'text/html' })] });
 }
 
@@ -222,18 +275,20 @@ async function junta(file) {
   if (j?.gira !== 1 || !ORDEN.includes(j.k)) return `«${file.name}» no es una bitácora de la gira.`;
   const nom = D.banda[j.k].n, antes = await txT('readonly', (s) => s.get(j.k)), hecho = +j.hecho || 0;
   if (antes && antes.hecho > hecho) return `Ya tenías una bitácora más nueva de ${nom}. Se queda esa.`;
-  const dias = new Set(D.dias.map((d) => d.f)), notas = {};
-  for (const [d, t] of Object.entries(j.notas ?? {})) if (dias.has(d) && typeof t === 'string') notas[d] = t;
-  const fotos = [...doc.querySelectorAll('img[data-dia]')].map((i) => ({ dia: i.dataset.dia, src: i.getAttribute('src') }))
-    .filter((q) => dias.has(q.dia) && FOTO.test(q.src)).map((q) => ({ dia: q.dia, src: q.src }));
-  await txT('readwrite', (s) => s.put({ k: j.k, hecho, notas, fotos }));
+  const dias = new Set(D.dias.map((d) => d.f)), notas = {}, entradas = {};
+  if (j.entradas && typeof j.entradas === 'object') {
+    for (const [d, es] of Object.entries(j.entradas)) if (dias.has(d) && Array.isArray(es)) entradas[d] = es.filter((q) => q && typeof q.id === 'string' && typeof q.x === 'string').map((q) => ({ id: q.id, h: String(q.h ?? ''), x: q.x }));
+  } else for (const [d, t] of Object.entries(j.notas ?? {})) if (dias.has(d) && typeof t === 'string') notas[d] = t;
+  const fotos = [...doc.querySelectorAll('img[data-dia]')].map((i) => ({ dia: i.dataset.dia, e: i.dataset.e, src: i.getAttribute('src') }))
+    .filter((q) => dias.has(q.dia) && FOTO.test(q.src));
+  await txT('readwrite', (s) => s.put({ k: j.k, hecho, notas, entradas, fotos }));
   return `Listo: ${nom}, ${fotos.length} ${fotos.length === 1 ? 'foto' : 'fotos'}.`;
 }
 // Lo propio sale directo de la bitácora de este aparato; si está vacía, del archivo que se haya juntado.
 async function deTodos() {
   const de = Object.fromEntries((await txT('readonly', (s) => s.getAll())).map((q) => [q.k, q]));
-  const mias = await tx('readonly', (s) => s.getAll()), notas = mem.get('notas', {});
-  if (mias.length || Object.values(notas).some(Boolean)) de[yo] = { k: yo, notas, fotos: mias, aqui: true };
+  const mias = await tx('readonly', (s) => s.getAll()), yoMismo = mio(mias);
+  if (D.dias.some((d) => entradasDe(yoMismo, d.f).length)) de[yo] = { k: yo, ...yoMismo, aqui: true };
   return de;
 }
 async function pintaTodos(mensaje = '') {
@@ -243,12 +298,12 @@ async function pintaTodos(mensaje = '') {
   urls.forEach(URL.revokeObjectURL); urls = []; carrete = [];
   const dias = D.dias.map((d) => {
     const f = fecha(d.f), partes = ORDEN.filter((k) => de[k]).map((k) => {
-      const n = de[k].notas[d.f], fs = de[k].fotos.filter((q) => q.dia === d.f); if (!n && !fs.length) return '';
-      return `<article class="voces" style="--c:${D.banda[k].col}"><h3>${esc(D.banda[k].n)}</h3>${n ? `<p>${esc(n)}</p>` : ''}<div class="fotos">${fs.map((q) => {
+      const es = entradasDe(de[k], d.f); if (!es.length) return '';
+      return `<article class="voces" style="--c:${D.banda[k].col}"><h3>${esc(D.banda[k].n)}</h3>${es.map((n) => `${n.h ? `<p class="sello">${esc(n.h)}</p>` : ''}${n.x ? `<p>${esc(n.x)}</p>` : ''}<div class="fotos">${n.fotos.map((q) => {
         const u = URL.createObjectURL(new Blob([bytes(q.src.split(',')[1])], { type: 'image/jpeg' })); urls.push(u);
         carrete.push({ u, pie: `${D.banda[k].n}, ${f.d} ${f.m}: ${d.n}` });
         return `<button type="button" data-cuadro="${carrete.length - 1}" aria-label="Ver foto de ${esc(D.banda[k].n)}"><img src="${u}" alt="" loading="lazy"></button>`;
-      }).join('')}</div></article>`;
+      }).join('')}</div>`).join('')}</article>`;
     }).join('');
     return partes && `<section class="jornada"><h2>${esc(d.n)}</h2><p class="donde">${f.s} ${f.d} ${f.m}, ${esc(d.c)}</p><div class="coro">${partes}</div></section>`;
   }).join('');
@@ -292,6 +347,11 @@ document.addEventListener('click', async (e) => {
     const id = +q.foto, f = await tx('readonly', (s) => s.get(id)), v = $('#visor');
     v.innerHTML = `<img src="${f.src}" alt=""><div class="fila"><button class="b" type="button" data-borra="${id}">Borrar foto</button><button class="b" type="button" data-acc="cierra">Cerrar</button></div>`; v.showModal();
   }
+  else if (q.quita) {
+    // Se pide un segundo toque; sin él, el botón vuelve solo a su lugar.
+    if (b.dataset.seguro) borraEntrada(q.quita);
+    else { b.dataset.seguro = '1'; b.textContent = 'Toca otra vez para borrar'; setTimeout(() => { delete b.dataset.seguro; b.textContent = 'Borrar'; }, 4000); }
+  }
   else if (q.cuadro) pintaCuadro(+q.cuadro);
   else if (q.borra) { await tx('readwrite', (s) => s.delete(+q.borra)); $('#visor').close(); pintaFotos(); }
   else if (q.acc) {
@@ -305,12 +365,8 @@ document.addEventListener('click', async (e) => {
     else if (q.acc === 'sig') { ver = Math.min(pasos.length - 1, i + 1); pinta(); }
     else if (q.acc === 'hoy') { ver = null; pinta(); }
     else if (q.acc === 'prueba') { diaBit = q.dia; tab = 'bitacora'; pinta(); }
-    else if (q.acc === 'risa') {
-      // Se reparten todas antes de repetir.
-      if (!bolsa.length) bolsa = D.risas.filter((r) => r !== chiste);
-      chiste = bolsa.splice(Math.floor(Math.random() * bolsa.length), 1)[0]; $('#chiste').textContent = chiste;
-    }
     else if (q.acc === 'cambiar') { yo = null; pinta(); }
+    else if (q.acc === 'registra') registra();
     else if (q.acc === 'dia') comparteDia();
     else if (q.acc === 'todo') comparteTodo();
     else if (q.acc === 'funcion') { arrancaPase(); pintaCuadro(0); }
@@ -320,7 +376,7 @@ document.addEventListener('click', async (e) => {
   }
 });
 document.addEventListener('input', (e) => {
-  if (e.target.id === 'nota') { const n = mem.get('notas', {}); n[diaBit] = e.target.value; if (!mem.set('notas', n)) aviso('No se pudo guardar: el teléfono no tiene espacio.'); }
+  if (e.target.id === 'nota') { const n = mem.get('borrador', {}); n[diaBit] = e.target.value; if (!mem.set('borrador', n)) aviso('No se pudo guardar: el teléfono no tiene espacio.'); }
 });
 document.addEventListener('change', async (e) => {
   if (e.target.id === 'dia') { diaBit = e.target.value; pinta(false); }
@@ -330,9 +386,10 @@ document.addEventListener('change', async (e) => {
     if (fs.length) pintaTodos(r.join(' ')); else aviso('');
   }
   if (e.target.id === 'foto') {
-    const dia = diaBit, fs = [...e.target.files]; e.target.value = ''; aviso('Guardando…');
-    try { for (const f of fs) { const src = await achica(f); await tx('readwrite', (s) => s.add({ dia, src })); } aviso(''); }
+    const dia = diaBit, fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; aviso('Guardando…'); guardando++;
+    try { for (const f of fs) { const src = await achica(f); await tx('readwrite', (s) => s.add({ dia, src, e: BORRADOR })); } aviso(''); }
     catch { aviso('No se pudo guardar alguna foto. Prueba con otra o libera espacio.'); }
+    finally { guardando--; }
     pintaFotos();
   }
 });
