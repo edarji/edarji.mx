@@ -64,6 +64,8 @@ function escena(activo, alto, frase) {
     <path d="M0 286H400V330H0Z" fill="#5a2a18"/><path d="M0 286H400V291H0Z" fill="#a2603a"/>${tablas}${pos}${candilejas}</svg>
     ${frase ? `<p class="graffiti">${esc(frase)}</p>` : ''}</div>`;
 }
+// Título de letras recortadas; quien usa lector de pantalla oye la frase completa.
+const recorte = (t) => `<h1 class="recorte" aria-label="${esc(t)}">${t.split(' ').map((p) => `<span aria-hidden="true">${[...p].map((c) => `<i>${esc(c)}</i>`).join('')}</span>`).join('')}</h1>`;
 const portada = (frase, titulo) => `<div class="mural"><p class="graffiti">${esc(frase)}</p>${titulo ? `<h1>${esc(titulo)}</h1>` : ''}</div>`;
 // Telón: el mural aparece al abrir la app y se quita solo o al tocarlo.
 function telon() {
@@ -77,7 +79,7 @@ const color = () => document.documentElement.style.setProperty('--yo', D && yo ?
 /* ---------- Pantallas ---------- */
 function pintaElegir() {
   $('#tabs').hidden = true;
-  $('#app').innerHTML = `<div class="quien">${portada('')}<h1>¿Quién eres?</h1></div><section class="elegir">` + ORDEN.map((k) => {
+  $('#app').innerHTML = `<div class="quien">${portada('')}${recorte('¿Quién eres?')}</div><section class="elegir">` + ORDEN.map((k) => {
     const b = D.banda[k];
     return `<button type="button" data-yo="${k}" style="--c:${b.col}"><svg aria-hidden="true"><use href="#i-${k}"/></svg><span><b>${esc(b.n)}</b><span>${esc(b.r)}</span></span></button>`;
   }).join('') + `</section>`;
@@ -89,7 +91,7 @@ function pintaAhora() {
   $('#app').innerHTML = escena(yo, false, d.n) + `<section class="cuerpo">
     <p class="donde"><span>${f.s} ${f.d} ${f.m}, ${esc(d.c)}</span><span>${D.relojes.map(([n, tz]) => `${esc(n)} ${horaEn(tz)}`).join(' / ')}</span></p>
     <article class="paso">
-      <p class="hora">${reloj(p.h)}<small>${listo ? 'Hecho' : falta(p.t)}<br>${p.ok ? 'Confirmado' : p.prop ? 'Sugerencia' : 'En el plan'}</small></p>
+      <p class="hora"><b>${reloj(p.h)}</b><small>${listo ? 'Hecho' : falta(p.t)}<br>${p.ok ? 'Confirmado' : p.prop ? 'Sugerencia' : 'En el plan'}</small></p>
       <h2>${esc(p.t0)}</h2>
       <p class="x">${esc(p.x)}</p>
       ${p.av ? `<p class="ojo">${esc(p.av)}</p>` : ''}
@@ -111,7 +113,7 @@ function pintaAhora() {
 
 function pintaRuta() {
   const hoy = pasos[vigente()].dia;
-  $('#app').innerHTML = `<header class="cab"><h1>La ruta</h1><p>${D.dias.length} días. Toca un día para abrirlo y un paso para verlo completo.</p></header>` +
+  $('#app').innerHTML = `<header class="cab">${recorte('La ruta')}<p>${D.dias.length} días. Toca un día para abrirlo y un paso para verlo completo.</p></header>` +
     D.dias.map((d) => {
       const f = fecha(d.f);
       return `<details class="${d === hoy ? 'hoy' : ''}" ${d === hoy ? 'open' : ''}><summary><span class="d">${f.d}<small>${f.s} ${f.m}</small></span><span class="n">${esc(d.n)}<small>${esc(d.c)}</small></span></summary>
@@ -122,7 +124,7 @@ function pintaRuta() {
 const discos = (l) => l.map(([t, a]) => `<a class="disco" href="https://open.spotify.com/search/${encodeURIComponent(t + ' ' + a)}" target="_blank" rel="noopener"><div>${esc(t)}<br><span>${esc(a)}</span></div><i>Oír</i></a>`).join('');
 function pintaBanda() {
   const k = quien ?? yo, b = D.banda[k];
-  $('#app').innerHTML = `<header class="cab"><h1>La banda</h1></header>
+  $('#app').innerHTML = `<header class="cab">${recorte('La banda')}</header>
     <div class="chicos">${ORDEN.map((q) => `<button type="button" data-quien="${q}" aria-pressed="${q === k}" style="--c:${D.banda[q].col}">${esc(D.banda[q].n)}</button>`).join('')}</div>
     <div style="--c:${b.col}"><div class="cartel"><svg aria-hidden="true"><use href="#i-${k}"/></svg><div><h2>${esc(b.r)}</h2><p>${esc(b.lema)}</p></div></div>
     <section class="cuerpo">${b.x ? `<h3>${esc(b.x.t)}</h3><ul class="fichas">${b.x.l.map(([t, x, m]) => `<li><b>${esc(t)}</b><p>${esc(x)}</p>${m ? `<a href="${esc(m)}">Cómo llegar</a>` : ''}</li>`).join('')}</ul>${b.x.d ? discos(b.x.d) : ''}` : ''}<h3>Misiones</h3><ul class="cosas">${b.m.map(([t, x, m], i) => {
@@ -200,7 +202,7 @@ async function achica(file) {
 async function pintaBitacora() {
   diaBit ??= pasos[vigente()].dia.f;
   const d = D.dias.find((q) => q.f === diaBit), borr = mem.get('borrador', {});
-  $('#app').innerHTML = `<header class="cab"><h1>Bitácora</h1><p>Lo que pasó de verdad, contado por ti.</p></header><section class="cuerpo"><div class="bloque">
+  $('#app').innerHTML = `<header class="cab">${recorte('Bitácora')}<p>Lo que pasó de verdad, contado por ti.</p></header><section class="cuerpo"><div class="bloque">
     <select id="dia" aria-label="Día">${D.dias.map((q) => { const f = fecha(q.f); return `<option value="${q.f}" ${q.f === diaBit ? 'selected' : ''}>${f.s} ${f.d} ${f.m}: ${esc(q.n)}</option>`; }).join('')}</select>
     <textarea id="nota" aria-label="Nueva entrada" placeholder="¿Qué se comió, qué se oyó, quién se perdió?">${esc(borr[diaBit])}</textarea>
     <div class="fotos" id="fotos"></div>
@@ -307,7 +309,7 @@ async function pintaTodos(mensaje = '') {
     }).join('');
     return partes && `<section class="jornada"><h2>${esc(d.n)}</h2><p class="donde">${f.s} ${f.d} ${f.m}, ${esc(d.c)}</p><div class="coro">${partes}</div></section>`;
   }).join('');
-  $('#app').innerHTML = `<header class="cab"><h1>Todos</h1><p>La misma gira, cuatro versiones.</p></header><section class="cuerpo">
+  $('#app').innerHTML = `<header class="cab">${recorte('Todos')}<p>La misma gira, cuatro versiones.</p></header><section class="cuerpo">
     <ul class="atriles">${ORDEN.map((k) => `<li style="--c:${D.banda[k].col}"><b>${esc(D.banda[k].n)}</b><span>${!de[k] ? 'Falta' : de[k].aqui ? 'En este aparato' : 'Al ' + new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(de[k].hecho)}</span></li>`).join('')}</ul>
     <div class="fila acciones"><button class="b" type="button" data-acc="todo">Mandar la mía</button><span><input type="file" id="juntar" accept=".html,text/html" multiple><label class="b" for="juntar">Juntar archivos</label></span>${carrete.length ? '<button class="b" type="button" data-acc="funcion">Pasar las fotos</button>' : ''}</div>
     <p class="aviso" id="msg" role="status">${esc(mensaje)}</p>

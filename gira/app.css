@@ -2,7 +2,8 @@
 @font-face{font-family:"Barlow Condensed";src:url("../assets/fonts/barlow-condensed-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url("../assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Caveat";src:url("../assets/fonts/caveat-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:dark;--noche:#10191e;--placa:#1a272e;--placa2:#22333b;--crema:#f2e6d2;--tenue:#b9b3a4;--luz:#efb975;--oxido:#8d4028;--yo:#efb975;
+@font-face{font-family:"Bodoni Moda";src:url("../assets/fonts/bodoni-moda-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--papel:#efe3cb;--tinta:#141112;--noche:#10191e;--placa:#1a272e;--placa2:#22333b;--crema:#f2e6d2;--tenue:#b9b3a4;--luz:#efb975;--oxido:#8d4028;--yo:#efb975;
   --t:"Barlow Condensed","Arial Narrow",sans-serif;--s:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--m:"Caveat","Bradley Hand",cursive}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;background:var(--noche)}
@@ -17,7 +18,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 
 /* Escenario */
 .escenario{position:relative;height:calc(286px + env(safe-area-inset-top));overflow:hidden;background:#16242b url("../assets/img/muro-portada.webp") center/cover}
-.escenario.alto{height:calc(330px + env(safe-area-inset-top))}
+
 .escenario svg{position:absolute;inset:auto 0 0;width:100%;height:330px;display:block}
 .escenario .graffiti{position:absolute;left:20px;top:calc(14px + env(safe-area-inset-top));font:700 23px/1 var(--m);transform:rotate(-3deg);color:var(--crema);opacity:.88}
 .escenario [data-p]{opacity:.34}.escenario [data-p].on,.escenario.todos [data-p]{opacity:1}
@@ -148,3 +149,56 @@ nav#tabs button[aria-current=page]{color:#10191e;background:var(--yo)}
 .fichas{list-style:none;margin:0 0 14px;padding:0}.fichas~h3{margin-top:28px}.fichas li{padding:14px 0;border-bottom:1px solid #2c3d45}
 .fichas b{font:700 23px/1.1 var(--t);color:var(--c)}.fichas p{margin-top:5px;line-height:1.45}
 .fichas a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
+
+/* ---------- Cartel pegado: papel rasgado, trama de fotocopia y letras recortadas ----------
+   Lo que se consulta de prisa (hora, dirección, pasos) va en tinta sobre papel liso, sin efectos encima del texto. */
+.cab,.cartel,.escenario{position:relative}
+.cab,.cartel{padding-bottom:40px}
+.cab::before,.cartel::before,.escenario::before,.cab::after,.cartel::after,.escenario::after{content:"";position:absolute;left:0;right:0;bottom:-1px;pointer-events:none}
+.cab::before,.cartel::before,.escenario::before{height:25px;background:#cbbb9c;clip-path:polygon(0.0% 5.5px,3.0% 10.2px,5.8% 6.1px,9.0% 2.8px,11.8% 7.3px,15.2% 1.9px,17.3% 1.9px,21.1% 7.9px,22.8% 10.8px,27.2% 7.5px,29.6% 2.6px,31.6% 6.3px,34.6% 2.9px,37.8% 1.3px,41.1% 5.4px,44.7% 6.2px,47.3% 6.0px,50.3% 5.6px,52.6% 11.0px,56.7% 9.4px,59.2% 4.2px,61.3% 3.9px,64.0% 8.7px,67.5% 9.5px,70.4% 10.6px,74.1% 1.0px,76.0% 10.1px,79.4% 10.8px,82.2% 1.7px,85.5% 8.8px,87.9% 1.9px,90.9% 10.6px,94.5% 2.2px,96.7% 2.0px,100.0% 1.6px,100% 100%,0 100%);z-index:1}
+.cab::after,.cartel::after,.escenario::after{height:15px;background:var(--noche);clip-path:polygon(0.0% 7.4px,2.4% 5.5px,5.8% 2.5px,9.2% 2.0px,12.0% 1.9px,14.6% 2.7px,17.3% 8.8px,21.1% 3.4px,24.1% 2.7px,26.3% 7.8px,29.6% 1.8px,33.1% 2.7px,34.9% 7.2px,38.0% 3.4px,40.5% 1.7px,44.3% 2.9px,47.2% 4.0px,49.9% 8.7px,52.9% 5.6px,56.5% 2.5px,58.3% 8.3px,62.3% 3.0px,64.2% 6.9px,68.4% 2.6px,71.3% 8.1px,73.7% 4.4px,75.8% 1.3px,80.2% 2.9px,82.7% 3.1px,85.8% 5.8px,87.9% 2.4px,91.5% 1.6px,93.7% 5.5px,97.6% 5.9px,100.0% 3.2px,100% 100%,0 100%);z-index:2}
+.cab{background:radial-gradient(#0b0f11 26%,transparent 30%) 0 0/6px 6px,linear-gradient(90deg,rgba(16,25,30,.1),rgba(16,25,30,.55)),url("../assets/img/muro-portada.webp") center/cover}
+.cab p{background:var(--tinta);color:var(--papel);display:inline;padding:3px 7px;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recorte{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px;line-height:1;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.55))}
+.recorte span{display:inline-flex;align-items:center;gap:2px}
+.recorte i{font-style:normal;padding:.07em .13em .09em;background:var(--papel);color:var(--tinta);transform:rotate(-3deg);clip-path:polygon(0 4%,97% 0,100% 95%,4% 100%)}
+.recorte i:nth-child(2n){background:var(--tinta);color:var(--papel);font-family:"Bodoni Moda",Georgia,serif;font-size:.86em;transform:rotate(2deg) translateY(2px);clip-path:polygon(5% 0,100% 5%,96% 100%,0 96%)}
+.recorte i:nth-child(3n){background:var(--yo);color:var(--tinta);font-family:var(--t);font-size:1.12em;transform:rotate(1.5deg);clip-path:polygon(0 0,95% 4%,100% 100%,3% 94%)}
+.recorte i:nth-child(5n){background:#fff;color:var(--tinta);font-family:"Bodoni Moda",Georgia,serif;font-size:1em;transform:rotate(-5deg) translateY(-2px)}
+.quien .recorte{padding:14px 18px 0}
+
+/* El paso: una hoja pegada en el muro */
+.paso{background:var(--papel);color:var(--tinta);margin:0 -8px;padding:24px 18px 16px;clip-path:polygon(0.0% 5.5px,2.9% 0.1px,6.3% 2.7px,9.3% 1.1px,13.1% 3.4px,16.1% 2.2px,20.6% 5.9px,23.6% 4.1px,26.8% 0.8px,29.3% 0.1px,34.0% 4.2px,37.4% 0.1px,40.2% 2.9px,43.7% 1.9px,47.5% 0.5px,50.1% 4.4px,54.0% 4.4px,57.0% 4.8px,60.7% 2.1px,63.6% 5.4px,67.3% 2.5px,70.5% 5.2px,73.4% 3.7px,76.5% 3.5px,80.2% 0.5px,83.6% 6.0px,87.3% 4.4px,89.8% 4.4px,93.5% 2.6px,97.2% 0.5px,100.0% 4.5px,calc(100% - 0.4px) 18%,calc(100% - 0.1px) 37%,calc(100% - 1.9px) 55%,calc(100% - 1.3px) 76%,100.0% calc(100% - 1.7px),95.9% calc(100% - 5.8px),92.8% calc(100% - 3.2px),90.5% calc(100% - 0.1px),86.8% calc(100% - 2.2px),82.6% calc(100% - 5.0px),79.3% calc(100% - 6.1px),76.6% calc(100% - 0.5px),73.9% calc(100% - 6.9px),70.0% calc(100% - 2.2px),66.5% calc(100% - 4.4px),63.0% calc(100% - 1.5px),59.5% calc(100% - 3.2px),57.4% calc(100% - 1.9px),53.9% calc(100% - 5.0px),50.0% calc(100% - 5.9px),46.4% calc(100% - 1.0px),43.1% calc(100% - 4.1px),40.7% calc(100% - 6.2px),36.6% calc(100% - 5.6px),33.6% calc(100% - 1.4px),30.6% calc(100% - 2.3px),26.9% calc(100% - 3.1px),22.8% calc(100% - 6.3px),20.3% calc(100% - 1.4px),15.9% calc(100% - 2.1px),14.0% calc(100% - 1.8px),10.0% calc(100% - 4.3px),6.2% calc(100% - 4.9px),3.5% calc(100% - 3.4px),0.0% calc(100% - 0.2px),1.9px 80%,2.0px 61%,2.4px 40%,2.9px 20%)}
+.paso .hora{align-items:center}
+.paso .hora b{font-weight:inherit;background:var(--tinta);color:var(--yo);padding:.09em .13em .12em;transform:rotate(-2deg);clip-path:polygon(0 5%,98% 0,100% 96%,2% 100%)}
+.paso .hora small{color:var(--tinta)}
+.paso .grande{background:var(--tinta);color:var(--yo);box-shadow:none}.paso .grande:active{transform:translateY(2px)}
+.paso .b{background:none;border:2px solid var(--tinta);color:var(--tinta)}
+.paso .nav{color:#51483b}.paso .nav button{color:var(--tinta)}
+.paso :focus-visible{outline-color:#a3271a}
+.grande{clip-path:polygon(0 3px,99.200% 0,100% 95%,.6% 100%);border-radius:0;box-shadow:none}
+.b,a.b,select,input,textarea,.entrada,.atriles li,.elegir button{border-radius:0}
+
+/* El reto: volante con cinta */
+.reto{position:relative;background:var(--tinta);border:2px solid var(--papel);border-radius:0;padding:24px 16px 16px;margin-top:36px}
+.reto::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:25px;margin-left:-48px;background:#d8c795;opacity:.88;transform:rotate(2deg);clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,2% 100%,98% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
+
+/* Ruta: el número de cada día, recortado */
+summary .d{background:var(--papel);color:var(--tinta);padding:7px 2px 4px;transform:rotate(-2.5deg);clip-path:polygon(2% 0,100% 4%,96% 100%,0 95%)}
+details:nth-of-type(2n) summary .d{transform:rotate(2deg)}
+summary .d small{color:#51483b}
+details.hoy .d{background:var(--yo);color:var(--tinta)}details.hoy .d small{color:var(--tinta)}
+
+/* Banda, bitácora y todos */
+.cartel h2{background:var(--c);color:var(--tinta);display:inline;padding:0 .14em .04em;line-height:1.12;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cartel p{margin-top:14px}
+.fotos button{border-radius:0;border:4px solid var(--papel);box-shadow:3px 4px 0 rgba(0,0,0,.5);transform:rotate(-1.2deg)}
+.fotos button:nth-child(2n){transform:rotate(1.4deg)}
+.entrada{border-left:6px solid var(--yo)}
+.voces h3{background:var(--c);color:var(--tinta);display:inline-block;padding:3px 9px 5px;transform:rotate(-1.5deg);clip-path:polygon(0 4%,98% 0,100% 95%,2% 100%);margin-bottom:12px}
+nav#tabs{border-top-color:var(--papel)}
+@media (max-width:350px){.recorte{font-size:38px}.paso .hora{font-size:70px}}
+.escenario{height:calc(304px + env(safe-area-inset-top))}.escenario svg{bottom:20px}
+.cab:has(+.chicos){padding-bottom:14px}.cab:has(+.chicos)::before,.cab:has(+.chicos)::after{display:none}
+.quien .recorte{font-size:min(38px,10vw);flex-wrap:nowrap;gap:12px;margin-bottom:0}
+.cab::after,.cartel::after,.escenario::after{bottom:-2px}
