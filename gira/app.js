@@ -12,6 +12,19 @@ const ORDEN = ['emi', 'pau', 'fava', 'eda'];
 let D, pasos = [], yo = mem.get('yo', null), tab = 'ahora', ver = null, quien = null, diaBit = null;
 let hechos = new Set(mem.get('hechos', [])), logros = new Set(mem.get('logros', []));
 
+/* ---------- Actualización: al volver a la app se pregunta si hay contenido nuevo ----------
+   Cada vez que se cifra cambia «iv», así que sirve de número de edición. No interrumpe si se está escribiendo, guardando o viendo una foto. */
+let edicion = '', revisado = 0;
+const ocupado = () => guardando || $('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+async function alDia() {
+  if (!D || document.hidden || ocupado() || Date.now() - revisado < 60000) return;
+  revisado = Date.now();
+  try {
+    const j = await (await fetch('datos.json', { cache: 'no-cache' })).json();
+    if (j.iv && j.iv !== edicion && !document.hidden && !ocupado()) location.reload();
+  } catch { /* sin red: se queda la versión guardada */ }
+}
+
 /* ---------- Candado ---------- */
 const limpia = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const bytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
@@ -25,6 +38,7 @@ async function abrir(clave) {
   let claro;
   try { claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(j.iv) }, llave, bytes(j.datos)); }
   catch { throw new Error('clave'); }
+  edicion = j.iv; revisado = Date.now();
   return JSON.parse(new TextDecoder().decode(claro));
 }
 
@@ -85,6 +99,12 @@ function pintaElegir() {
   }).join('') + `</section>`;
 }
 
+// Quien tiene fichas «diario» recibe una distinta cada día en «Ahora», sin pedirla.
+function datoDelDia(d) {
+  const x = D.banda[yo].x; if (!x?.diario) return '';
+  const n = x.l.length, [t, txt] = x.l[(D.dias.indexOf(d) - 1 + n) % n];
+  return `<article class="pegote dato"><svg aria-hidden="true"><use href="#i-${esc(x.ic)}"/></svg><div><h3>${esc(t)}</h3><p>${esc(txt)}</p></div></article>`;
+}
 function pintaAhora() {
   const v = vigente(), i = ver ?? v, p = pasos[i], d = p.dia, f = fecha(d.f), listo = hechos.has(p.id);
   const despues = pasos[i + 1];
@@ -107,6 +127,7 @@ function pintaAhora() {
         <button type="button" data-acc="sig" ${despues ? '' : 'disabled'}>Siguiente</button></div>
     </article>
     <p class="voz">${esc(d.v[yo])}<cite>La voz de ${esc(D.banda[yo].r.toLowerCase())}, solo en tu teléfono</cite></p>
+    ${datoDelDia(d)}
     ${d.reto ? `<article class="reto"><p>Reto de hoy, para los cuatro</p><h3>${esc(d.reto[0])}</h3><p class="x">${esc(d.reto[1])}</p>
       <div class="fila"><button class="b" type="button" data-logro="reto-${d.f}" aria-pressed="${logros.has('reto-' + d.f)}">${logros.has('reto-' + d.f) ? 'Superado ×' : 'Reto superado'}</button><button class="b" type="button" data-acc="prueba" data-dia="${d.f}">Guardar la prueba</button></div></article>` : ''}
   </section>`;
@@ -128,7 +149,7 @@ function pintaBanda() {
   $('#app').innerHTML = `<header class="cab">${recorte('La banda')}</header>
     <div class="chicos">${ORDEN.map((q) => `<button type="button" data-quien="${q}" aria-pressed="${q === k}" style="--c:${D.banda[q].col}">${esc(D.banda[q].n)}</button>`).join('')}</div>
     <div style="--c:${b.col}"><div class="cartel"><svg aria-hidden="true"><use href="#i-${k}"/></svg><div><h2>${esc(b.r)}</h2><p>${esc(b.lema)}</p></div></div>
-    <section class="cuerpo">${b.x ? `<h3>${esc(b.x.t)}</h3><ul class="fichas">${b.x.l.map(([t, x, m]) => `<li><b>${esc(t)}</b><p>${esc(x)}</p>${m ? `<a href="${esc(m)}">Cómo llegar</a>` : ''}</li>`).join('')}</ul>${b.x.d ? discos(b.x.d) : ''}` : ''}<h3>Misiones</h3><ul class="cosas">${b.m.map(([t, x, m], i) => {
+    <section class="cuerpo">${b.x ? `${b.x.ic ? `<div class="pegote"><svg aria-hidden="true"><use href="#i-${esc(b.x.ic)}"/></svg><h3>${esc(b.x.t)}</h3></div>` : `<h3>${esc(b.x.t)}</h3>`}<ul class="fichas">${b.x.l.map(([t, x, m]) => `<li><b>${esc(t)}</b><p>${esc(x)}</p>${m ? `<a href="${esc(m)}">Cómo llegar</a>` : ''}</li>`).join('')}</ul>${b.x.d ? discos(b.x.d) : ''}` : ''}<h3>Misiones</h3><ul class="cosas">${b.m.map(([t, x, m], i) => {
       const id = k + i, on = logros.has(id);
       return `<li><button type="button" class="ck" role="checkbox" aria-checked="${on}" aria-label="${esc(t)}" data-logro="${id}">${on ? '×' : ''}</button><div><b>${esc(t)}</b><p>${esc(x)}</p>${m ? `<a href="${esc(m)}">Cómo llegar</a>` : ''}</div></li>`;
     }).join('')}</ul>
@@ -401,6 +422,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (pase) arrancaPase(); pintaCuadro(cuadro + (e.key === 'ArrowRight' ? 1 : -1)); }
 });
 // Al volver a la app se actualiza la hora y el paso vigente.
+document.addEventListener('visibilitychange', alDia);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && D && yo && tab === 'ahora') pinta(false); });
 setInterval(() => { if (!document.hidden && D && yo && tab === 'ahora') pinta(false); }, 60000);
 
