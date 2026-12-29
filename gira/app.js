@@ -118,7 +118,7 @@ function pintaAhora() {
       <button class="grande" type="button" data-acc="listo">${listo ? 'Desmarcar' : despues ? 'Listo, ¿qué sigue?' : 'Fin de la gira'}</button>
       <div class="fila">
         ${p.m ? `<a class="b" href="${esc(p.m)}">Cómo llegar</a>` : ''}
-        ${p.web ? `<a class="b" href="${esc(p.web)}" target="_blank" rel="noopener">Ver horarios</a>` : ''}
+        ${p.web ? `<a class="b" href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.wt || 'Ver horarios')}</a>` : ''}
         ${(p.b ?? []).map(([t, u]) => `<a class="b" href="${esc(u)}">${esc(t)}</a>`).join('')}
         ${d.hotel ? `<a class="b" href="https://maps.apple.com/?daddr=${encodeURIComponent(d.hotel)}&dirflg=r">Me perdí: al hotel</a>` : ''}
       </div>
