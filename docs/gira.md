@@ -23,3 +23,13 @@ Las notas (localStorage) y las fotos (IndexedDB `gira`) viven solo en cada telé
 ## Actualización en los teléfonos
 
 Al abrir la app, o al volver a ella con internet, se compara `iv` de `datos.json` con el de la versión abierta y se recarga si cambió. Por eso, aunque solo cambie el código, hay que volver a cifrar el contenido antes de publicar.
+
+## Bitácora en la nube
+
+Se activa solo si el contenido cifrado trae `nube: { base, sala, llave }`. `base` es la dirección REST de Firestore, `sala` un nombre secreto y `llave` una llave AES de 256 bits. Los tres valores viven fuera de este repositorio.
+
+- Cada entrada y cada foto se cifran en el teléfono antes de subir. El servidor guarda bytes cifrados y la hora de escritura.
+- Las reglas de Firestore solo permiten leer y escribir en la sala cuyo SHA-256 coincide.
+- El teléfono sigue siendo la copia principal: sin señal todo funciona y lo pendiente sube después.
+- Lo escrito antes de activar la nube no sube hasta que su dueño lo acepta en su teléfono.
+- Solo se borra de la nube lo que alguien borra a mano.
