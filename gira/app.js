@@ -1,6 +1,6 @@
 'use strict';
 // La gira: app familiar. El contenido llega cifrado en datos.json y se abre con la clave en el teléfono.
-// Nada de lo que se escribe o fotografía sale del teléfono, salvo que la persona lo comparta.
+// La bitácora vive en el teléfono; si el contenido trae «nube», lo registrado se respalda cifrado y lo ve la familia.
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -186,22 +186,30 @@ async function registra() {
     const nuevas = (await fotosDe(dia).catch(() => [])).filter((f) => f.e === BORRADOR);
     if (!x && !nuevas.length) return aviso('Escribe algo o agrega una foto primero.');
     const antes = mem.get('entradas', {}), id = 'e' + ahora();
-    if (!mem.set('entradas', { ...antes, [dia]: [...(antes[dia] ?? []), { id, h: marca(dia), x }] })) return aviso('No se pudo registrar: el teléfono no tiene espacio.');
+    if (!mem.set('entradas', { ...antes, [dia]: [...(antes[dia] ?? []), { id, k: yo, h: marca(dia), x }] })) return aviso('No se pudo registrar: el teléfono no tiene espacio.');
     try { if (nuevas.length) await tx('readwrite', (t) => { let q; for (const f of nuevas) q = t.put({ ...f, e: id }); return q; }); }
     catch { mem.set('entradas', antes); return aviso('No se pudo registrar. Lo que escribiste sigue aquí.'); }
     delete borr[dia]; mem.set('borrador', borr);
     if (dia === diaBit && $('#nota')) { $('#nota').value = ''; await pintaFotos(); aviso('Entrada registrada. Va la siguiente.'); }
+    sincroniza();
   } finally { guardando--; }
 }
 async function borraEntrada(id) {
-  const dia = diaBit, es = mem.get('entradas', {});
+  const dia = diaBit, es = mem.get('entradas', {}); let fs = [];
   try {
-    const fs = (entradasDe(mio(await fotosDe(dia)), dia).find((q) => q.id === id)?.fotos) ?? [];
+    fs = (entradasDe(mio(await fotosDe(dia)), dia).find((q) => q.id === id)?.fotos) ?? [];
     if (fs.length) await tx('readwrite', (t) => { let q; for (const f of fs) q = t.delete(f.id); return q; });
   } catch { return aviso('No se pudo borrar. Inténtalo otra vez.'); }
   if (id === PREVIA) { const n = mem.get('notas', {}); delete n[dia]; mem.set('notas', n); }
   else { es[dia] = (es[dia] ?? []).filter((q) => q.id !== id); mem.set('entradas', es); }
+  if (D.nube && estadoN()) olvidaN(nombreE(estadoN().ap, dia, id), fs, true);
   await pintaFotos(); aviso('Entrada borrada.');
+}
+async function borraFoto(id) {
+  const f = await tx('readonly', (s) => s.get(id)), dia = f.dia, suya = f.e === BORRADOR ? null : entradasDe(mio(await fotosDe(dia)), dia).find((q) => q.fotos.some((z) => z.id === id));
+  await tx('readwrite', (s) => s.delete(id));
+  if (suya && D.nube && estadoN()) olvidaN(nombreE(estadoN().ap, dia, suya.id), [f], !suya.x && suya.fotos.length === 1);
+  $('#visor').close(); pintaFotos();
 }
 let base;
 const db = () => base ??= new Promise((ok, no) => {
@@ -231,9 +239,10 @@ async function pintaBitacora() {
     <span><input type="file" id="foto" accept="image/*" multiple><label class="b" for="foto">Agregar fotos</label></span>
     <button class="grande" type="button" data-acc="registra">Registrar entrada</button>
     <p class="aviso" id="msg" role="status"></p></div>
+    <div id="nube" role="status" style="margin-top:14px"></div>
     <div id="entradas"></div>
     <div class="fila"><button class="b" type="button" data-acc="dia">Compartir este día</button><button class="b" type="button" data-acc="todo">Compartir toda mi bitácora</button></div>
-    <p class="nota" style="margin-top:14px">Todo se guarda solo en este teléfono. Si borras la app, se borra también. Comparte tu bitácora cada noche: ese archivo es tu respaldo y el que se junta en «Todos».</p></section>
+    <p class="nota" style="margin-top:14px">${D.nube ? 'Lo que registras sube solo, cifrado, y los cuatro lo ven en «Todos». Lo que escribes sin registrar se queda en este teléfono. Si borras una entrada, se borra para todos.' : 'Todo se guarda solo en este teléfono. Si borras la app, se borra también. Comparte tu bitácora cada noche: ese archivo es tu respaldo y el que se junta en «Todos».'}</p></section>
     <dialog id="visor"></dialog>`;
   await pintaFotos();
 }
@@ -246,6 +255,7 @@ async function pintaFotos() {
     const es = entradasDe(mio(fs), dia).reverse();   // la más nueva queda junto al campo
     $('#entradas').innerHTML = es.length ? `<h3>${es.length === 1 ? 'Una entrada' : es.length + ' entradas'} este día</h3>` + es.map((q) => `<article class="entrada"><header><span>${esc(q.h || 'Anotado antes')}</span><button type="button" data-quita="${esc(q.id)}">Borrar</button></header>${q.x ? `<p>${esc(q.x)}</p>` : ''}<div class="fotos">${q.fotos.map(mini).join('')}</div></article>`).join('') : '';
   } catch { aviso('Este teléfono no dejó abrir las fotos guardadas.'); }
+  pintaNube();
 }
 const aviso = (t) => { const m = $('#msg'); if (m) m.textContent = t; };
 async function comparte(datos, nombre) {
@@ -284,7 +294,134 @@ async function comparteTodo() {
   await comparte({ files: [new File(html, `bitacora-${nom.toLowerCase()}.html`, { type: 'text/html' })] });
 }
 
-/* ---------- Todos: junta los archivos de la banda en este aparato, sin servidor ---------- */
+/* ---------- Nube: respaldo cifrado de la bitácora, compartido por la familia ----------
+   Solo existe si el contenido cifrado trae «nube» = { base, sala, llave }. Al servidor llegan bytes cifrados y una hora.
+   Nada se borra por deducción: si un teléfono pierde sus datos, lo que subió se queda. Solo borra quien toca «Borrar».
+   Estado en «nube»: ap (este aparato), listas (ya subidas), borrar (por borrar), viejas (escritas antes de haber nube; esperan permiso), marca (hasta dónde se leyó). */
+let baseN, llaveN, enCurso = null, otraVuelta = false, falloN = false;
+const PARTE = 900000;   // un documento admite 1 MiB
+const estadoN = () => mem.get('nube', null);
+const mutaN = (f) => { const e = estadoN(); f(e); if (!mem.set('nube', e)) throw new Error('espacio'); return e; };
+const dbN = () => baseN ??= new Promise((ok, no) => {
+  const r = indexedDB.open('gira-nube', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('e', { keyPath: 'n' }); r.result.createObjectStore('f', { keyPath: 'n' }); };
+  r.onsuccess = () => ok(r.result); r.onerror = () => { baseN = null; no(r.error); };
+});
+const txN = async (s, modo, f) => { const b = await dbN(); return new Promise((ok, no) => { const t = b.transaction(s, modo), q = f(t.objectStore(s)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); };
+const b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+const llaveNube = () => llaveN ??= crypto.subtle.importKey('raw', bytes(D.nube.llave), 'AES-GCM', false, ['encrypt', 'decrypt']);
+// El nombre del documento va autenticado: nadie puede cambiar uno por otro.
+async function sella(n, u) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(n) }, await llaveNube(), u));
+  const r = new Uint8Array(12 + c.length); r.set(iv); r.set(c, 12); return r;
+}
+const descifra = async (n, u) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12), additionalData: new TextEncoder().encode(n) }, await llaveNube(), u.subarray(12)));
+const rutaN = () => D.nube.base.replace(/^.*?\/v1\//, '') + '/gira/' + D.nube.sala;
+async function pideN(url, cuerpo) {
+  const r = await fetch(D.nube.base + url, { ...(cuerpo && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }), signal: AbortSignal.timeout?.(60000) });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('nube ' + r.status);
+  return r.json();
+}
+const escribeN = (writes) => pideN(':commit', { writes });
+const docN = (col, n, u) => ({ update: { name: `${rutaN()}/${col}/${n}`, fields: { d: { bytesValue: b64(u) } } }, updateTransforms: [{ fieldPath: 't', setToServerValue: 'REQUEST_TIME' }] });
+const partesDe = (f) => Math.ceil((bytes(f.src.split(',')[1]).length + 28) / PARTE);
+const nombreE = (ap, dia, id) => `${ap}-${id === PREVIA ? PREVIA + '-' + dia : id}`;
+async function localesN(ap) {
+  const m = mio(await tx('readonly', (s) => s.getAll()));
+  return D.dias.flatMap((d) => entradasDe(m, d.f).map((q) => ({ ...q, dia: d.f, n: nombreE(ap, d.f, q.id) })));
+}
+async function preparaN() {
+  if (estadoN()) return;
+  const ap = b64(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/]/g, 'x');
+  const viejas = (await localesN(ap)).map((q) => q.n);
+  if (!estadoN()) mem.set('nube', { ap, listas: {}, borrar: [], viejas, marca: '' });
+}
+// Anota lo que hay que quitar de la nube; se cumple en cuanto haya señal.
+function olvidaN(n, fotos, entera) {
+  if (!D.nube || !estadoN()) return;
+  mutaN((e) => {
+    e.viejas = e.viejas.filter((v) => v !== n || !entera); delete e.listas[n];
+    e.borrar.push({ n: entera ? n : '', f: fotos.flatMap((f) => Array.from({ length: partesDe(f) }, (_, i) => `${e.ap}-f${f.id}-${i}`)) });
+  });
+  sincroniza();
+}
+async function subeN() {
+  const { ap } = estadoN();
+  for (const q of await localesN(ap)) {
+    let e = estadoN(); if (e.listas[q.n] || e.viejas.includes(q.n)) continue;
+    const fotos = [];
+    for (const f of q.fotos) {
+      const n = `${ap}-f${f.id}`, p = partesDe(f); fotos.push({ n, p });
+      const c = await sella(n, bytes(f.src.split(',')[1]));
+      for (let i = 0; i < p; i++) await escribeN([docN('f', `${n}-${i}`, c.subarray(i * PARTE, (i + 1) * PARTE))]);
+    }
+    // Pudo borrarse mientras subía: entonces no se publica (y lo ya subido se limpia con «borrar»).
+    const aun = (await localesN(ap)).find((z) => z.n === q.n);
+    if (!aun || aun.fotos.length !== q.fotos.length) { otraVuelta = true; continue; }
+    await escribeN([docN('e', q.n, await sella(q.n, new TextEncoder().encode(JSON.stringify({ k: q.k ?? yo, dia: q.dia, id: q.id, h: q.h, x: q.x, fotos }))))]);
+    mutaN((s) => { if (!s.borrar.some((z) => z.n === q.n)) s.listas[q.n] = 1; });
+  }
+  for (let z; (z = estadoN().borrar[0]);) {
+    const w = z.f.map((n) => ({ delete: `${rutaN()}/f/${n}` }));
+    if (z.n) w.unshift(docN('e', z.n, await sella(z.n, new TextEncoder().encode('{"borrada":1}'))));
+    if (w.length) await escribeN(w);
+    mutaN((e) => { e.borrar.shift(); });
+  }
+}
+async function bajaN() {
+  let cambio = false; const { ap } = estadoN(), dias = new Set(D.dias.map((d) => d.f));
+  const m = estadoN().marca, desde = m && new Date(Date.parse(m) - 120000).toISOString();   // relee dos minutos, por si algo llegó tarde
+  for (let salto = 0; ;) {
+    const r = await pideN(`/gira/${D.nube.sala}:runQuery`, { structuredQuery: { from: [{ collectionId: 'e' }], orderBy: [{ field: { fieldPath: 't' } }], limit: 100, offset: salto,
+      ...(desde && { where: { fieldFilter: { field: { fieldPath: 't' }, op: 'GREATER_THAN', value: { timestampValue: desde } } } }) } });
+    const docs = (r ?? []).filter((q) => q.document).map((q) => q.document);
+    for (const d of docs) {
+      const n = d.name.split('/').pop(); let j;
+      try { j = JSON.parse(new TextDecoder().decode(await descifra(n, bytes(d.fields.d.bytesValue)))); } catch { continue; }
+      const antes = await txN('e', 'readonly', (s) => s.get(n));
+      if (j.borrada) { if (antes) { await txN('e', 'readwrite', (s) => s.delete(n)); cambio = true; } continue; }
+      if (!ORDEN.includes(j.k) || !dias.has(j.dia)) continue;
+      const q = { n, k: j.k, dia: j.dia, id: String(j.id), h: String(j.h ?? ''), x: String(j.x ?? ''), fotos: j.fotos ?? [] };
+      if (JSON.stringify(q) !== JSON.stringify(antes)) { await txN('e', 'readwrite', (s) => s.put(q)); cambio = true; }
+    }
+    if (docs.length) mutaN((e) => { e.marca = docs.at(-1).fields.t.timestampValue; });
+    if (docs.length < 100) break;
+    salto += 100;
+  }
+  // Fotos que faltan aquí. Las propias ya están en este aparato, salvo que se hayan perdido.
+  const es = await txN('e', 'readonly', (s) => s.getAll()), hay = new Set(await txN('f', 'readonly', (s) => s.getAllKeys())), mias = new Set((await tx('readonly', (s) => s.getAllKeys())).map((i) => `${ap}-f${i}`)), usadas = new Set();
+  for (const f of es.flatMap((q) => q.fotos)) {
+    usadas.add(f.n); if (hay.has(f.n) || mias.has(f.n)) continue;
+    const ps = [];
+    for (let i = 0; i < f.p; i++) { const d = await pideN(`/gira/${D.nube.sala}/f/${f.n}-${i}`); if (d) ps.push(bytes(d.fields.d.bytesValue)); }
+    if (ps.length !== f.p) continue;
+    try { const b = await descifra(f.n, new Uint8Array(await new Blob(ps).arrayBuffer())); await txN('f', 'readwrite', (s) => s.put({ n: f.n, b })); cambio = true; } catch { /* dañada: se vuelve a pedir después */ }
+  }
+  for (const n of hay) if (!usadas.has(n)) await txN('f', 'readwrite', (s) => s.delete(n));
+  return cambio;
+}
+function sincroniza() {
+  if (!D?.nube || !yo) return;
+  if (enCurso) { otraVuelta = true; return enCurso; }
+  return enCurso = (async () => {
+    let cambio = false; falloN = false;
+    try { await preparaN(); do { otraVuelta = false; await subeN(); cambio = await bajaN() || cambio; } while (otraVuelta); }
+    catch { falloN = true; }
+    enCurso = null; pintaNube();
+    if (cambio && tab === 'todos' && !$('dialog[open]')) pintaTodos($('#msg')?.textContent ?? '');
+  })();
+}
+async function pintaNube() {
+  const c = $('#nube'); if (!c || !D.nube) return;
+  const e = estadoN(); if (!e) { c.textContent = ''; return; }
+  const ls = await localesN(e.ap).catch(() => []), v = ls.filter((q) => e.viejas.includes(q.n)).length, faltan = ls.filter((q) => !e.listas[q.n] && !e.viejas.includes(q.n)).length + e.borrar.length;
+  c.innerHTML = (v && !e.quedan ? `<div class="permiso"><p>${v === 1 ? 'Tienes una entrada escrita' : `Tienes ${v} entradas escritas`} antes de que hubiera nube. Si ${v === 1 ? 'la' : 'las'} subes, ${v === 1 ? 'queda respaldada' : 'quedan respaldadas'} y los cuatro ${v === 1 ? 'la' : 'las'} pueden leer.</p><div class="fila"><button class="b" type="button" data-acc="nube-si">Subir</button><button class="b" type="button" data-acc="nube-no">Dejar solo aquí</button></div></div>` : '')
+    + (v && e.quedan ? `<button class="b" type="button" data-acc="nube-si">Subir también ${v === 1 ? 'la que quedó' : `las ${v} que quedaron`} solo aquí</button>` : '')
+    + `<p class="nota">${faltan ? `${faltan === 1 ? 'Falta un cambio' : `Faltan ${faltan} cambios`} por subir. ${falloN ? 'Se intenta otra vez al haber señal.' : 'Subiendo…'}` : falloN ? 'Sin conexión con la nube. Lo de este teléfono sigue aquí.' : 'Lo registrado ya está en la nube.'}</p>`;
+}
+
+/* ---------- Todos: junta la nube y los archivos de la banda en este aparato ---------- */
 let baseT, urls = [], carrete = [], cuadro = 0, pase = null;
 const dbT = () => baseT ??= new Promise((ok, no) => {
   const r = indexedDB.open('gira-todos', 1);
@@ -313,6 +450,18 @@ async function deTodos() {
   const de = Object.fromEntries((await txT('readonly', (s) => s.getAll())).map((q) => [q.k, q]));
   const mias = await tx('readonly', (s) => s.getAll()), yoMismo = mio(mias);
   if (D.dias.some((d) => entradasDe(yoMismo, d.f).length)) de[yo] = { k: yo, ...yoMismo, aqui: true };
+  if (!D.nube || !estadoN()) return de;
+  // Lo de la nube se suma sin repetir lo que ya está aquí o llegó por archivo.
+  const { ap } = estadoN(), clave = (k, dia, id) => `${k}/${dia}/${id}`, vistas = new Set(), locales = new Set((await localesN(ap)).map((q) => q.n));
+  for (const k in de) for (const d of D.dias) for (const q of entradasDe(de[k], d.f)) vistas.add(clave(k, d.f, q.id));
+  const fotos = new Map((await txN('f', 'readonly', (s) => s.getAll())).map((f) => [f.n, f.b])), propias = new Map(mias.map((f) => [`${ap}-f${f.id}`, f.src]));
+  for (const q of await txN('e', 'readonly', (s) => s.getAll())) {
+    if (locales.has(q.n) || vistas.has(clave(q.k, q.dia, q.id))) continue;
+    const a = de[q.k] ??= { k: q.k, notas: {}, entradas: {}, fotos: [], nube: true };
+    a.entradas = { ...a.entradas, [q.dia]: [...(a.entradas[q.dia] ?? []), { id: q.n, o: q.id, h: q.h, x: q.x }] };
+    a.fotos = [...a.fotos, ...q.fotos.map((f) => ({ dia: q.dia, e: q.n, b: fotos.get(f.n), src: propias.get(f.n) })).filter((f) => f.b || f.src)];
+    a.entradas[q.dia].sort((m, n) => (+(m.o ?? m.id).slice(1) || 0) - (+(n.o ?? n.id).slice(1) || 0));
+  }
   return de;
 }
 async function pintaTodos(mensaje = '') {
@@ -324,7 +473,7 @@ async function pintaTodos(mensaje = '') {
     const f = fecha(d.f), partes = ORDEN.filter((k) => de[k]).map((k) => {
       const es = entradasDe(de[k], d.f); if (!es.length) return '';
       return `<article class="voces" style="--c:${D.banda[k].col}"><h3>${esc(D.banda[k].n)}</h3>${es.map((n) => `${n.h ? `<p class="sello">${esc(n.h)}</p>` : ''}${n.x ? `<p>${esc(n.x)}</p>` : ''}<div class="fotos">${n.fotos.map((q) => {
-        const u = URL.createObjectURL(new Blob([bytes(q.src.split(',')[1])], { type: 'image/jpeg' })); urls.push(u);
+        const u = URL.createObjectURL(new Blob([q.b ?? bytes(q.src.split(',')[1])], { type: 'image/jpeg' })); urls.push(u);
         carrete.push({ u, pie: `${D.banda[k].n}, ${f.d} ${f.m}: ${d.n}` });
         return `<button type="button" data-cuadro="${carrete.length - 1}" aria-label="Ver foto de ${esc(D.banda[k].n)}"><img src="${u}" alt="" loading="lazy"></button>`;
       }).join('')}</div>`).join('')}</article>`;
@@ -332,13 +481,14 @@ async function pintaTodos(mensaje = '') {
     return partes && `<section class="jornada"><h2>${esc(d.n)}</h2><p class="donde">${f.s} ${f.d} ${f.m}, ${esc(d.c)}</p><div class="coro">${partes}</div></section>`;
   }).join('');
   $('#app').innerHTML = `<header class="cab">${recorte('Todos')}<p>La misma gira, cuatro versiones.</p></header><section class="cuerpo">
-    <ul class="atriles">${ORDEN.map((k) => `<li style="--c:${D.banda[k].col}"><b>${esc(D.banda[k].n)}</b><span>${!de[k] ? 'Falta' : de[k].aqui ? 'En este aparato' : 'Al ' + new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(de[k].hecho)}</span></li>`).join('')}</ul>
+    <ul class="atriles">${ORDEN.map((k) => `<li style="--c:${D.banda[k].col}"><b>${esc(D.banda[k].n)}</b><span>${!de[k] ? 'Falta' : de[k].aqui ? 'En este aparato' : de[k].nube ? 'En la nube' : 'Al ' + new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(de[k].hecho)}</span></li>`).join('')}</ul>
     <div class="fila acciones"><button class="b" type="button" data-acc="todo">Mandar la mía</button><span><input type="file" id="juntar" accept=".html,text/html" multiple><label class="b" for="juntar">Juntar archivos</label></span>${carrete.length ? '<button class="b" type="button" data-acc="funcion">Pasar las fotos</button>' : ''}</div>
     <p class="aviso" id="msg" role="status">${esc(mensaje)}</p>
-    ${dias || '<p class="nota">Todavía no hay nada. Cada quien toca «Mandar la mía» y la manda al grupo de la familia. Guarda los archivos que te lleguen y júntalos aquí.</p>'}
-    <p class="nota">Nada pasa por internet: solo se ve aquí lo que juntes en este aparato. Para verlo en grande, abre la misma liga en la computadora y junta los cuatro archivos.</p></section>
+    ${dias || (D.nube ? '<p class="nota">Todavía no hay nada registrado. Lo que cada quien registre en «Bitácora» aparece aquí.</p>' : '<p class="nota">Todavía no hay nada. Cada quien toca «Mandar la mía» y la manda al grupo de la familia. Guarda los archivos que te lleguen y júntalos aquí.</p>')}
+    <div id="nube" role="status"></div><p class="nota">${D.nube ? 'Las bitácoras se juntan solas por internet, cifradas. Los archivos quedan como respaldo aparte. Para verlo en grande, abre la misma liga en la computadora.' : 'Nada pasa por internet: solo se ve aquí lo que juntes en este aparato. Para verlo en grande, abre la misma liga en la computadora y junta los cuatro archivos.'}</p></section>
     <dialog id="visor" class="funcion"></dialog>`;
   $('#visor').addEventListener('close', paraPase);
+  pintaNube();
 }
 const paraPase = () => { clearInterval(pase); pase = null; };
 function pintaCuadro(i) {
@@ -362,7 +512,7 @@ const guarda = () => { mem.set('hechos', [...hechos]); mem.set('logros', [...log
 
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b || !D) return; const q = b.dataset;
-  if (q.yo) { yo = q.yo; quien = null; mem.set('yo', yo); tab = 'ahora'; pinta(); }
+  if (q.yo) { yo = q.yo; quien = null; mem.set('yo', yo); tab = 'ahora'; pinta(); sincroniza(); }
   else if (q.tab) { tab = q.tab; ver = null; quien = null; pinta(); }
   else if (q.paso) { ver = +q.paso; tab = 'ahora'; pinta(); }
   else if (q.quien) { quien = q.quien; pinta(false); }
@@ -377,7 +527,7 @@ document.addEventListener('click', async (e) => {
     else { b.dataset.seguro = '1'; b.textContent = 'Toca otra vez para borrar'; setTimeout(() => { delete b.dataset.seguro; b.textContent = 'Borrar'; }, 4000); }
   }
   else if (q.cuadro) pintaCuadro(+q.cuadro);
-  else if (q.borra) { await tx('readwrite', (s) => s.delete(+q.borra)); $('#visor').close(); pintaFotos(); }
+  else if (q.borra) borraFoto(+q.borra);
   else if (q.acc) {
     const i = ver ?? vigente();
     if (q.acc === 'listo') {
@@ -391,6 +541,8 @@ document.addEventListener('click', async (e) => {
     else if (q.acc === 'prueba') { diaBit = q.dia; tab = 'bitacora'; pinta(); }
     else if (q.acc === 'cambiar') { yo = null; pinta(); }
     else if (q.acc === 'registra') registra();
+    else if (q.acc === 'nube-si') { mutaN((e) => { e.viejas = []; }); sincroniza(); pintaNube(); }
+    else if (q.acc === 'nube-no') { mutaN((e) => { e.quedan = 1; }); pintaNube(); }
     else if (q.acc === 'dia') comparteDia();
     else if (q.acc === 'todo') comparteTodo();
     else if (q.acc === 'funcion') { arrancaPase(); pintaCuadro(0); }
@@ -425,6 +577,10 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', alDia);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && D && yo && tab === 'ahora') pinta(false); });
 setInterval(() => { if (!document.hidden && D && yo && tab === 'ahora') pinta(false); }, 60000);
+// La bitácora se sincroniza al abrir, al volver, al recuperar señal y cada dos minutos con la app a la vista.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sincroniza(); });
+addEventListener('online', () => sincroniza());
+setInterval(() => { if (!document.hidden) sincroniza(); }, 120000);
 
 async function entra(clave, desdeForma) {
   const err = $('#error-clave');
@@ -439,6 +595,7 @@ async function entra(clave, desdeForma) {
     navigator.storage?.persist?.().catch(() => {});
     if (yo && !desdeForma) telon();
     pinta();
+    sincroniza();
   } catch (e) {
     D = undefined; pasos = [];
     err.textContent = e.message === 'clave' ? (desdeForma ? 'Esa no es. Revisa el mensaje de la familia.' : 'La clave guardada ya no sirve. Escribe la nueva.') : 'No hay conexión y esta app aún no se había guardado. Ábrela una vez con wifi.';
