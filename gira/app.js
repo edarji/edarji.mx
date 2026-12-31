@@ -587,7 +587,7 @@ async function entra(clave, desdeForma) {
   try {
     D = await abrir(clave);
     mem.set('clave', limpia(clave));
-    // El cartel de la familia viene dentro del contenido cifrado; antes de abrir solo se ve portada.webp.
+    // El cartel de la familia viene dentro del contenido cifrado; la entrada y el telón usan la ilustración pública.
     if (D.mural) document.documentElement.style.setProperty('--mural', `url("${D.mural}")`);
     // La clave se queda en la dirección para que «Agregar a inicio» la guarde en el ícono.
     if (limpia(location.hash.slice(1)) !== limpia(clave)) history.replaceState(null, '', '#' + limpia(clave));
