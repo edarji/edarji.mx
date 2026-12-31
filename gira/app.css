@@ -82,7 +82,19 @@ details.hoy summary{background:var(--placa2)}details.hoy .d{color:var(--yo)}
 
 /* Banda */
 .chicos{display:grid;grid-template-columns:repeat(4,1fr)}
-.chicos button{min-height:52px;font:700 19px/1 var(--t);border-bottom:4px solid #33464e;color:var(--tenue)}
+.chicos button{min-height:52px;padding:12px 3px 9px;font:700 19px/1 var(--t);border-bottom:4px solid #33464e;color:var(--tenue)}
+/* Estampas del selector, en el mismo orden que pintaBanda(). */
+.chicos button::before{
+  content:"";display:block;width:clamp(44px,14vw,57px);aspect-ratio:3/4;margin:0 auto 8px;
+  background:var(--estampa) center/contain no-repeat;
+  box-shadow:0 0 0 2px var(--papel),3px 4px 0 #080e11;transform:rotate(-2deg)
+}
+.chicos button:nth-child(even)::before{transform:rotate(2deg)}
+.chicos button:nth-child(1){--estampa:url("../assets/img/estampa-1.webp")}
+.chicos button:nth-child(2){--estampa:url("../assets/img/estampa-2.webp")}
+.chicos button:nth-child(3){--estampa:url("../assets/img/estampa-3.webp")}
+.chicos button:nth-child(4){--estampa:url("../assets/img/estampa-4.webp")}
+.chicos button[aria-pressed=true]::before{transform:none;box-shadow:0 0 0 3px var(--c),3px 4px 0 #080e11}
 .chicos button[aria-pressed=true]{color:var(--c);border-color:var(--c)}
 .cartel{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:20px 18px;background:#16242b url("../assets/img/muro-portada.webp") center/cover}
 .cartel svg{height:190px;width:112px}.cartel h2{color:var(--c);font-size:44px}.cartel p{font:700 25px/1.1 var(--m);margin-top:8px}
