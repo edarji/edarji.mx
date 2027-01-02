@@ -220,3 +220,4 @@ nav#tabs{border-top-color:var(--papel)}
 .pegote svg{width:104px;height:116px}.pegote h3{font-size:38px;line-height:.95}.pegote p{margin-top:6px;line-height:1.42}
 .dato{margin-top:26px}.dato h3{font-size:27px}
 .permiso{border:2px solid var(--papel);padding:14px;margin-top:16px}.permiso .fila{margin-top:10px}
+.lectura{margin-top:26px;border:2px solid var(--papel)}.lectura summary{grid-template-columns:1fr 20px}.lectura .fichas,.lectura>h3{padding:0 14px;--c:var(--yo)}.lectura>h3{margin-top:20px}

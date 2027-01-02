@@ -105,6 +105,14 @@ function datoDelDia(d) {
   const n = x.l.length, [t, txt] = x.l[(D.dias.indexOf(d) - 1 + n) % n];
   return `<article class="pegote dato"><svg aria-hidden="true"><use href="#i-${esc(x.ic)}"/></svg><div><h3>${esc(t)}</h3><p>${esc(txt)}</p></div></article>`;
 }
+// Relato y datos del destino, plegados para no estorbar a los pasos.
+let leyendo = false;   // «Ahora» se repinta cada minuto: no debe cerrarse a media lectura
+document.addEventListener('toggle', (e) => { if (e.target.matches?.('.lectura')) leyendo = e.target.open; }, true);
+function lectura(d) {
+  const q = D.lectura; if (!q || (d && !q.dias.includes(d.f))) return '';
+  const fichas = (l) => `<ul class="fichas">${l.map(([t, x]) => `<li><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join('')}</ul>`;
+  return `<details class="lectura" ${leyendo ? 'open' : ''}><summary><span class="n">${esc(q.t)}<small>Historia y datos curiosos</small></span></summary>${fichas(q.l)}<h3>Para presumir en la mesa</h3>${fichas(q.d)}</details>`;
+}
 function pintaAhora() {
   const v = vigente(), i = ver ?? v, p = pasos[i], d = p.dia, f = fecha(d.f), listo = hechos.has(p.id);
   const despues = pasos[i + 1];
@@ -127,6 +135,7 @@ function pintaAhora() {
         <button type="button" data-acc="sig" ${despues ? '' : 'disabled'}>Siguiente</button></div>
     </article>
     <p class="voz">${esc(d.v[yo])}<cite>La voz de ${esc(D.banda[yo].r.toLowerCase())}, solo en tu teléfono</cite></p>
+    ${lectura(d)}
     ${datoDelDia(d)}
     ${d.reto ? `<article class="reto"><p>Reto de hoy, para los cuatro</p><h3>${esc(d.reto[0])}</h3><p class="x">${esc(d.reto[1])}</p>
       <div class="fila"><button class="b" type="button" data-logro="reto-${d.f}" aria-pressed="${logros.has('reto-' + d.f)}">${logros.has('reto-' + d.f) ? 'Superado ×' : 'Reto superado'}</button><button class="b" type="button" data-acc="prueba" data-dia="${d.f}">Guardar la prueba</button></div></article>` : ''}
@@ -140,7 +149,7 @@ function pintaRuta() {
       const f = fecha(d.f);
       return `<details class="${d === hoy ? 'hoy' : ''}" ${d === hoy ? 'open' : ''}><summary><span class="d">${f.d}<small>${f.s} ${f.m}</small></span><span class="n">${esc(d.n)}<small>${esc(d.c)}</small></span></summary>
       <ul class="lista">${pasos.filter((p) => p.dia === d).map((p) => `<li><button type="button" data-paso="${p.i}"><time>${reloj(p.h)}</time><span class="${hechos.has(p.id) ? 'hecho' : ''}">${esc(p.t0)}${p.prop ? '<small>Sugerencia</small>' : ''}</span></button></li>`).join('')}</ul></details>`;
-    }).join('') + `<div class="cuerpo"><p class="nota">${esc(D.revisado)} Emergencias en el Reino Unido: <a href="tel:999" style="color:inherit">999</a>.</p></div>`;
+    }).join('') + `<div class="cuerpo">${lectura()}<p class="nota">${esc(D.revisado)} Emergencias en el Reino Unido: <a href="tel:999" style="color:inherit">999</a>.</p></div>`;
 }
 
 const discos = (l) => l.map(([t, a]) => `<a class="disco" href="https://open.spotify.com/search/${encodeURIComponent(t + ' ' + a)}" target="_blank" rel="noopener"><div>${esc(t)}<br><span>${esc(a)}</span></div><i>Oír</i></a>`).join('');
